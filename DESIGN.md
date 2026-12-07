@@ -261,3 +261,6 @@ The modal is the site's primary conversion point. It uses a dark glass surface (
 **Botanicals.** Quiet and few: the lotus on the section seam and one large filled lotus on the Vinyasa Flow ticket. No small sprigs or scattered leaves.
 
 **Don't:** reintroduce dashed perforations on the ticket; use blue/violet inside the breathing animation; measure sections with `offsetTop` (sections sit inside positioned wrappers; use `getBoundingClientRect`).
+
+### Wave edges and pattern work (December 2026)
+Dark sections (hero, Services/Yoga, footer) are cut into single broad domes with an SVG `mask`, one curve per edge and no two alike. A thin rim line and a soft violet shadow follow each curve on the light side (`.mv-wave` dividers, generated shapes). The header gets the same idea as a wide elliptical bottom edge once scrolled. Sections under a wave tuck up by `--wv-h` and add that much padding, so content never sits inside a wave zone. Colour blooms are replaced by star dust and a halftone dot grid (`.mv-dust`). Don't add bounce, repeating ripples or sharp points; one soft swell per edge.

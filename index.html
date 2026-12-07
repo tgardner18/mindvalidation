@@ -426,6 +426,7 @@
             <div class="aurora-blob aurora-blob-3"></div>
             <div class="aurora-blob aurora-blob-4"></div>
         </div>
+        <div class="mv-dust" aria-hidden="true"></div>
         <!-- Gradient Orb Decorations -->
         <div class="hero-gradient-orb hero-orb-left" aria-hidden="true"></div>
         <div class="hero-gradient-orb hero-orb-right" aria-hidden="true"></div>
@@ -505,6 +506,8 @@
     </section>
 
     <!-- About Section -->
+    <div class="mv-wave w1" aria-hidden="true"><span class="sh"><i></i></span><i></i></div>
+
     <section id="about" class="section-modern mv-about">
         <div class="mv-about-grid">
             <figure class="about-photo" data-aos="fade-right" data-aos-duration="1000">
@@ -579,7 +582,10 @@
     </section>
 
     <!-- Services Section -->
+    <div class="mv-wave w2" aria-hidden="true"><span class="sh"><i></i></span><i></i></div>
+
     <div class="mv-night">
+    <div class="mv-dust" aria-hidden="true"></div>
     <section id="services" class="mv-services">
         <div class="section-header" data-aos="fade-up">
             <span class="mv-eyebrow">What I can help with</span>
@@ -878,6 +884,8 @@
     </div>
 
     <!-- Certifications Section: chronological timeline -->
+    <div class="mv-wave w3" aria-hidden="true"><span class="sh"><i></i></span><i></i></div>
+
     <section id="certifications" class="mv-creds">
         <div class="mv-creds-inner">
             <div class="section-header" data-aos="fade-up">
@@ -1057,6 +1065,8 @@
     </section>
 
     <!-- Location Section -->
+    <div class="mv-wave w4" aria-hidden="true"><span class="sh"><i></i></span><i></i></div>
+
     <section id="location" class="mv-location">
         <div class="mv-location-inner">
             <div class="loc-card" data-aos="fade-up">
@@ -1100,7 +1110,10 @@
     </main>
 
     <!-- Footer -->
+    <div class="mv-wave w5" aria-hidden="true"><span class="sh"><i></i></span><i></i></div>
+
     <footer class="modern-footer" id="contact">
+        <div class="mv-dust" aria-hidden="true"></div>
         <div class="footer-close">
             <img src="img/Kirby-avatar.jpg" alt="Kirby Gardner" width="192" height="192" loading="lazy">
             <h2>Ready when you are.</h2>
@@ -1291,7 +1304,8 @@
                     if (!target) return;
                     if (sheet.classList.contains('open')) setMenu(false);
                     const offset = id === '#home' ? 0 : 70;
-                    const dest = () => Math.max(0, target.getBoundingClientRect().top + window.pageYOffset - offset);
+                    const tuck = () => Math.max(0, -parseFloat(getComputedStyle(target).marginTop) || 0);
+                    const dest = () => Math.max(0, target.getBoundingClientRect().top + window.pageYOffset + tuck() - offset);
                     window.scrollTo({ top: dest(), behavior: reduce ? 'auto' : 'smooth' });
                     // Lazy images and reveals can shift the page mid-scroll: once it settles, land exactly on the section
                     const settle = () => { if (Math.abs(window.pageYOffset - dest()) > 4) window.scrollTo({ top: dest(), behavior: 'auto' }); };
