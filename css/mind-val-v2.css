@@ -5813,3 +5813,76 @@
         @media (prefers-reduced-motion: reduce) {
             .loc-pin::before, .loc-pin::after { animation: none; opacity: 0.6; }
         }
+
+
+        /* ---------- Footer: closing invitation + neon badge ---------- */
+        .footer-close {
+            position: relative;
+            padding: 4.5rem 2rem 4rem;
+            text-align: center;
+            background: radial-gradient(ellipse at 50% 0%, rgb(var(--c-primary) / 0.22), transparent 60%);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .footer-close img {
+            width: 76px;
+            height: 76px;
+            margin-bottom: 1.1rem;
+            border-radius: 50%;
+            object-fit: cover;
+            box-shadow: 0 0 0 3px #1a1a1a, 0 0 0 5px rgb(var(--c-secondary)), 0 0 30px rgb(var(--c-secondary) / 0.4);
+        }
+
+        .footer-close h2 {
+            margin: 0 0 0.5rem;
+            font-size: clamp(1.8rem, 3.6vw, 2.6rem);
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            color: #ffffff;
+        }
+
+        .footer-close p {
+            max-width: 520px;
+            margin: 0 auto 1.6rem;
+            color: rgba(255, 255, 255, 0.74);
+        }
+
+        .footer-close-row { display: flex; flex-wrap: wrap; gap: 0.9rem; justify-content: center; }
+
+        .footer-close-row .btn-secondary-modern {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            padding: 1.05rem 2rem;
+            font-size: 1rem;
+        }
+
+        .footer-badge {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 0.9rem;
+        }
+
+        .footer-badge .mv-ring { --sz: 76px; }
+        .footer-badge:hover .mv-ring::before { animation-duration: 2.4s; }
+        .footer-badge:hover .mv-ring img { transform: rotate(-8deg) scale(1.05); }
+
+        .footer-word { font-size: 1.65rem; }
+
+        .footer-word small {
+            display: block;
+            margin-top: 4px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.78rem;
+            letter-spacing: 0.02em;
+            text-transform: none;
+            color: rgba(255, 255, 255, 0.6);
+            text-shadow: none;
+        }
+
+        @media (max-width: 768px) {
+            .footer-close { padding: 3.5rem 1.25rem 3rem; }
+            .footer-badge .mv-ring { --sz: 64px; }
+            .footer-word { font-size: 1.4rem; }
+        }
