@@ -6,14 +6,18 @@
  *             (full skin = every role; accent skin = just primary/neon). Must pass checkContrast().
  *   accent    colour for the ornament, message, favicon and toggle when there's no palette
  *   effects   ambient animation (drifting leaves/snow/etc., bats in the hero)
- *   ornament  small neon icon on the hero title (stroke-only SVG paths, 24×24 grid)
+ *   ornament  a neon sign hanging from the header on two wires (stroke-only SVG paths, 24×24 grid). It is
+ *             positioned absolutely, so it never moves the hero headline
  *   ornamentText  a neon text sign in the ornament's place instead (fn of the active date → line or lines);
  *             with an ornament too, the text sits small above the ornament's artwork on one sign
+ *   signColor colour of the hanging sign and the message card (defaults to the theme accent)
  *   icon      favicon artwork when it differs from the ornament
- *   message   one line of seasonal copy under the hero CTA
+ *   message   one line of seasonal copy under the hero lede (above the fold). Set approved: false to keep a
+ *             draft out of the live site until it has been signed off
  *   cobwebs   corner webs in the footer
- *   lights    a strand of neon string lights hanging from the nav (static under reduced motion)
  *   snowman   a neon snowman standing on a snowdrift at the bottom of the footer
+ * Effects: { type: 'drift', preset } falling items, 'fireworks', 'bats', and 'fairy' (a wire-free curtain of tiny
+ *   warm-white lights that frames the headline; stays as a still curtain under reduced motion)
  * Extra theme-specific styling lives at the bottom of css/themes.css, keyed off html[data-theme].
  *
  * Loaded in <head> (not deferred) so the palette is applied before first paint;
@@ -139,6 +143,10 @@
             '<circle cx="12" cy="10" r="1.75"/>' +
             '<path d="M13.6 9.8l1.6.5-1.6.5M12.9 11.3c.5.8.4 1.7-.2 2.2"/>' +
             '<path d="M10.7 19.4v2.3M13.3 19.4v2.3M9.7 22.2l1-.5 1 .5M12.3 22.2l1-.5 1 .5"/>',
+        flower:
+            [0, 72, 144, 216, 288].map(a => '<ellipse cx="12" cy="5.6" rx="2.3" ry="3.3" transform="rotate(' + a + ' 12 9.4)"/>').join('') +
+            '<circle cx="12" cy="9.4" r="1.6"/>' +
+            '<path d="M12 13v9M12 18.2c-1.8-.3-3.1-1.4-3.7-3M12 16.8c1.6-.2 2.8-1.1 3.4-2.5"/>',
         sparkle:
             '<path d="M12 3v5M12 16v5M3 12h5M16 12h5"/>' +
             '<path d="M12 8.5l1 2.5 2.5 1-2.5 1-1 2.5-1-2.5-2.5-1 2.5-1z"/>' +
@@ -192,19 +200,19 @@
             name: 'Winter holidays',
             priority: 10,
             skin: 'full',
-            // String lights at night: traditional Christmas red carries the charge, the neon sign burns
-            // bulb-gold, evergreen is the calm counterpoint and bronze the third voice
+            // True Christmas colours: red carries the charge (and glows red in the neon sign), evergreen is the
+            // calm counterpoint (BODY glows green), gold is the third voice. Tiny warm-white fairy lights frame the hero
             palette: {
-                primary: '#C41E3A', primaryLight: '#E8566B', primaryDeep: '#9A0E22', primaryDark: '#5E0818',
-                button: '#B5121B', buttonDeep: '#7A0A12',
-                secondary: '#9ED9B9', secondaryMid: '#5FB089', secondarySoft: '#B9E6CC', secondaryDark: '#2E6B4F', secondaryInk: '#1F4636',
+                primary: '#C8102E', primaryLight: '#FF5A5F', primaryDeep: '#9A0E22', primaryDark: '#5E0818',
+                button: '#C8102E', buttonDeep: '#7E0A1C',
+                secondary: '#1FA34A', secondaryMid: '#2E9E5B', secondarySoft: '#5CD68B', secondaryDark: '#146B3A', secondaryInk: '#0F4A29',
                 tertiary: '#8A5A00', tertiaryDeep: '#4A3000',
-                neon: '#FFD27A'
+                neon: '#E3242B'
             },
+            signColor: '#F5C451',
             window: y => [day(y, 11, 12), day(y, 11, 27)], // Dec 12 – 27
-            effects: [{ type: 'drift', preset: 'snow' }],
+            effects: [{ type: 'fairy' }],
             ornament: 'tree',
-            lights: true,
             snowman: true,
             message: {
                 text: 'The holidays can hold a lot at once. You don\u2019t have to carry it alone.',
@@ -283,6 +291,8 @@
             priority: 20,
             // Message only: this day is hard for many people, so nothing celebratory
             window: y => around(nthWeekday(y, 4, 0, 2), 1, 0), // Sat + Sun, 2nd Sunday of May
+            ornament: 'flower',
+            signColor: '#FFB3D1',
             message: {
                 text: 'Mother\u2019s Day can hold joy, grief, or both. All of it is welcome here.',
                 cta: 'Schedule intake'
@@ -293,6 +303,8 @@
             name: "Father's Day",
             priority: 20,
             window: y => around(nthWeekday(y, 5, 0, 3), 1, 0), // Sat + Sun, 3rd Sunday of June
+            ornament: 'flower',
+            signColor: '#FFB3D1',
             message: {
                 text: 'Father\u2019s Day can hold joy, grief, or both. All of it is welcome here.',
                 cta: 'Schedule intake'
@@ -392,6 +404,7 @@
     const accent = accentOf(theme);
     root.setAttribute('data-theme', theme.id);
     root.style.setProperty('--theme-accent', accent);
+    root.style.setProperty('--sign-color', theme.signColor || accent);
     if (theme.palette) {
         root.setAttribute('data-skin', theme.skin || 'accent');
         Object.entries(theme.palette).forEach(([role, hex]) => {
@@ -559,11 +572,11 @@
                     measureZones();
                 };
 
-                // Bursts open in the free space either side of the title; where the title fills the width
-                // (phones, small tablets) they sit behind it at reduced strength so the text stays readable
+                // Bursts open in the free space either side of the headline words; where the words fill the width
+                // (phones, small tablets) they sit behind them at reduced strength so the text stays readable
                 let zones = [], strength = 1;
                 const measureZones = () => {
-                    const heroBox = hero.getBoundingClientRect(), titleEl = hero.querySelector('.hero-main-title');
+                    const heroBox = hero.getBoundingClientRect(), titleEl = hero.querySelector('.hero-words');
                     const tb = titleEl ? titleEl.getBoundingClientRect() : { left: W / 2, right: W / 2 };
                     const left = [60, tb.left - heroBox.left - 90], right = [tb.right - heroBox.left + 90, W - 60];
                     zones = [left, right].filter(([a, b]) => b - a >= 160); // room for a whole bloom
@@ -653,6 +666,63 @@
                 window.addEventListener('resize', () => { if (running) size(); });
             },
 
+            // A wire-free curtain of tiny warm-white lights falling from just under the header, long at the edges and
+            // short in the middle so it frames the headline. Soft out-of-focus glows drift behind it. Every light is a
+            // pre-baked glow that only fades in and out (opacity only), so ~150 of them stay cheap. Nothing flashes.
+            fairy() {
+                if (!hero) return;
+                const layer = document.createElement('div');
+                layer.className = 'theme-fairy';
+                layer.setAttribute('aria-hidden', 'true');
+                hero.insertBefore(layer, hero.querySelector('.hero-content'));
+                const build = () => {
+                    layer.textContent = '';
+                    const W = hero.clientWidth;
+                    const narrow = W < 640, step = narrow ? 26 : 34, gapY = narrow ? 21 : 24, maxN = narrow ? 8 : 10;
+                    const frag = document.createDocumentFragment();
+                    const add = (cls, vars) => {
+                        const el = document.createElement('i');
+                        el.className = cls;
+                        setVars(el, vars);
+                        frag.appendChild(el);
+                    };
+                    for (let k = 0; k < (narrow ? 5 : 9); k++) {
+                        const size = rand(26, narrow ? 54 : 78), edge = Math.random() < 0.5 ? rand(0, 26) : rand(74, 100);
+                        add('fb', {
+                            left: (Math.random() < 0.75 ? edge : rand(0, 100)) + '%', top: rand(0, 62) + '%',
+                            width: size + 'px', height: size + 'px', '--o': rand(0.12, 0.3).toFixed(2),
+                            '--dx': rand(-18, 18).toFixed(0) + 'px', '--dy': rand(-12, 12).toFixed(0) + 'px',
+                            'animation-duration': rand(14, 24).toFixed(1) + 's,' + rand(6, 11).toFixed(1) + 's',
+                            'animation-delay': (-rand(0, 20)).toFixed(1) + 's,' + (-rand(0, 10)).toFixed(1) + 's'
+                        });
+                    }
+                    for (let c = 0, cols = Math.floor(W / step) + 1; c < cols; c++) {
+                        const x = c * step + rand(-3, 3), edge = Math.abs(x / W - 0.5) * 2; // 0 centre .. 1 edge
+                        const n = Math.max(1, Math.min(maxN, Math.round(1 + (maxN - 1) * Math.pow(edge, 2.1) + rand(-1, 1.2))));
+                        for (let k = 0; k < n; k++) {
+                            const dur = rand(2.8, 5.6);
+                            add('fl' + (Math.random() < 0.16 ? ' fl-big' : ''), {
+                                left: x.toFixed(1) + 'px', top: (6 + k * gapY + rand(-3, 3) + (c % 2 ? gapY / 2 : 0)).toFixed(1) + 'px',
+                                '--o': (0.55 + 0.45 * (1 - k / (maxN + 2))).toFixed(2),
+                                'animation-duration': dur.toFixed(2) + 's',
+                                'animation-delay': (-(x / W) * 6 - rand(0, dur)).toFixed(2) + 's'
+                            });
+                        }
+                    }
+                    layer.appendChild(frag);
+                };
+                build();
+                let resizeTimer, lastW = hero.clientWidth;
+                window.addEventListener('resize', () => {
+                    clearTimeout(resizeTimer);
+                    resizeTimer = setTimeout(() => { if (hero.clientWidth !== lastW) { lastW = hero.clientWidth; build(); } }, 200);
+                });
+                // Pause the glow while the hero is off-screen
+                if ('IntersectionObserver' in window) {
+                    new IntersectionObserver(([entry]) => layer.classList.toggle('paused', !entry.isIntersecting)).observe(hero);
+                }
+            },
+
             bats() {
                 if (!hero) return;
                 const bat = '<svg viewBox="0 0 24 12" aria-hidden="true"><path d="M12 4.2c.5-1.1 1.2-1.8 1.8-2-.1.8.1 1.5.5 2.1C15.8 2.8 18.8 1.7 24 2.1c-2 1.2-3 3-3 5-1.4-.8-3-.6-4 .6-.6-1-1.8-1.4-3-1-.6.8-1.2 1.6-2 2.4-.8-.8-1.4-1.6-2-2.4-1.2-.4-2.4 0-3 1-1-1.2-2.6-1.4-4-.6 0-2-1-3.8-3-5 5.2-.4 8.2.7 9.7 2.2.4-.6.6-1.3.5-2.1.6.2 1.3.9 1.8 2z"/></svg>';
@@ -677,71 +747,77 @@
         if (!reducedMotion && theme.effects) {
             theme.effects.forEach(effect => EFFECTS[effect.type](effect));
             addDecorToggle();
+        } else if (theme.effects) {
+            // Reduced motion: the fairy-light curtain stays as a still, non-animated accent
+            theme.effects.filter(effect => effect.type === 'fairy').forEach(effect => EFFECTS.fairy(effect));
         }
 
-        // ---------- Hero ornament ----------
-        const title = document.querySelector('.hero-main-title');
-        if (title && (theme.ornament || theme.ornamentText)) {
-            const ornament = document.createElement('span');
-            ornament.setAttribute('aria-hidden', 'true');
+        // ---------- Hero sign: a neon plate hanging from the header on two wires ----------
+        // Absolutely positioned inside the hero, so it never moves the headline.
+        if (hero && (theme.ornament || theme.ornamentText)) {
+            const pos = document.createElement('div');
+            pos.className = 'theme-sign-pos';
+            pos.setAttribute('aria-hidden', 'true');
+            const sign = document.createElement('div');
+            sign.className = 'theme-sign';
+            sign.innerHTML = '<span class="wire wire-l"></span><span class="wire wire-r"></span>';
+            const plate = document.createElement('div');
+            plate.className = 'sign-plate';
+            const withIcon = Boolean(theme.ornament);
             if (theme.ornamentText) {
-                ornament.className = 'theme-ornament theme-ornament-text';
-                const withIcon = Boolean(theme.ornament);
-                [].concat(theme.ornamentText(today)).forEach((line, n, lines) => {
+                const lines = [].concat(theme.ornamentText(today));
+                lines.forEach((line, n) => {
                     const span = document.createElement('span');
                     // the last line is the sign's headline unless artwork follows it
                     span.className = 'sign-line' + (withIcon || n < lines.length - 1 ? ' sign-line-small' : '');
                     span.textContent = line;
-                    ornament.appendChild(span);
+                    plate.appendChild(span);
                 });
-                if (withIcon) {
-                    const icon = document.createElement('span');
-                    icon.className = 'sign-icon';
-                    icon.innerHTML = '<svg viewBox="0 0 24 24">' + ORNAMENTS[theme.ornament] + '</svg>';
-                    ornament.appendChild(icon);
-                }
-            } else {
-                ornament.className = 'theme-ornament';
-                ornament.innerHTML = '<svg viewBox="0 0 24 24">' + ORNAMENTS[theme.ornament] + '</svg>';
             }
-            title.classList.add('has-ornament');
-            title.appendChild(ornament);
-            if (theme.ornamentText) {
-                // A text sign sits above the title (anchored by its bottom edge); give the title enough
-                // room above it for the whole sign plus clearance under the fixed nav
-                const fit = () => {
-                    title.style.marginTop = '';
-                    const overhang = title.getBoundingClientRect().top - ornament.getBoundingClientRect().top;
-                    const base = parseFloat(getComputedStyle(title).marginTop) || 0;
-                    title.style.marginTop = Math.max(base, overhang + 20) + 'px';
-                };
-                fit();
-                if (document.fonts) document.fonts.ready.then(fit);
-                window.addEventListener('resize', fit);
+            if (withIcon) {
+                const icon = document.createElement('span');
+                icon.className = 'sign-icon';
+                icon.innerHTML = '<svg viewBox="0 0 24 24">' + ORNAMENTS[theme.ornament] + '</svg>';
+                plate.appendChild(icon);
             }
+            sign.appendChild(plate);
+            pos.appendChild(sign);
+            hero.appendChild(pos);
+            root.classList.add('has-sign');
         }
 
-        // ---------- Message: one line under the hero call to action ----------
-        if (theme.message) {
+        // ---------- Message: one line under the hero lede (above the fold) ----------
+        // message.approved === false keeps a draft off the live site until it has been signed off
+        if (theme.message && theme.message.approved !== false) {
             const openContact = e => {
                 if (typeof window.openContactModal === 'function') {
                     e.preventDefault();
                     window.openContactModal();
                 }
             };
-            const cta = document.querySelector('.hero-cta-section');
-            if (cta) {
+            const lede = document.querySelector('.hero-lede');
+            if (lede) {
                 const note = document.createElement('p');
                 note.className = 'theme-message';
-                note.appendChild(document.createTextNode(theme.message.text + ' '));
+                const iconArt = ORNAMENTS[theme.icon || theme.ornament];
+                if (iconArt) {
+                    const icon = document.createElement('span');
+                    icon.className = 'theme-message-icon';
+                    icon.setAttribute('aria-hidden', 'true');
+                    icon.innerHTML = '<svg viewBox="0 0 24 24">' + iconArt + '</svg>';
+                    note.appendChild(icon);
+                }
+                const text = document.createElement('span');
+                text.appendChild(document.createTextNode(theme.message.text + ' '));
                 const link = document.createElement('a');
                 link.href = '#contact';
                 link.className = 'theme-message-cta';
                 link.textContent = theme.message.cta;
                 link.insertAdjacentHTML('beforeend', ' <i class="fas fa-arrow-right" aria-hidden="true"></i>');
                 link.addEventListener('click', openContact);
-                note.appendChild(link);
-                cta.insertAdjacentElement('afterend', note);
+                text.appendChild(link);
+                note.appendChild(text);
+                lede.insertAdjacentElement('afterend', note);
             }
         }
 
@@ -777,32 +853,6 @@
             footerInner.appendChild(scene);
         }
 
-        // ---------- String lights hanging from the nav ----------
-        const nav = document.querySelector('.modern-nav');
-        if (nav && theme.lights) {
-            const strand = document.createElement('div');
-            strand.className = 'theme-lights';
-            strand.setAttribute('aria-hidden', 'true');
-            const SPAN = 56, H = 22;
-            const draw = () => {
-                const w = Math.ceil(window.innerWidth / SPAN) * SPAN;
-                // The wire runs straight along the nav's bottom border; each bulb hangs directly off it
-                let bulbs = '';
-                for (let x = SPAN / 2, k = 0; x < w; x += SPAN, k++) {
-                    bulbs += '<g class="bulb bulb-' + (k % 4) + '" style="--i:' + k + '">' +
-                        '<rect x="' + (x - 2.1) + '" y="0.5" width="4.2" height="3.6" rx="1" class="bulb-cap"/>' +
-                        '<ellipse cx="' + x + '" cy="9.6" rx="4" ry="5.8"/></g>';
-                }
-                strand.innerHTML = '<svg width="' + w + '" height="' + H + '" viewBox="0 0 ' + w + ' ' + H + '">' +
-                    '<path class="wire" d="M0,0.75 H' + w + '"/>' + bulbs + '</svg>';
-            };
-            draw();
-            let resizeTimer;
-            window.addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(draw, 200); });
-            nav.appendChild(strand);
-            root.classList.add('has-lights');
-        }
-
         // ---------- Favicon (ornament on a dark tile, in the accent colour) ----------
         const faviconArt = ORNAMENTS[theme.icon || theme.ornament];
         if (faviconArt) {
@@ -818,11 +868,17 @@
         }
 
         // ---------- Visitor control: hide animated decorations (remembered per device) ----------
+        // A labelled pill at the foot of the hero ("Snow on · hide"), remembered per device.
         function addDecorToggle() {
             const KEY = 'mv_decor_hidden';
             const root = document.documentElement;
             const read = () => { try { return localStorage.getItem(KEY) === '1'; } catch (e) { return false; } };
             const write = hidden => { try { localStorage.setItem(KEY, hidden ? '1' : '0'); } catch (e) { /* storage unavailable */ } };
+
+            const first = theme.effects[0] || {};
+            const NAMES = { snow: 'Snow', leaves: 'Leaves', confetti: 'Confetti', hearts: 'Hearts', shamrocks: 'Shamrocks' };
+            const what = first.type === 'drift' ? (NAMES[first.preset] || 'Effects')
+                : ({ fireworks: 'Fireworks', bats: 'Bats', fairy: 'Lights' }[first.type] || 'Effects');
 
             const btn = document.createElement('button');
             btn.type = 'button';
@@ -831,8 +887,8 @@
                 root.classList.toggle('decor-hidden', hidden);
                 btn.setAttribute('aria-pressed', String(hidden));
                 btn.setAttribute('aria-label', hidden ? 'Show seasonal decorations' : 'Hide seasonal decorations');
-                btn.title = btn.getAttribute('aria-label');
-                btn.innerHTML = '<i class="fas ' + (hidden ? 'fa-wand-magic-sparkles' : 'fa-eye-slash') + '" aria-hidden="true"></i>';
+                btn.innerHTML = '<i class="fas ' + (hidden ? 'fa-wand-magic-sparkles' : 'fa-eye-slash') + '" aria-hidden="true"></i>' +
+                    '<span>' + what + (hidden ? ' off \u00b7 show' : ' on \u00b7 hide') + '</span>';
             };
             btn.addEventListener('click', () => {
                 const hidden = !root.classList.contains('decor-hidden');
@@ -840,7 +896,7 @@
                 render(hidden);
             });
             render(read());
-            document.body.appendChild(btn);
+            (document.querySelector('.hero-content') || document.body).appendChild(btn);
             root.classList.add('has-decor-toggle');
         }
     }

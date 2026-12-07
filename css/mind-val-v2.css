@@ -3198,6 +3198,7 @@
         /* ---------- Shared: neon ring (logo badge in the header and footer) ---------- */
         .mv-ring {
             --sz: 64px;
+            background: #111116; /* on the ring, not the <img>, so the skinned white-mark filter doesn't turn the fill white */
             position: relative;
             width: var(--sz);
             height: var(--sz);
@@ -3237,7 +3238,6 @@
             width: calc(100% - 12px);
             height: calc(100% - 12px);
             border-radius: 50%;
-            background: #111116;
             transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
         }
 

@@ -64,98 +64,107 @@
             to   { transform: translateX(var(--sway)) rotate(var(--rot-end)) rotateX(var(--flip)); }
         }
 
-        /* ---------- Shared: hero ornament (neon icon on the title) ---------- */
-        .hero-main-title.has-ornament {
-            display: inline-block;
-            position: relative;
-            margin-top: 2.5rem; /* keeps the ornament clear of the fixed nav */
+        /* ---------- Shared: hanging neon sign ---------- */
+        /* The header height, so signs and the fairy-light curtain start right under it */
+        :root { --mv-nav-h: 99px; }
+
+        .theme-sign-pos {
+            position: absolute;
+            z-index: 4;
+            top: var(--mv-nav-h);
+            left: 87.5%;
+            transform: translateX(-50%);
+            pointer-events: none;
         }
 
-        .theme-ornament {
+        .theme-sign {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transform-origin: 50% 0;
+            animation: theme-sway 7s ease-in-out infinite;
+        }
+
+        @keyframes theme-sway {
+            0%, 100% { transform: rotate(-1.6deg); }
+            50%      { transform: rotate(1.6deg); }
+        }
+
+        .theme-sign .wire {
             position: absolute;
-            top: -0.32em;
-            right: -0.7em;
-            width: 0.72em;
-            height: 0.72em;
-            color: #fff;
-            transform: rotate(12deg);
-            pointer-events: none;
-            filter:
-                drop-shadow(0 0 2px var(--theme-accent))
-                drop-shadow(0 0 8px var(--theme-accent))
-                drop-shadow(0 0 22px var(--theme-accent));
+            top: 0;
+            width: 1.5px;
+            height: 36px;
+            background: linear-gradient(rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.6));
+        }
+
+        .theme-sign .wire::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -2px;
+            width: 5.5px;
+            height: 3px;
+            border-radius: 2px;
+            background: rgba(255, 255, 255, 0.5);
+        }
+
+        .theme-sign .wire-l { left: 22%; }
+        .theme-sign .wire-r { right: 22%; }
+
+        .sign-plate {
+            margin-top: 36px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            min-width: 84px;
+            padding: 10px 16px;
+            border-radius: 16px;
+            border: 1.5px solid color-mix(in srgb, var(--sign-color) 70%, transparent);
+            background: rgba(10, 10, 14, 0.62);
+            box-shadow:
+                0 0 14px color-mix(in srgb, var(--sign-color) 40%, transparent),
+                inset 0 0 14px color-mix(in srgb, var(--sign-color) 22%, transparent);
             animation: ornament-ignite 2.4s ease-out 0.8s both;
         }
 
-        .theme-ornament svg {
+        .sign-icon {
             display: block;
-            width: 100%;
-            height: 100%;
-            fill: none;
-            stroke: currentColor;
-            stroke-width: 1.3;
-            stroke-linecap: round;
-            stroke-linejoin: round;
-        }
-
-        /* Text variant (e.g. the New Year's year): Tilt Neon with its full glow stack, never bare */
-        /* Anchored by its bottom edge so a multi-line sign always sits above the title, never on it */
-        .theme-ornament-text {
-            width: auto;
-            height: auto;
-            top: auto;
-            bottom: calc(100% - 0.1em);
-            right: -0.6em;
-            font-size: 0.34em;
-            line-height: 1;
-            letter-spacing: 0.06em;
-            transform: rotate(-8deg);
-            filter: none;
-            text-shadow:
-                0 0 4px var(--theme-accent),
-                0 0 12px var(--theme-accent),
-                0 0 28px var(--theme-accent),
-                0 0 48px var(--theme-accent);
-        }
-
-        .hero-main-title.has-ornament:has(.theme-ornament-text) {
-            margin-top: 4.5rem;
-        }
-
-        .theme-ornament-text .sign-line {
-            display: block;
-            text-align: center;
-            white-space: nowrap;
-        }
-
-        .theme-ornament-text .sign-line-small {
-            font-size: 0.5em;
-            letter-spacing: 0.1em;
-            margin-bottom: 0.2em;
-        }
-
-        /* Artwork on a text sign (e.g. Thanksgiving's turkey under "Happy Thanksgiving") */
-        .theme-ornament-text .sign-icon {
-            display: block;
-            width: 2.8em;
-            height: 2.8em;
-            margin: 0.15em auto 0;
+            width: 54px;
+            height: 54px;
+            color: #fff;
             filter:
-                drop-shadow(0 0 2px var(--theme-accent))
-                drop-shadow(0 0 8px var(--theme-accent))
-                drop-shadow(0 0 18px var(--theme-accent));
+                drop-shadow(0 0 2px var(--sign-color))
+                drop-shadow(0 0 8px var(--sign-color))
+                drop-shadow(0 0 18px var(--sign-color));
         }
 
-        .theme-ornament-text .sign-icon svg {
+        .sign-icon svg {
             display: block;
             width: 100%;
             height: 100%;
             fill: none;
             stroke: currentColor;
-            stroke-width: 1.3;
+            stroke-width: 1.5;
             stroke-linecap: round;
             stroke-linejoin: round;
         }
+
+        /* Text lines: Tilt Neon with its full glow stack, never bare */
+        .sign-line {
+            font-family: 'Tilt Neon', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            line-height: 1.05;
+            white-space: nowrap;
+            color: #fff;
+            font-size: 1.5rem;
+            text-shadow: 0 0 4px #fff, 0 0 10px var(--sign-color), 0 0 22px var(--sign-color);
+        }
+
+        .sign-line-small { font-size: 0.78rem; }
 
         /* Lights up once like a neon tube, then holds steady */
         @keyframes ornament-ignite {
@@ -167,60 +176,72 @@
             40%, 100% { opacity: 1; }
         }
 
-        /* Narrow screens: the title wraps, so the ornament hangs centred above it */
+        /* Phones: a smaller plate, and the hero's content starts below it so it never overlaps the text */
         @media (max-width: 768px) {
-            .hero-main-title.has-ornament {
-                margin-top: 0.55em;
-            }
+            :root { --mv-nav-h: 75px; }
 
-            .theme-ornament {
-                top: -0.75em;
-                right: auto;
-                left: 50%;
-                width: 0.62em;
-                height: 0.62em;
-                transform: translateX(-50%);
-            }
+            /* anchor to the right edge so a wide text sign ("Happy Thanksgiving") can never run off-screen */
+            .theme-sign-pos { left: auto; right: 12px; transform: none; }
 
-            .theme-ornament-text {
-                width: auto;
-                height: auto;
-                top: auto;
-                bottom: calc(100% + 0.1em);
-                font-size: 0.5em;
-                transform: translateX(-50%) rotate(-4deg);
-            }
+            .sign-plate { min-width: 64px; padding: 8px 12px; }
+            .sign-icon { width: 36px; height: 36px; }
+            .sign-line { font-size: 1.15rem; }
+            .sign-line-small { font-size: 0.66rem; }
 
-            .hero-main-title.has-ornament:has(.theme-ornament-text) {
-                margin-top: 1.6em;
-            }
+            .has-sign .hero-section .hero-content { padding-top: 12.25rem; }
         }
 
-        /* ---------- Shared: theme message (under the hero call to action) ---------- */
+        /* ---------- Shared: theme message (under the hero lede, above the fold) ---------- */
         .theme-message {
-            max-width: 46ch;
-            margin: 1.75rem auto 0;
-            color: rgba(255, 255, 255, 0.82);
-            font-size: 0.98rem;
-            line-height: 1.6;
-            text-wrap: balance;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            width: fit-content;
+            max-width: min(640px, 100%);
+            margin: -0.5rem auto 1.75rem;
+            padding: 0.65rem 0.8rem 0.65rem 0.9rem;
+            text-align: left;
+            color: rgba(255, 255, 255, 0.92);
+            font-size: 0.95rem;
+            line-height: 1.5;
+            border-radius: 18px;
+            background: color-mix(in srgb, var(--sign-color) 12%, rgba(255, 255, 255, 0.03));
+            border: 1px solid color-mix(in srgb, var(--sign-color) 45%, transparent);
+            box-shadow: 0 0 24px color-mix(in srgb, var(--sign-color) 18%, transparent);
+        }
+
+        .theme-message-icon {
+            flex: none;
+            width: 26px;
+            height: 26px;
+            color: #fff;
+            filter: drop-shadow(0 0 4px var(--sign-color));
+        }
+
+        .theme-message-icon svg {
+            display: block;
+            width: 100%;
+            height: 100%;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 1.6;
+            stroke-linecap: round;
+            stroke-linejoin: round;
         }
 
         .theme-message-cta {
-            color: rgb(var(--c-primary-light));
-            font-weight: 600;
+            color: #fff;
+            font-weight: 700;
             white-space: nowrap;
-            text-decoration: underline;
-            text-decoration-thickness: 1px;
-            text-underline-offset: 0.3em;
-            text-decoration-color: rgb(var(--c-primary-light) / 0.45);
-            transition: text-decoration-color 0.2s ease, color 0.2s ease;
+            text-decoration: none;
+            border-bottom: 1px solid color-mix(in srgb, var(--sign-color) 70%, transparent);
+            transition: border-color 0.2s ease;
         }
 
         .theme-message-cta:hover,
         .theme-message-cta:focus-visible {
             color: #fff;
-            text-decoration-color: currentColor;
+            border-bottom-color: currentColor;
         }
 
         .theme-message-cta i {
@@ -320,96 +341,116 @@
             }
         }
 
-        /* ---------- Shared: string lights hanging from the nav ---------- */
-        .theme-lights {
-            position: absolute;
-            left: 0;
-            right: 0;
-            top: calc(100% - 1px); /* the wire sits on the nav's bottom border */
-            height: 22px;
-            overflow: hidden;
-            pointer-events: none;
-        }
-
-        .theme-lights svg {
-            display: block;
-        }
-
-        .theme-lights .wire {
-            fill: none;
-            stroke: rgba(255, 255, 255, 0.38);
-            stroke-width: 1.5;
-        }
-
-        .theme-lights .bulb-cap {
-            fill: #3a3a3a;
-        }
-
-        .theme-lights .bulb {
-            filter: drop-shadow(0 0 3px currentColor) drop-shadow(0 0 8px currentColor);
-            /* slow, staggered breathing — never a flash */
-            animation: bulb-glow 3.6s ease-in-out calc(var(--i) * -0.7s) infinite alternate;
-        }
-
-        .theme-lights .bulb ellipse { fill: currentColor; }
-        .theme-lights .bulb-0 { color: var(--neon-glow, rgb(var(--c-primary-light))); }
-        .theme-lights .bulb-1 { color: rgb(var(--c-primary-light)); }
-        .theme-lights .bulb-2 { color: rgb(var(--c-secondary)); }
-        .theme-lights .bulb-3 { color: #FFF4DE; }
-
-        @keyframes bulb-glow {
-            from { opacity: 0.6; }
-            to   { opacity: 1; }
-        }
-
-        .decor-hidden .theme-lights {
-            display: none;
-        }
-
-        /* The strand hangs below the nav, so the hero title needs extra clearance for its ornament */
-        .has-lights .hero-main-title.has-ornament {
-            margin-top: 3.75rem;
-        }
-
-        @media (max-width: 768px) {
-            .has-lights .hero-main-title.has-ornament {
-                margin-top: calc(0.55em + 1.5rem);
-            }
-        }
-
         /* ---------- Shared: visitor toggle to hide animated decorations ---------- */
+        /* A labelled pill at the foot of the hero ("Snow on \00b7 hide"); a normal-flow row on phones */
         .theme-toggle {
-            position: fixed;
-            left: 20px;
-            bottom: 20px;
-            z-index: 1001;
-            width: 42px;
-            height: 42px;
-            display: flex;
+            position: absolute;
+            left: 18px;
+            bottom: 16px;
+            z-index: 5;
+            display: inline-flex;
             align-items: center;
-            justify-content: center;
-            border-radius: 50%;
+            gap: 0.5rem;
+            min-height: 40px;
+            padding: 0 0.9rem;
+            border-radius: 999px;
             border: 1px solid rgba(255, 255, 255, 0.18);
-            background: rgba(20, 20, 26, 0.88);
-            color: rgba(255, 255, 255, 0.75);
-            font-size: 0.95rem;
+            background: rgba(0, 0, 0, 0.45);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            color: rgba(255, 255, 255, 0.85);
+            font-family: inherit;
+            font-size: 0.76rem;
+            font-weight: 600;
             cursor: pointer;
-            transition: color 0.2s ease, border-color 0.2s ease, bottom 0.4s ease;
+            transition: color 0.2s ease, border-color 0.2s ease;
         }
+
+        .theme-toggle .fas { color: var(--sign-color, var(--theme-accent)); }
 
         .theme-toggle:hover,
         .theme-toggle:focus-visible {
             color: #fff;
-            border-color: var(--theme-accent, var(--primary-pink));
+            border-color: var(--sign-color, var(--theme-accent, var(--primary-pink)));
         }
 
-        .sticky-bar-active .theme-toggle {
-            bottom: 5rem;
-        }
-
-        .decor-hidden .theme-layer {
+        .decor-hidden .theme-layer,
+        .decor-hidden .theme-fairy {
             display: none;
         }
+
+        @media (max-width: 768px) {
+            .theme-toggle {
+                position: static;
+                margin: 1.25rem auto 0;
+            }
+        }
+
+        /* ---------- Shared: fairy-light curtain (Winter holidays) ---------- */
+        .theme-fairy {
+            position: absolute;
+            left: 0;
+            right: 0;
+            top: var(--mv-nav-h);
+            bottom: 0;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        /* A faint warm wash falling from the top corners */
+        .theme-fairy::before {
+            content: '';
+            position: absolute;
+            inset: 0 0 auto 0;
+            height: 300px;
+            background:
+                radial-gradient(ellipse 30% 70% at 0% 0%, rgba(255, 214, 150, 0.1), transparent 70%),
+                radial-gradient(ellipse 30% 70% at 100% 0%, rgba(255, 214, 150, 0.1), transparent 70%),
+                linear-gradient(180deg, rgba(255, 220, 160, 0.05), transparent 60%);
+        }
+
+        .theme-fairy i { position: absolute; display: block; will-change: opacity; }
+
+        /* Each light is a pre-baked glow that only fades in and out (opacity only, so it stays cheap) */
+        .theme-fairy .fl {
+            width: 16px;
+            height: 16px;
+            margin: -8px;
+            border-radius: 50%;
+            background: radial-gradient(circle, #FFFDF6 0 1.5px, rgba(255, 244, 214, 0.9) 2.2px, rgba(255, 222, 160, 0.38) 3.6px, rgba(255, 206, 130, 0.12) 5.5px, transparent 8px);
+            opacity: var(--o);
+            animation: theme-fairy-glow ease-in-out infinite;
+        }
+
+        .theme-fairy .fl-big {
+            width: 22px;
+            height: 22px;
+            margin: -11px;
+            background: radial-gradient(circle, #FFFEF8 0 2px, rgba(255, 244, 214, 0.92) 2.8px, rgba(255, 222, 160, 0.4) 4.6px, rgba(255, 206, 130, 0.13) 7.5px, transparent 11px);
+        }
+
+        @keyframes theme-fairy-glow {
+            0%, 100% { opacity: calc(var(--o) * 0.35); }
+            50%      { opacity: var(--o); }
+        }
+
+        /* Out-of-focus glows drifting behind the curtain */
+        .theme-fairy .fb {
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255, 238, 205, 0.55) 0%, rgba(255, 226, 175, 0.28) 46%, rgba(255, 214, 150, 0) 70%);
+            opacity: var(--o);
+            will-change: transform, opacity;
+            animation: theme-fairy-drift ease-in-out infinite alternate, theme-fairy-breathe ease-in-out infinite;
+        }
+
+        @keyframes theme-fairy-drift { to { transform: translate3d(var(--dx), var(--dy), 0); } }
+
+        @keyframes theme-fairy-breathe {
+            0%, 100% { opacity: var(--o); }
+            50%      { opacity: calc(var(--o) * 0.45); }
+        }
+
+        .theme-fairy.paused i { animation-play-state: paused; }
 
         /* ---------- Shared: firework blooms in the hero ---------- */
         .theme-fireworks {
@@ -485,7 +526,11 @@
         @media (prefers-reduced-motion: reduce) {
             .theme-layer,
             .theme-toggle { display: none; }
-            .theme-ornament { animation: none; }
+            .theme-sign,
+            .sign-plate { animation: none; }
+            /* the fairy-light curtain stays, as a still accent */
+            .theme-fairy i { animation: none; }
+            .theme-fairy .fl { opacity: calc(var(--o) * 0.8); }
         }
 
         /* ==========================================================
@@ -508,13 +553,6 @@
 
         html[data-skin] .yoga-pill {
             background: linear-gradient(to bottom, rgb(var(--c-primary-deep)), #000000);
-        }
-
-        /* Keep the copyright line clear of the decorations toggle and scroll-to-top button on phones */
-        @media (max-width: 768px) {
-            .has-decor-toggle .footer-bottom {
-                padding-bottom: 5.5rem;
-            }
         }
 
         /* Halloween — the primary aurora blobs burn brighter than the text-safe primary */
