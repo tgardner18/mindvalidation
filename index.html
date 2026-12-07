@@ -1110,7 +1110,7 @@
             </div>
 
             <div class="loc-virtual" data-aos="fade-up" data-aos-delay="100">
-                <i class="fas fa-video" aria-hidden="true"></i><b>Not near Nashua?</b> Virtual sessions for adults in <span class="st">MA</span><span class="st">NH</span><span class="st">VT</span>
+                <span class="lv-text"><i class="fas fa-video" aria-hidden="true"></i><b>Not near Nashua?</b> Virtual sessions for adults in</span><span class="lv-states"><span class="st">MA</span><span class="st">NH</span><span class="st">VT</span></span>
             </div>
         </div>
     </section>
@@ -1340,13 +1340,8 @@
                 const max = document.documentElement.scrollHeight - window.innerHeight;
                 progress.style.setProperty('--p', (max > 0 ? Math.min(1, y / max) : 0).toFixed(4));
 
-                // On phones the bar tucks away while reading down and returns on the way back up
-                if (isNarrow() && !sheet.classList.contains('open')) {
-                    if (y > lastY + 4 && y > 180) nav.classList.add('nav-hidden');
-                    else if (y < lastY - 4) nav.classList.remove('nav-hidden');
-                } else {
-                    nav.classList.remove('nav-hidden');
-                }
+                // The bar always stays in view, on phones too
+                nav.classList.remove('nav-hidden');
                 lastY = y;
 
                 // Active section
