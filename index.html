@@ -248,7 +248,7 @@
                 "mainEntity": [
                     {
                         "@type": "Question",
-                        "name": "What types of therapy does Mind Validation offer?",
+                        "name": "What types of therapy do you offer?",
                         "acceptedAnswer": {
                             "@type": "Answer",
                             "text": "Kirby Gardner, LCMHC offers Cognitive Behavioral Therapy (CBT), Dialectical Behavior Therapy (DBT), trauma-focused therapy, and mindfulness-based approaches. All therapy is evidence-based and tailored to individual client needs, focusing on practical skills and lasting change."
@@ -256,7 +256,7 @@
                     },
                     {
                         "@type": "Question",
-                        "name": "Who can benefit from therapy at Mind Validation?",
+                        "name": "Who is therapy here for?",
                         "acceptedAnswer": {
                             "@type": "Answer",
                             "text": "Mind Validation serves adults dealing with anxiety, depression, ADHD, trauma, emotional regulation challenges, relationship issues, stress management, and life transitions. Whether you're struggling with daily stress or working through deeper challenges, compassionate support is available."
@@ -264,15 +264,15 @@
                     },
                     {
                         "@type": "Question",
-                        "name": "Do you offer virtual therapy?",
+                        "name": "Do you offer virtual sessions?",
                         "acceptedAnswer": {
                             "@type": "Answer",
-                            "text": "Yes. Kirby offers both in-person sessions at the downtown Nashua, NH office and virtual sessions for adults located in Massachusetts, New Hampshire, and Vermont. Day and evening appointments are available."
+                            "text": "Yes. Kirby offers both in-person sessions at the downtown Nashua, NH office and virtual sessions for adults located in Massachusetts, New Hampshire, and Vermont. Flexible scheduling is available."
                         }
                     },
                     {
                         "@type": "Question",
-                        "name": "Where is Mind Validation located?",
+                        "name": "Where is the office?",
                         "acceptedAnswer": {
                             "@type": "Answer",
                             "text": "Mind Validation is conveniently located in downtown Nashua, New Hampshire at 92 Main Street Suite #105. The entrance is between Casa Vieja Mexican Grill and Giant of Siam restaurants. The location is accessible through public transportation and street parking is typically available."
@@ -280,7 +280,7 @@
                     },
                     {
                         "@type": "Question",
-                        "name": "Does Mind Validation offer yoga classes?",
+                        "name": "Do you offer yoga classes?",
                         "acceptedAnswer": {
                             "@type": "Answer",
                             "text": "Yes, Kirby is a Yoga Alliance certified instructor (RYT-200) offering mindful Vinyasa yoga classes by appointment. Classes are suitable for all levels and focus on mind-body connection, stress resilience, increased body awareness, and creating a gentle community experience with personalized guidance."
@@ -304,7 +304,7 @@
                     },
                     {
                         "@type": "Question",
-                        "name": "What makes Mind Validation different from other therapy practices?",
+                        "name": "What makes this practice different?",
                         "acceptedAnswer": {
                             "@type": "Answer",
                             "text": "Mind Validation combines clinical expertise with a holistic approach to wellness. Kirby's unique integration of evidence-based therapy (CBT, DBT) with mindfulness and yoga creates a comprehensive mind-body healing experience. With over a decade of clinical experience and multiple certifications, you receive compassionate, personalized care that addresses your whole self."
@@ -344,7 +344,7 @@
                 "name": "Kirby Gardner, LCMHC - Therapy & Yoga in Nashua NH | Mind Validation",
                 "description": "Licensed therapist offering CBT, DBT, trauma-informed therapy and mindful yoga. Specialized care for anxiety, depression, ADHD and emotional regulation in downtown Nashua, NH.",
                 "inLanguage": "en-US",
-                "dateModified": "2026-10-10",
+                "dateModified": "2026-12-07",
                 "isPartOf": { "@id": "https://mindvalidation.com/#website" },
                 "about": { "@id": "https://mindvalidation.com/#business" },
                 "mainEntity": { "@id": "https://mindvalidation.com/#business" },
@@ -370,35 +370,54 @@
 <body>
     <a href="#main" class="skip-link">Skip to main content</a>
     <!-- Modern Navigation -->
-    <nav class="modern-nav">
+    <nav class="modern-nav" aria-label="Primary">
         <div class="nav-container">
-            <a href="#home" class="logo">
-                <img src="img/MindValidation-Logo.png" alt="Mind Validation logo" width="833" height="837">
+            <a href="#home" class="logo-lockup" aria-label="Mind Validation, back to top">
+                <span class="mv-ring"><img src="img/MindValidation-Logo.png" alt="" width="833" height="837"></span>
+                <span class="mv-wordmark logo-word">Mind Validation<small>Therapy &amp; yoga &middot; Nashua, NH</small></span>
             </a>
 
             <ul class="nav-links">
-                <li><a href="#home" class="active">Home</a></li>
                 <li><a href="#about">About</a></li>
                 <li><a href="#services">Services</a></li>
                 <li><a href="#yoga">Yoga</a></li>
                 <li><a href="#certifications">Credentials</a></li>
                 <li><a href="#faq">FAQ</a></li>
-                <li><a href="#location">Location</a></li>
-                <li><a href="#" class="nav-cta contact-modal-trigger">Contact Me</a></li>
+                <li><a href="#location">Visit</a></li>
+                <li class="nav-marker-li" aria-hidden="true"><span class="nav-marker"></span></li>
             </ul>
+            <a href="#" class="nav-cta contact-modal-trigger">Schedule intake</a>
 
-            <div class="mobile-toggle">
-                <span></span>
-                <span></span>
-                <span></span>
-            </div>
+            <button type="button" class="nav-menu-btn" id="navMenuBtn" aria-expanded="false" aria-controls="navSheet">
+                <span class="nav-burger" aria-hidden="true"><i></i><i></i></span>
+                <span class="nav-menu-label">Menu</span>
+            </button>
+            <span class="nav-progress" id="navProgress" aria-hidden="true"></span>
         </div>
     </nav>
 
-    <main id="main">
-    <!-- New Hero Section -->
-    <section id="home" class="hero-section">
+    <!-- Full-screen menu (phones and tablets) -->
+    <div class="nav-sheet" id="navSheet" aria-hidden="true">
+        <ol>
+            <li><a href="#about"><span>About<em>Meet Kirby</em></span><i class="fas fa-arrow-right" aria-hidden="true"></i></a></li>
+            <li><a href="#services"><span>Services<em>What brings you here?</em></span><i class="fas fa-arrow-right" aria-hidden="true"></i></a></li>
+            <li><a href="#yoga"><span>Yoga<em>Small-group Vinyasa</em></span><i class="fas fa-arrow-right" aria-hidden="true"></i></a></li>
+            <li><a href="#certifications"><span>Credentials<em>Licensed and certified</em></span><i class="fas fa-arrow-right" aria-hidden="true"></i></a></li>
+            <li><a href="#faq"><span>FAQ<em>Questions, answered</em></span><i class="fas fa-arrow-right" aria-hidden="true"></i></a></li>
+            <li><a href="#location"><span>Visit<em>92 Main Street, Nashua</em></span><i class="fas fa-arrow-right" aria-hidden="true"></i></a></li>
+        </ol>
+        <div class="nav-sheet-foot">
+            <a href="#" class="btn-primary-modern contact-modal-trigger">Schedule intake</a>
+            <div class="nav-quick">
+                <a href="tel:+19515472909"><i class="fas fa-phone" aria-hidden="true"></i>Call</a>
+                <a href="mailto:mindvalidation@gmail.com"><i class="fas fa-envelope" aria-hidden="true"></i>Email</a>
+            </div>
+        </div>
+    </div>
 
+    <main id="main">
+    <!-- Hero: the brand lives in the header, so the neon sign spells out the promise -->
+    <section id="home" class="hero-section">
         <!-- Aurora Blob Background -->
         <div class="hero-aurora" aria-hidden="true">
             <div class="aurora-blob aurora-blob-1"></div>
@@ -406,365 +425,424 @@
             <div class="aurora-blob aurora-blob-3"></div>
             <div class="aurora-blob aurora-blob-4"></div>
         </div>
-
         <!-- Gradient Orb Decorations -->
         <div class="hero-gradient-orb hero-orb-left" aria-hidden="true"></div>
         <div class="hero-gradient-orb hero-orb-right" aria-hidden="true"></div>
 
         <div class="hero-content">
-            <div data-aos="fade-up" data-aos-duration="1000">
-                <h1 class="hero-main-title">Mind Validation</h1>
-                <h2 class="hero-subhead">Evidence-Based Support for <span class="hero-subhead-mind">Mind</span> and <span class="hero-subhead-body">Body</span>.</h2>
-                <p class="hero-subdescription">Empowering your journey through clinical mental health consulting and
-                    mindful Vinyasa yoga. Licensed therapy services in
-                    MA, NH, and VT, and small-group yoga in downtown Nashua.</p>
+            <p class="hero-eyebrow"><span class="dot" aria-hidden="true"></span>LCMHC &middot; In person in Nashua &middot; Virtual in MA, NH &amp; VT</p>
+            <h1 class="hero-headline">
+                <span class="hero-lead">Evidence-based support for</span>
+                <span class="hero-words">
+                    <span class="neon-word neon-mind neon-on-mind">Mind</span>
+                    <span class="hero-amp">&amp;</span>
+                    <span class="neon-word neon-body neon-on-body">Body</span>
+                </span>
+            </h1>
+            <p class="hero-lede">Clinical mental health counseling and mindful Vinyasa yoga with <span class="nobr">Kirby Gardner, LCMHC</span>.</p>
 
-                <div class="hero-services-grid">
-                    <div class="hero-service-box" data-aos="fade-up" data-aos-delay="100" data-card="consulting">
-                        <div class="hsb-aurora-wrap"><div class="hsb-aurora"></div></div>
-                        <div class="hsb-content">
-                            <h3>Clinical Consulting</h3>
-                            <p>Tools for the Mind: Navigate life's challenges with evidence-based strategies tailored to
-                                your needs.</p>
-                        </div>
-                        <div class="hsb-ghost" aria-hidden="true"><i class="fas fa-brain"></i></div>
-                    </div>
+            <div class="hero-paths">
+                <a href="#services" class="hero-path hero-path-mind">
+                    <span class="hero-path-icon" aria-hidden="true"><i class="fas fa-brain"></i></span>
+                    <span class="hero-path-kicker">Mind</span>
+                    <strong>Therapy</strong>
+                    <span class="hero-path-desc">CBT &middot; DBT &middot; Trauma-informed</span>
+                    <i class="fas fa-arrow-right hero-path-go" aria-hidden="true"></i>
+                </a>
+                <a href="#yoga" class="hero-path hero-path-body">
+                    <span class="hero-path-icon" aria-hidden="true"><i class="fas fa-spa"></i></span>
+                    <span class="hero-path-kicker">Body</span>
+                    <strong>Vinyasa yoga</strong>
+                    <span class="hero-path-desc">All levels &middot; Small groups, max 8</span>
+                    <i class="fas fa-arrow-right hero-path-go" aria-hidden="true"></i>
+                </a>
+            </div>
 
-                    <div class="hero-service-box" data-aos="fade-up" data-aos-delay="200" data-card="yoga">
-                        <div class="hsb-aurora-wrap"><div class="hsb-aurora"></div></div>
-                        <div class="hsb-content">
-                            <h3>Vinyasa Yoga</h3>
-                            <p>Movement for the Soul: Small-group classes (max 8) designed to nourish your body and provide
-                                a supportive community space.</p>
-                        </div>
-                        <div class="hsb-ghost" aria-hidden="true"><i class="fas fa-spa"></i></div>
-                    </div>
-                </div>
+            <div class="hero-cta-section">
+                <a href="#" class="btn-primary-modern contact-modal-trigger">Schedule intake</a>
+                <a href="#how-it-works" class="btn-secondary-modern">How it works</a>
+            </div>
 
-                <div class="hero-cta-section" data-aos="fade-up" data-aos-delay="300">
-                    <div class="cta-primary-wrapper">
-                        <a href="#" class="btn-primary-modern contact-modal-trigger">Schedule Intake</a>
-                        <span class="cta-microcopy">Typically responds within 24 hours</span>
-                    </div>
-                    <a href="#services" class="btn-secondary-modern">Explore Services</a>
-                </div>
+            <div class="hero-trust">
+                <img src="img/Kirby-avatar.jpg" alt="Kirby Gardner" width="192" height="192">
+                <p><b>Hi, I'm Kirby.</b> I read and answer every message myself, usually within 24 hours.</p>
+            </div>
+        </div>
 
-                <div class="hero-steps-banner" data-aos="fade-up" data-aos-delay="400">
-                    <h3 class="hero-steps-title"><i class="fas fa-route"></i> 3 Steps to Getting Started</h3>
-                    <div class="hero-steps-timeline">
-                        <div class="hero-step-card" data-aos="fade-up" data-aos-delay="450">
-                            <div class="step-card-header">
-                                <span class="step-number" data-step="1"><i class="fas fa-envelope"></i></span>
-                            </div>
-                            <div class="step-card-body">
-                                <h4>Reach Out</h4>
-                                <p>Send an email to introduce yourself and share what brings you here. Contact details are in the footer below.</p>
-                            </div>
-                        </div>
-                        <div class="step-connector"></div>
-                        <div class="hero-step-card" data-aos="fade-up" data-aos-delay="550">
-                            <div class="step-card-header">
-                                <span class="step-number" data-step="2"><i class="fas fa-comments"></i></span>
-                            </div>
-                            <div class="step-card-body">
-                                <h4>Personalized Follow-Up</h4>
-                                <p>Kirby will review your request and follow up with any questions to determine if we're
-                                    the right fit for your goals.</p>
-                            </div>
-                        </div>
-                        <div class="step-connector"></div>
-                        <div class="hero-step-card" data-aos="fade-up" data-aos-delay="650">
-                            <div class="step-card-header">
-                                <span class="step-number" data-step="3"><i class="fas fa-seedling"></i></span>
-                            </div>
-                            <div class="step-card-body">
-                                <h4>Begin Your Journey</h4>
-                                <p>Whether it's therapy or your first yoga flow, Kirby will personalize an approach
-                                    tailored to your needs.</p>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="hero-insurance-note">
-                        <span class="insurance-label"><i class="fas fa-shield-alt"></i> Insurance Accepted</span>
-                        <div class="insurance-pills">
-                            <span class="insurance-pill">Optum</span>
-                            <span class="insurance-pill">United Healthcare</span>
-                            <span class="insurance-pill">Tufts</span>
-                            <span class="insurance-pill">Harvard Pilgrim</span>
-                            <span class="insurance-pill insurance-pill--private">Private Pay</span>
-                        </div>
-                    </div>
-                </div>
+        <div class="mv-steps mv-reveal" id="how-it-works">
+            <h2>Getting started takes three small steps</h2>
+            <p class="mv-steps-sub">A short note, a personal reply, and a plan that fits you.</p>
+            <ol class="mv-steps-list">
+                <li class="mv-step">
+                    <div class="mv-step-num" aria-hidden="true"><i class="fas fa-envelope"></i></div>
+                    <small>Step 1</small>
+                    <h3>Reach out</h3>
+                    <p>Send a short note to introduce yourself and share what brings you here.</p>
+                </li>
+                <li class="mv-step">
+                    <div class="mv-step-num" aria-hidden="true"><i class="fas fa-comments"></i></div>
+                    <small>Step 2</small>
+                    <h3>Personal follow-up</h3>
+                    <p>Kirby reviews your note and follows up to make sure it's the right fit.</p>
+                </li>
+                <li class="mv-step">
+                    <div class="mv-step-num" aria-hidden="true"><i class="fas fa-seedling"></i></div>
+                    <small>Step 3</small>
+                    <h3>Begin your journey</h3>
+                    <p>Therapy, yoga, or both, with an approach tailored to you.</p>
+                </li>
+            </ol>
+            <div class="mv-insurance">
+                <span class="mv-insurance-label"><i class="fas fa-shield-alt" aria-hidden="true"></i>Insurance accepted</span>
+                <span class="mv-insurance-chip"><i class="fas fa-check" aria-hidden="true"></i>Optum</span>
+                <span class="mv-insurance-chip"><i class="fas fa-check" aria-hidden="true"></i>United Healthcare</span>
+                <span class="mv-insurance-chip"><i class="fas fa-check" aria-hidden="true"></i>Tufts</span>
+                <span class="mv-insurance-chip"><i class="fas fa-check" aria-hidden="true"></i>Harvard Pilgrim</span>
+                <span class="mv-insurance-chip private"><i class="fas fa-check" aria-hidden="true"></i>Private pay</span>
             </div>
         </div>
     </section>
 
     <!-- About Section -->
-    <section id="about" class="section-modern">
-        <div class="about-grid">
-            <div class="about-image-wrapper" data-aos="fade-right" data-aos-duration="1000">
-                <img src="img/Kirby-MV.jpg" alt="Kirby Gardner, LCMHC, licensed therapist and yoga instructor in Nashua, NH" class="about-image" width="1098" height="1464" loading="lazy" decoding="async">
-            </div>
-
+    <section id="about" class="section-modern mv-about">
+        <div class="mv-about-grid">
+            <figure class="about-photo" data-aos="fade-right" data-aos-duration="1000">
+                <div class="about-photo-frame">
+                    <img src="img/Kirby-MV.jpg" alt="Kirby Gardner, LCMHC, licensed therapist and yoga instructor in Nashua, NH" width="1098" height="1464" loading="lazy" decoding="async">
+                </div>
+                <span class="about-chip about-chip-1"><b><span data-years-since data-fmt="plus">10+</span></b>years licensed</span>
+                <span class="about-chip about-chip-2"><i class="fas fa-om" aria-hidden="true"></i>RYT-200 yoga teacher</span>
+            </figure>
             <div class="about-content" data-aos="fade-left" data-aos-duration="1000" data-aos-delay="200">
-                <div class="about-owner-label">Meet the owner</div>
+                <div class="about-owner-label">Meet Kirby</div>
                 <h2 class="about-owner-name">Kirby Gardner, LCMHC</h2>
                 <h3 class="about-owner-tagline">Your Guide to Healing and Growth</h3>
-
                 <p class="about-intro-text">
-                    Kirby brings more than ten years of experience as a licensed mental health counselor, with advanced
-                    training in CBT,
-                    DBT, trauma-informed approaches, and yoga as a complementary tool for wellness. She works with
-                    adults facing anxiety,
-                    depression, major life changes, and everyday stress, offering a personalized path toward greater
-                    clarity, strength, and
-                    peace.
+                    Kirby brings more than <span data-years-since data-fmt="words">ten</span> years of experience as a licensed mental health counselor, with advanced
+                    training in CBT, DBT, trauma-informed approaches, and yoga as a complementary tool for wellness. She works with
+                    adults facing anxiety, depression, major life changes, and everyday stress, offering a personalized path toward
+                    greater clarity, strength, and peace.
                 </p>
-
-                <blockquote class="about-quote">
-                    <i class="fas fa-quote-left quote-icon"></i>
-                    <p>"Healing looks different for everyone. That's why I combine CBT's practical tools with yoga's
-                        mindful presence—to support
-                        you in creating a life that feels truly balanced and resilient."</p>
-                </blockquote>
-
-                <div class="credential-badges credential-badges-margin">
-                    <span class="credential-badge">
-                        <i class="fas fa-check-circle"></i> LCMHC Licensed
-                    </span>
-                    <span class="credential-badge">
-                        <i class="fas fa-check-circle"></i> Beck Institute Certified
-                    </span>
-                    <span class="credential-badge">
-                        <i class="fas fa-check-circle"></i> Yoga Alliance Certified
-                    </span>
+                <figure class="mv-quote mv-reveal">
+                    <span class="mv-quote-mark" aria-hidden="true"><i class="fas fa-quote-left"></i></span>
+                    <blockquote>
+                        <p>Healing looks different for everyone. That's why I combine <span class="mv-hl mv-hl-mind">CBT's practical tools</span> with <span class="mv-hl mv-hl-body">yoga's mindful presence</span>, to support you in creating a life that feels truly balanced and resilient.</p>
+                    </blockquote>
+                    <figcaption>
+                        <img src="img/Kirby-avatar.jpg" alt="" width="192" height="192" loading="lazy">
+                        <div><b>Kirby Gardner, LCMHC</b><span>Founder, Mind Validation</span></div>
+                        <div class="mv-quote-key" aria-hidden="true"><span><i class="k-mind"></i>Mind</span><span><i class="k-body"></i>Body</span></div>
+                    </figcaption>
+                </figure>
+                <div class="mv-stats mv-reveal">
+                    <div class="mv-stat"><b data-count="10" data-suf="+" data-years-count>10+</b><span>years licensed</span></div>
+                    <div class="mv-stat"><b data-count="3">3</b><span>states served<br>MA &middot; NH &middot; VT</span></div>
+                    <div class="mv-stat"><b data-count="8">8</b><span>max yoga<br>class size</span></div>
+                    <div class="mv-stat"><b data-count="24" data-suf="h">24h</b><span>typical reply<br>time</span></div>
                 </div>
-
-                <div class="about-cta-margin">
-                    <a href="#" class="btn-primary-modern contact-modal-trigger">Contact Me</a>
+                <div class="mv-about-cta">
+                    <a href="#" class="btn-primary-modern contact-modal-trigger">Contact Kirby</a>
+                    <div class="credential-badges">
+                        <span class="credential-badge"><i class="fas fa-check-circle" aria-hidden="true"></i> LCMHC Licensed</span>
+                        <span class="credential-badge"><i class="fas fa-check-circle" aria-hidden="true"></i> Beck Institute Certified</span>
+                        <span class="credential-badge"><i class="fas fa-check-circle" aria-hidden="true"></i> Yoga Alliance Certified</span>
+                    </div>
                 </div>
             </div>
         </div>
 
-        <!-- What Sets Kirby Apart - Redesigned Section -->
-        <div class="kirby-apart-section" data-aos="fade-up">
-            <div class="kirby-apart-header">
-                <h3 class="kirby-apart-title">What Sets Kirby Apart</h3>
-                <p class="kirby-apart-subtitle">
-                    A unique combination of clinical expertise, compassionate care, and holistic wellness that creates
-                    lasting transformation.
-                </p>
+        <!-- What Sets Kirby Apart -->
+        <div class="mv-apart" data-aos="fade-up">
+            <div class="mv-apart-head">
+                <h3>What Sets Kirby Apart</h3>
+                <p>A unique combination of clinical expertise, compassionate care, and holistic wellness that creates lasting transformation.</p>
             </div>
-
-            <div class="kirby-apart-grid">
-                <div class="kirby-apart-card" data-aos="fade-up" data-aos-delay="100">
-                    <div class="kirby-apart-icon-wrapper">
-                        <i class="fas fa-heart kirby-apart-icon"></i>
-                    </div>
-                    <h4 class="kirby-apart-card-title">Client-Centered & Compassionate Care</h4>
-                    <p class="kirby-apart-card-description">
-                        Every session is a safe space where you feel genuinely heard, respected, and supported without
-                        judgment. Your goals guide the process.
-                    </p>
+            <div class="mv-apart-grid">
+                <div class="mv-apart-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="mv-apart-top"><span class="mv-apart-icon"><i class="fas fa-heart" aria-hidden="true"></i></span><span class="mv-apart-num" aria-hidden="true">01</span></div>
+                    <h4>Client-Centered &amp; Compassionate Care</h4>
+                    <p>Every session is a safe space where you feel genuinely heard, respected, and supported without judgment. Your goals guide the process.</p>
                 </div>
-
-                <div class="kirby-apart-card" data-aos="fade-up" data-aos-delay="200">
-                    <div class="kirby-apart-icon-wrapper">
-                        <i class="fas fa-brain kirby-apart-icon"></i>
-                    </div>
-                    <h4 class="kirby-apart-card-title">Evidence-Based Methods That Work</h4>
-                    <p class="kirby-apart-card-description">
-                        Proven therapeutic approaches including CBT and DBT provide practical, actionable skills to
-                        manage emotions and build lasting confidence.
-                    </p>
+                <div class="mv-apart-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="mv-apart-top"><span class="mv-apart-icon"><i class="fas fa-brain" aria-hidden="true"></i></span><span class="mv-apart-num" aria-hidden="true">02</span></div>
+                    <h4>Evidence-Based Methods That Work</h4>
+                    <p>Proven therapeutic approaches including CBT and DBT provide practical, actionable skills to manage emotions and build lasting confidence.</p>
                 </div>
-
-                <div class="kirby-apart-card" data-aos="fade-up" data-aos-delay="300">
-                    <div class="kirby-apart-icon-wrapper">
-                        <i class="fas fa-spa kirby-apart-icon"></i>
-                    </div>
-                    <h4 class="kirby-apart-card-title">Holistic Mind-Body Approach</h4>
-                    <p class="kirby-apart-card-description">
-                        Integration of mindfulness practices and yoga creates a complete wellness experience that
-                        supports your mental, emotional, and physical health.
-                    </p>
+                <div class="mv-apart-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="mv-apart-top"><span class="mv-apart-icon"><i class="fas fa-spa" aria-hidden="true"></i></span><span class="mv-apart-num" aria-hidden="true">03</span></div>
+                    <h4>Holistic Mind-Body Approach</h4>
+                    <p>Integration of mindfulness practices and yoga creates a complete wellness experience that supports your mental, emotional, and physical health.</p>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- Services Section -->
-    <section id="services" class="services-section">
+    <section id="services" class="mv-services">
         <div class="section-header" data-aos="fade-up">
-            <span class="section-badge">What I Can Do For You</span>
-            <h2 class="section-title">Services & Treatment Types</h2>
+            <span class="section-badge">What I Can Help With</span>
+            <h2 class="section-title">What brings you here?</h2>
             <p class="section-description">
-                My diverse professional background has allowed me to gain hands-on experience with a wide range of
-                mental health issues. I leverage real-life experiences to deliver comprehensive services and treatments.
+                Choose what's on your mind to see how we'd work on it together.
             </p>
         </div>
 
-        <div class="services-grid">
-            <!-- Therapeutic Approach -->
-            <div class="service-card" data-aos="fade-up" data-aos-delay="100">
-                <div class="service-icon">
-                    <i class="fas fa-user-md"></i>
-                </div>
-                <h3>Therapy on Your Terms</h3>
-                <p>Evidence-based care with the flexibility to fit your life</p>
-                <div class="service-card-split">
-                    <div class="service-card-split-col">
-                        <h4 class="service-split-label">Expertise</h4>
-                        <p class="service-split-desc">Tailored therapeutic methods</p>
-                        <ul class="service-list">
-                            <li>Cognitive Behavioral Therapy (CBT)</li>
-                            <li>Dialectical Behavior Therapy (DBT)</li>
-                            <li>Trauma-Informed Care</li>
-                            <li>Mindfulness-Based Techniques</li>
-                        </ul>
-                    </div>
-                    <div class="service-card-split-col">
-                        <h4 class="service-split-label">Flexibility</h4>
-                        <p class="service-split-desc">Sessions shaped around your life</p>
-                        <ul class="service-list">
-                            <li>Day & Evening Hours</li>
-                            <li>Virtual or In-Person</li>
-                            <li>By Appointment</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Relationship & Life Skills -->
-            <div class="service-card" data-aos="fade-up" data-aos-delay="300">
-                <div class="service-icon">
-                    <i class="fas fa-users"></i>
-                </div>
-                <h3>Strength & Growth</h3>
-                <p>Building healthier connections and personal development</p>
-                <ul class="service-list">
-                    <li>Family Conflict Resolution</li>
-                    <li>Self-Esteem & Coping Skills</li>
-                    <li>Peer Relationships</li>
-                    <li>Stress Management</li>
-                    <li>Emotional Regulation</li>
-                    <li>Life Transitions</li>
-                    <li>Mindfulness-Based Techniques</li>
-                </ul>
-            </div>
+        <div class="concern-layout" data-aos="fade-up" data-aos-delay="100">
+            <ul class="concern-list" aria-label="What brings you here">
+                <li class="concern-count" aria-hidden="true">7 common reasons</li>
+                    <li class="concern-item on" data-concern="anxiety">
+                        <button type="button" class="concern-btn" aria-expanded="true" aria-controls="concern-anxiety">
+                            <span class="concern-ico" aria-hidden="true"><i class="fas fa-wind"></i></span>
+                            <span>Anxiety &amp; worry</span>
+                            <i class="fas fa-arrow-right concern-go" aria-hidden="true"></i>
+                        </button>
+                        <div class="concern-detail" id="concern-anxiety" role="region" aria-label="Anxiety &amp; emotional regulation">
+                            <div class="concern-main">
+                                <span class="concern-k">Focus area</span>
+                                <h3>Anxiety &amp; emotional regulation</h3>
+                                <p>Learn tools to manage thoughts and feelings so worry doesn't control your life.</p>
+                                <div class="concern-tags"><span>CBT</span><span>DBT</span><span>Mindfulness-based</span></div>
+                                <a href="#" class="btn-primary-modern contact-modal-trigger" data-topic="Anxiety &amp; emotional regulation">Tell Kirby about this</a>
+                            </div>
+                            <div class="concern-side">
+                                <h4>How we might work on it</h4>
+                                <ul><li>Notice the thought patterns that fuel worry</li><li>Calm your body when emotions run high</li><li>Practice small, doable skills between sessions</li></ul>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="concern-item" data-concern="trauma">
+                        <button type="button" class="concern-btn" aria-expanded="false" aria-controls="concern-trauma">
+                            <span class="concern-ico" aria-hidden="true"><i class="fas fa-hand-holding-heart"></i></span>
+                            <span>Trauma</span>
+                            <i class="fas fa-arrow-right concern-go" aria-hidden="true"></i>
+                        </button>
+                        <div class="concern-detail" id="concern-trauma" role="region" aria-label="Trauma recovery &amp; processing">
+                            <div class="concern-main">
+                                <span class="concern-k">Focus area</span>
+                                <h3>Trauma recovery &amp; processing</h3>
+                                <p>Heal from past hurts with validated, gentle therapeutic approaches.</p>
+                                <div class="concern-tags"><span>Trauma-informed care</span><span>Trauma-focused CBT</span></div>
+                                <a href="#" class="btn-primary-modern contact-modal-trigger" data-topic="Trauma recovery &amp; processing">Tell Kirby about this</a>
+                            </div>
+                            <div class="concern-side">
+                                <h4>How we might work on it</h4>
+                                <ul><li>Move at a pace that feels safe</li><li>Build grounding skills before going deeper</li><li>Make sense of what happened, without reliving it alone</li></ul>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="concern-item" data-concern="adhd">
+                        <button type="button" class="concern-btn" aria-expanded="false" aria-controls="concern-adhd">
+                            <span class="concern-ico" aria-hidden="true"><i class="fas fa-bullseye"></i></span>
+                            <span>ADHD &amp; focus</span>
+                            <i class="fas fa-arrow-right concern-go" aria-hidden="true"></i>
+                        </button>
+                        <div class="concern-detail" id="concern-adhd" role="region" aria-label="ADHD support &amp; coping skills">
+                            <div class="concern-main">
+                                <span class="concern-k">Focus area</span>
+                                <h3>ADHD support &amp; coping skills</h3>
+                                <p>Practical strategies to improve focus, structure, and daily functioning.</p>
+                                <div class="concern-tags"><span>CBT</span><span>Skills-based</span></div>
+                                <a href="#" class="btn-primary-modern contact-modal-trigger" data-topic="ADHD support &amp; coping skills">Tell Kirby about this</a>
+                            </div>
+                            <div class="concern-side">
+                                <h4>How we might work on it</h4>
+                                <ul><li>Design routines that work with your brain</li><li>Break big tasks into clear next steps</li><li>Be kinder to yourself about the hard days</li></ul>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="concern-item" data-concern="esteem">
+                        <button type="button" class="concern-btn" aria-expanded="false" aria-controls="concern-esteem">
+                            <span class="concern-ico" aria-hidden="true"><i class="fas fa-face-smile"></i></span>
+                            <span>Self-esteem</span>
+                            <i class="fas fa-arrow-right concern-go" aria-hidden="true"></i>
+                        </button>
+                        <div class="concern-detail" id="concern-esteem" role="region" aria-label="Self-esteem &amp; relationship growth">
+                            <div class="concern-main">
+                                <span class="concern-k">Focus area</span>
+                                <h3>Self-esteem &amp; relationship growth</h3>
+                                <p>Gain confidence and develop healthier patterns in connection with others.</p>
+                                <div class="concern-tags"><span>CBT</span><span>Assertiveness</span><span>Motivational interviewing</span></div>
+                                <a href="#" class="btn-primary-modern contact-modal-trigger" data-topic="Self-esteem &amp; relationship growth">Tell Kirby about this</a>
+                            </div>
+                            <div class="concern-side">
+                                <h4>How we might work on it</h4>
+                                <ul><li>Challenge the inner critic</li><li>Ask for what you need, clearly and kindly</li><li>Build relationships that feel mutual</li></ul>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="concern-item" data-concern="family">
+                        <button type="button" class="concern-btn" aria-expanded="false" aria-controls="concern-family">
+                            <span class="concern-ico" aria-hidden="true"><i class="fas fa-people-group"></i></span>
+                            <span>Family conflict</span>
+                            <i class="fas fa-arrow-right concern-go" aria-hidden="true"></i>
+                        </button>
+                        <div class="concern-detail" id="concern-family" role="region" aria-label="Family conflict resolution">
+                            <div class="concern-main">
+                                <span class="concern-k">Focus area</span>
+                                <h3>Family conflict resolution</h3>
+                                <p>Work through tension at home with communication and boundary-setting skills.</p>
+                                <div class="concern-tags"><span>DBT</span><span>Assertiveness</span></div>
+                                <a href="#" class="btn-primary-modern contact-modal-trigger" data-topic="Family conflict resolution">Tell Kirby about this</a>
+                            </div>
+                            <div class="concern-side">
+                                <h4>How we might work on it</h4>
+                                <ul><li>Step out of the same old arguments</li><li>Set boundaries without guilt</li><li>Stay steady when emotions run high</li></ul>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="concern-item" data-concern="stress">
+                        <button type="button" class="concern-btn" aria-expanded="false" aria-controls="concern-stress">
+                            <span class="concern-ico" aria-hidden="true"><i class="fas fa-leaf"></i></span>
+                            <span>Stress &amp; burnout</span>
+                            <i class="fas fa-arrow-right concern-go" aria-hidden="true"></i>
+                        </button>
+                        <div class="concern-detail" id="concern-stress" role="region" aria-label="Stress management">
+                            <div class="concern-main">
+                                <span class="concern-k">Focus area</span>
+                                <h3>Stress management</h3>
+                                <p>Build a personal toolkit for pressure at work and at home, from breath work to problem-solving.</p>
+                                <div class="concern-tags"><span>CBT</span><span>Mindfulness-based</span><span>Optional yoga</span></div>
+                                <a href="#" class="btn-primary-modern contact-modal-trigger" data-topic="Stress management">Tell Kirby about this</a>
+                            </div>
+                            <div class="concern-side">
+                                <h4>How we might work on it</h4>
+                                <ul><li>Spot your early warning signs</li><li>Use breath and movement to reset</li><li>Protect time and energy that matter</li></ul>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="concern-item" data-concern="transitions">
+                        <button type="button" class="concern-btn" aria-expanded="false" aria-controls="concern-transitions">
+                            <span class="concern-ico" aria-hidden="true"><i class="fas fa-compass"></i></span>
+                            <span>Life transitions</span>
+                            <i class="fas fa-arrow-right concern-go" aria-hidden="true"></i>
+                        </button>
+                        <div class="concern-detail" id="concern-transitions" role="region" aria-label="Life transitions">
+                            <div class="concern-main">
+                                <span class="concern-k">Focus area</span>
+                                <h3>Life transitions</h3>
+                                <p>Find steadiness through big changes like a move, a new role, a loss, or a new chapter.</p>
+                                <div class="concern-tags"><span>CBT</span><span>Motivational interviewing</span></div>
+                                <a href="#" class="btn-primary-modern contact-modal-trigger" data-topic="Life transitions">Tell Kirby about this</a>
+                            </div>
+                            <div class="concern-side">
+                                <h4>How we might work on it</h4>
+                                <ul><li>Make room for mixed feelings</li><li>Clarify what you want from this next chapter</li><li>Take the first concrete steps</li></ul>
+                            </div>
+                        </div>
+                    </li>
+            </ul>
+            <div class="concern-panel" id="concernPanel" aria-live="polite"></div>
         </div>
 
-        <!-- Therapy Benefits Callout -->
-        <div class="therapy-benefits-callout" data-aos="fade-up" data-aos-delay="400">
-            <h3>How Therapy Can Help You</h3>
-            <p class="therapy-benefits-subtitle">Discover the transformative power of evidence-based therapeutic support
-            </p>
-            <div class="therapy-benefits-grid">
-                <div class="therapy-benefit-item">
-                    <h4>Anxiety & Emotional Regulation</h4>
-                    <p>Learn tools to manage thoughts and feelings so worry doesn't control your life.</p>
-                </div>
-                <div class="therapy-benefit-item">
-                    <h4>Trauma Recovery & Processing</h4>
-                    <p>Heal from past hurts with validated, gentle therapeutic approaches.</p>
-                </div>
-                <div class="therapy-benefit-item">
-                    <h4>ADHD Support & Coping Skills</h4>
-                    <p>Practical strategies to improve focus, structure, and daily functioning.</p>
-                </div>
-                <div class="therapy-benefit-item">
-                    <h4>Self-Esteem & Relationship Growth</h4>
-                    <p>Gain confidence and develop healthier patterns in connection with others.</p>
-                </div>
+        <div class="mv-terms" data-aos="fade-up" data-aos-delay="150">
+            <h3>Therapy on Your Terms</h3>
+            <p class="mv-terms-sub">Evidence-based care, scheduled around your life.</p>
+            <div class="mv-terms-grid">
+                <div class="mv-term"><i class="fas fa-door-open" aria-hidden="true"></i><b>In person</b><span>Downtown Nashua, NH</span></div>
+                <div class="mv-term"><i class="fas fa-video" aria-hidden="true"></i><b>Virtual</b><span>Adults in MA, NH &amp; VT</span></div>
+                <div class="mv-term"><i class="fas fa-sliders" aria-hidden="true"></i><b>Flexible scheduling</b><span>We'll find a time that works</span></div>
+                <div class="mv-term"><i class="fas fa-calendar-check" aria-hidden="true"></i><b>By appointment</b><span>One-on-one sessions</span></div>
+            </div>
+            <div class="mv-methods">
+                <span>Cognitive Behavioral Therapy (CBT)</span>
+                <span>Dialectical Behavior Therapy (DBT)</span>
+                <span>Trauma-Informed Care</span>
+                <span>Mindfulness-Based Techniques</span>
             </div>
         </div>
     </section>
 
-    <!-- Yoga Section - Retro Neon Design -->
-    <section id="yoga" class="yoga-section">
-        <div class="section-header" data-aos="fade-up">
-            <span class="section-badge">Yoga Studio</span>
-            <h2 class="section-title">Mindful Movement Meets Therapeutic Support</h2>
-            <p class="section-description">
-                Integrate body, breath, and presence with Vinyasa yoga designed to complement your wellness journey.
-                Whether you are new to yoga or a seasoned practitioner, all levels are welcome in a warm, supportive
-                environment. Yoga is an optional add-on — it is not required to begin or continue therapy.
-            </p>
-        </div>
+    <!-- Yoga Section -->
+    <section id="yoga" class="mv-yoga">
+        <div class="mv-yoga-inner">
+            <div data-aos="fade-up">
+                <span class="section-badge">Yoga Studio</span>
+                <h2 class="neon-title" data-aos="zoom-in" data-aos-duration="1000">Yoga Class</h2>
+                <p class="yoga-lede">Mindful movement meets therapeutic support. Integrate body, breath, and presence with Vinyasa yoga. All levels are welcome in a warm, supportive environment.</p>
+                <span class="yoga-optional"><i class="fas fa-leaf" aria-hidden="true"></i>Yoga is an optional add-on. It is not required to begin or continue therapy.</span>
+            </div>
 
-        <div class="neon-container">
-            <h2 class="neon-title" data-aos="zoom-in" data-aos-duration="1000">
-                YOGA CLASS
-            </h2>
-
-            <div class="neon-divider" data-aos="fade-up" data-aos-delay="200"></div>
-
-            <div class="yoga-benefits-cards" data-aos="fade-up" data-aos-delay="250">
-                <div class="yoga-benefit-card" data-aos="fade-up" data-aos-delay="280">
-                    <div class="yoga-benefit-card-icon">
-                        <i class="fas fa-shield-heart"></i>
+            <div class="yoga-grid" data-aos="fade-up" data-aos-delay="100">
+                <div class="breath" id="breath">
+                    <h3>Take a breath with me</h3>
+                    <p class="breath-note">Breathe in as the tide rises, out as it falls.</p>
+                    <div class="breath-modes" role="group" aria-label="Breathing pattern">
+                        <button type="button" data-p="calm" aria-pressed="true">Calm &middot; 4-2-6</button>
+                        <button type="button" data-p="box" aria-pressed="false">Box &middot; 4-4-4-4</button>
                     </div>
-                    <h3 class="yoga-benefit-card-title">Stress Resilience</h3>
-                    <p class="yoga-benefit-card-desc">Build lasting calm through breath-centered movement and deep
-                        relaxation techniques.</p>
+                    <div class="breath-stage" id="breathStage" aria-hidden="true">
+                        <span class="breath-ripple"></span><span class="breath-ripple r2"></span>
+                        <svg class="breath-vessel" viewBox="0 0 200 200">
+                            <defs>
+                                <clipPath id="breathClip"><circle cx="100" cy="100" r="86"/></clipPath>
+                                <linearGradient id="breathWater1" gradientUnits="userSpaceOnUse" x1="0" y1="-8" x2="0" y2="150">
+                                    <stop offset="0" style="stop-color: rgb(var(--c-secondary-soft)); stop-opacity: .95"/>
+                                    <stop offset=".3" style="stop-color: rgb(var(--c-secondary-mid)); stop-opacity: .9"/>
+                                    <stop offset="1" style="stop-color: rgb(var(--c-secondary-dark)); stop-opacity: .95"/>
+                                </linearGradient>
+                                <linearGradient id="breathWater2" gradientUnits="userSpaceOnUse" x1="0" y1="-10" x2="0" y2="120">
+                                    <stop offset="0" style="stop-color: rgb(var(--c-primary-light)); stop-opacity: .75"/>
+                                    <stop offset="1" style="stop-color: rgb(var(--c-tertiary)); stop-opacity: .45"/>
+                                </linearGradient>
+                                <radialGradient id="breathGlass" cx=".34" cy=".28" r=".85">
+                                    <stop offset="0" stop-color="#fff" stop-opacity=".12"/>
+                                    <stop offset=".6" stop-color="#fff" stop-opacity="0"/>
+                                </radialGradient>
+                            </defs>
+                            <circle cx="100" cy="100" r="86" fill="rgba(255,255,255,.035)"/>
+                            <g clip-path="url(#breathClip)"><g id="breathLevel"><path id="breathW2" class="wv w2" fill="url(#breathWater2)"/><path id="breathW1" class="wv w1" fill="url(#breathWater1)"/></g></g>
+                            <circle cx="100" cy="100" r="86" fill="url(#breathGlass)"/>
+                            <circle cx="100" cy="100" r="86" fill="none" stroke="rgba(255,255,255,.24)" stroke-width="2"/>
+                            <path d="M40 78 A62 62 0 0 1 78 38" fill="none" stroke="rgba(255,255,255,.4)" stroke-width="3.5" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <div class="breath-read"><span id="breathLabel" aria-live="polite">Ready when you are</span><b id="breathCount" aria-hidden="true">&nbsp;</b></div>
+                    <svg class="breath-wave" viewBox="0 0 300 64" preserveAspectRatio="none" aria-hidden="true">
+                        <defs>
+                            <linearGradient id="breathLine" x1="0" x2="1">
+                                <stop offset="0" style="stop-color: rgb(var(--c-secondary))"/>
+                                <stop offset="1" style="stop-color: rgb(var(--c-primary))"/>
+                            </linearGradient>
+                            <clipPath id="breathLineClip"><rect id="breathClipRect" x="0" y="0" width="0" height="64"/></clipPath>
+                        </defs>
+                        <path id="breathWaveBg" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="2" stroke-linecap="round"/>
+                        <path id="breathWave" fill="none" stroke="url(#breathLine)" stroke-width="3" stroke-linecap="round" clip-path="url(#breathLineClip)"/>
+                        <circle id="breathDot" r="5" cx="0" cy="54" fill="#fff"/>
+                    </svg>
+                    <div class="breath-foot">
+                        <div class="breath-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+                        <button type="button" class="btn-secondary-modern breath-btn" id="breathBtn"><i class="fas fa-wind" aria-hidden="true"></i> <span>Breathe with me</span></button>
+                    </div>
                 </div>
-                <div class="yoga-benefit-card" data-aos="fade-up" data-aos-delay="350">
-                    <div class="yoga-benefit-card-icon">
-                        <i class="fas fa-person-rays"></i>
+
+                <div class="ticket">
+                    <div class="ticket-main">
+                        <span class="ticket-k">Admit one &middot; small group</span>
+                        <h3>Vinyasa Flow</h3>
+                        <dl class="ticket-rows">
+                            <div><dt>Level</dt><dd>All levels</dd></div>
+                            <div><dt>Style</dt><dd>Breath-linked movement</dd></div>
+                            <div><dt>Where</dt><dd>Downtown Nashua</dd></div>
+                            <div><dt>When</dt><dd>By appointment</dd></div>
+                        </dl>
+                        <p class="mats-note">Never more than 8 mats, so everyone gets personal guidance.</p>
+                        <div class="mats mv-reveal" aria-hidden="true">
+                            <span class="mat" data-t="Mat 1"></span><span class="mat" data-t="Mat 2"></span><span class="mat" data-t="Mat 3"></span><span class="mat" data-t="Mat 4"></span><span class="mat" data-t="Mat 5"></span><span class="mat" data-t="Mat 6"></span><span class="mat" data-t="Mat 7"></span><span class="mat" data-t="This one could be yours"></span>
+                        </div>
+                        <a href="#" class="btn-primary-modern contact-modal-trigger">Book Your Session</a>
                     </div>
-                    <h3 class="yoga-benefit-card-title">Body Awareness</h3>
-                    <p class="yoga-benefit-card-desc">Deepen your mind-body connection and grow confidence through
-                        intentional movement.</p>
-                </div>
-                <div class="yoga-benefit-card" data-aos="fade-up" data-aos-delay="420">
-                    <div class="yoga-benefit-card-icon">
-                        <i class="fas fa-people-group"></i>
+                    <div class="ticket-stub">
+                        <img class="ticket-stamp" src="img/RYT-200.jpg" alt="Yoga Alliance RYT-200 certification seal" width="850" height="850" loading="lazy" decoding="async">
+                        <div><b>RYT-200</b><br><small>Yoga Alliance Certified</small></div>
                     </div>
-                    <h3 class="yoga-benefit-card-title">Gentle Community</h3>
-                    <p class="yoga-benefit-card-desc">A warm, supportive small-group experience with personalized
-                        guidance every step of the way.</p>
                 </div>
             </div>
 
-            <div class="yoga-pills" data-aos="fade-up" data-aos-delay="300">
-                <div class="yoga-pill" data-aos="fade-up" data-aos-delay="350">
-                    <div class="yoga-pill-icon"><i class="fas fa-users"></i></div>
-                    <div class="yoga-pill-content">
-                        <span class="yoga-pill-label">All Levels</span>
-                        <span class="yoga-pill-desc">Beginners to advanced welcome</span>
-                    </div>
-                </div>
-                <div class="yoga-pill" data-aos="fade-up" data-aos-delay="400">
-                    <div class="yoga-pill-icon"><i class="fas fa-om"></i></div>
-                    <div class="yoga-pill-content">
-                        <span class="yoga-pill-label">Vinyasa Flow</span>
-                        <span class="yoga-pill-desc">Breath-linked mindful movement</span>
-                    </div>
-                </div>
-                <div class="yoga-pill" data-aos="fade-up" data-aos-delay="450">
-                    <div class="yoga-pill-icon"><i class="fas fa-calendar-check"></i></div>
-                    <div class="yoga-pill-content">
-                        <span class="yoga-pill-label">By Appointment</span>
-                        <span class="yoga-pill-desc">Small groups of up to 8</span>
-                    </div>
-                </div>
-            </div>
-
-            <div class="yoga-cert-seal" data-aos="zoom-in" data-aos-delay="400">
-                <div class="cert-seal-ring"></div>
-                <div class="cert-seal-inner">
-                    <img src="img/RYT-200.jpg" alt="Yoga Alliance RYT-200 certification seal" class="cert-seal-img" width="850" height="850" loading="lazy" decoding="async">
-                </div>
-                <div class="cert-seal-text">
-                    <span class="cert-seal-title">RYT-200</span>
-                    <span class="cert-seal-divider"></span>
-                    <span class="cert-seal-subtitle"><i class="fas fa-check-circle"></i> Yoga Alliance Certified</span>
-                </div>
-            </div>
-
-            <div data-aos="fade-up" data-aos-delay="500">
-                <a href="#" class="btn-primary-modern yoga-cta-margin contact-modal-trigger">Book Your Session</a>
-            </div>
+            <ul class="yoga-benefits" data-aos="fade-up" data-aos-delay="150">
+                <li><i class="fas fa-shield-heart" aria-hidden="true"></i><div><b>Stress Resilience</b><span>Build lasting calm through breath-centered movement and deep relaxation techniques.</span></div></li>
+                <li><i class="fas fa-person-rays" aria-hidden="true"></i><div><b>Body Awareness</b><span>Deepen your mind-body connection and grow confidence through intentional movement.</span></div></li>
+                <li><i class="fas fa-people-group" aria-hidden="true"></i><div><b>Gentle Community</b><span>A warm, supportive small-group experience with personalized guidance every step of the way.</span></div></li>
+            </ul>
         </div>
 
         <!-- Gradient Orb Decorations -->
@@ -772,227 +850,179 @@
         <div class="hero-gradient-orb hero-orb-right" aria-hidden="true"></div>
     </section>
 
-    <!-- Certifications Section - Timeline Style -->
-    <section id="certifications" class="section-modern">
-        <div class="section-header" data-aos="fade-up">
-            <span class="section-badge">Professional Credentials</span>
-            <h2 class="section-title">Certifications</h2>
-            <p class="section-description">
-                Comprehensive training and continuous professional development
-            </p>
-        </div>
-
-        <div class="cert-timeline">
-            <div class="cert-item" data-aos="fade-right" data-aos-duration="1000">
-                <div class="cert-content">
-                    <div class="cert-icon-wrapper">
-                        <i class="fas fa-om"></i>
-                    </div>
-                    <h4>Yoga Certification</h4>
-                    <p>200 Hours of Yoga Alliance Certified Training at Sutra Studio</p>
-                    <span class="cert-date">April 2024 – Present</span>
-                </div>
-                <div class="cert-dot"></div>
-                <div class="cert-empty"></div>
+    <!-- Certifications Section: chronological timeline -->
+    <section id="certifications" class="mv-creds">
+        <div class="mv-creds-inner">
+            <div class="section-header" data-aos="fade-up">
+                <span class="section-badge">Professional Credentials</span>
+                <h2 class="section-title">Trained since 2010</h2>
+                <p class="section-description">Licensed, certified, and always learning, in the order it happened.</p>
             </div>
 
-            <div class="cert-item" data-aos="fade-left" data-aos-duration="1000">
-                <div class="cert-empty"></div>
-                <div class="cert-dot"></div>
-                <div class="cert-content">
-                    <div class="cert-icon-wrapper">
-                        <i class="fas fa-brain"></i>
-                    </div>
-                    <h4>Cognitive Behavior Therapy</h4>
-                    <p>Beck Institute for Cognitive Behavior Therapy</p>
-                    <span class="cert-date">December 2011 – Present</span>
+            <div class="creds-license" data-aos="fade-up">
+                <i class="fas fa-award" aria-hidden="true"></i>
+                <div>
+                    <b>Licensed Clinical Mental Health Counselor (LCMHC)</b>
+                    <span>Licensed therapy services for adults in MA, NH &amp; VT &middot; <span data-years-since data-fmt="plus">10+</span> years in practice</span>
                 </div>
             </div>
 
-            <div class="cert-item" data-aos="fade-right" data-aos-duration="1000">
-                <div class="cert-content">
-                    <div class="cert-icon-wrapper">
-                        <i class="fas fa-heart-pulse"></i>
-                    </div>
-                    <h4>Trauma-Focused CBT</h4>
-                    <p>Medical University of South Carolina</p>
-                    <span class="cert-date">June 2010 – Present</span>
-                </div>
-                <div class="cert-dot"></div>
-                <div class="cert-empty"></div>
+            <div class="c-track mv-reveal" id="credTrack">
+                <ol class="c-list">
+                    <li class="c-item">
+                        <span class="c-year">2010</span><span class="c-dot" aria-hidden="true"></span>
+                        <div class="c-card">
+                            <span class="c-ico" aria-hidden="true"><i class="fas fa-heart-pulse"></i></span>
+                            <h3>Trauma-Focused CBT</h3>
+                            <p>Medical University of South Carolina</p>
+                            <span class="c-tag">Clinical</span>
+                        </div>
+                    </li>
+                    <li class="c-item">
+                        <span class="c-year">2011</span><span class="c-dot" aria-hidden="true"></span>
+                        <div class="c-card">
+                            <span class="c-ico" aria-hidden="true"><i class="fas fa-brain"></i></span>
+                            <h3>Cognitive Behavior Therapy</h3>
+                            <p>Beck Institute for Cognitive Behavior Therapy</p>
+                            <span class="c-tag">Clinical</span>
+                        </div>
+                    </li>
+                    <li class="c-item">
+                        <span class="c-year">2012</span><span class="c-dot" aria-hidden="true"></span>
+                        <div class="c-card">
+                            <span class="c-ico" aria-hidden="true"><i class="fas fa-comment-dots"></i></span>
+                            <h3>Assertiveness Training</h3>
+                            <p>American Management Association</p>
+                            <span class="c-tag">Clinical</span>
+                        </div>
+                    </li>
+                    <li class="c-item">
+                        <span class="c-year">2012</span><span class="c-dot" aria-hidden="true"></span>
+                        <div class="c-card">
+                            <span class="c-ico" aria-hidden="true"><i class="fas fa-handshake"></i></span>
+                            <h3>Motivational Interviewing</h3>
+                            <p>Greater Manchester Mental Health Center</p>
+                            <span class="c-tag">Clinical</span>
+                        </div>
+                    </li>
+                    <li class="c-item is-movement">
+                        <span class="c-year">2024</span><span class="c-dot" aria-hidden="true"></span>
+                        <div class="c-card">
+                            <span class="c-ico" aria-hidden="true"><i class="fas fa-om"></i></span>
+                            <h3>Yoga Alliance RYT-200</h3>
+                            <p>200 hours of Yoga Alliance certified training at Sutra Studio</p>
+                            <span class="c-tag">Movement</span>
+                        </div>
+                    </li>
+                </ol>
             </div>
-
-            <div class="cert-item" data-aos="fade-left" data-aos-duration="1000">
-                <div class="cert-empty"></div>
-                <div class="cert-dot"></div>
-                <div class="cert-content">
-                    <div class="cert-icon-wrapper">
-                        <i class="fas fa-comment-dots"></i>
-                    </div>
-                    <h4>Assertiveness Training</h4>
-                    <p>American Management Association</p>
-                    <span class="cert-date">June 2012 – Present</span>
+            <div class="c-ctrl" id="credCtrl">
+                <button type="button" id="credPrev" aria-label="Previous credential"><i class="fas fa-arrow-left" aria-hidden="true"></i></button>
+                <div>
+                    <div class="c-dots" id="credDots"></div>
+                    <div class="c-swipe"><span id="credPos">1 of 5</span> &middot; swipe <i class="fas fa-arrow-right" aria-hidden="true"></i></div>
                 </div>
-            </div>
-
-            <div class="cert-item" data-aos="fade-right" data-aos-duration="1000">
-                <div class="cert-content">
-                    <div class="cert-icon-wrapper">
-                        <i class="fas fa-handshake"></i>
-                    </div>
-                    <h4>Motivational Interviewing</h4>
-                    <p>Greater Manchester Mental Health Center</p>
-                    <span class="cert-date">September 2012 – Present</span>
-                </div>
-                <div class="cert-dot"></div>
-                <div class="cert-empty"></div>
+                <button type="button" id="credNext" aria-label="Next credential"><i class="fas fa-arrow-right" aria-hidden="true"></i></button>
             </div>
         </div>
     </section>
 
     <!-- FAQ Section -->
-    <section id="faq" class="faq-section">
-        <div class="section-header" data-aos="fade-up">
-            <span class="section-badge">Common Questions</span>
-            <h2 class="section-title">Frequently Asked Questions</h2>
-            <p class="section-description">
-                Find answers to common questions about therapy services, yoga classes, and how to get started.
-            </p>
-        </div>
-
-        <div class="faq-container">
-            <div class="faq-item" data-aos="fade-up" data-aos-delay="100">
-                <div class="faq-question" role="button" tabindex="0" aria-expanded="false" aria-controls="faq-answer-1">
-                    <h3>What types of therapy does Mind Validation offer?</h3>
-                    <div class="faq-icon">
-                        <i class="fas fa-chevron-down"></i>
+    <section id="faq" class="mv-faq">
+        <div class="mv-faq-inner faq-layout">
+            <aside class="faq-aside" data-aos="fade-up">
+                <span class="section-badge">Common Questions</span>
+                <h2 class="section-title">Questions, answered</h2>
+                <p class="faq-aside-lede">About therapy, yoga, insurance, and how to get started.</p>
+                <div class="faq-ask">
+                    <img src="img/Kirby-avatar.jpg" alt="Kirby Gardner" width="192" height="192" loading="lazy">
+                    <div>
+                        <b>Didn't see your question?</b>
+                        <span>Ask Kirby directly. She replies personally.</span>
+                        <a href="#" class="btn-primary-modern contact-modal-trigger">Ask a question</a>
                     </div>
                 </div>
-                <div class="faq-answer" id="faq-answer-1" aria-hidden="true">
-                    <div class="faq-answer-content">
-                        Kirby Gardner, LCMHC offers Cognitive Behavioral Therapy (CBT), Dialectical Behavior Therapy
-                        (DBT), trauma-focused therapy, and mindfulness-based approaches. All therapy is evidence-based
-                        and tailored to individual client needs, focusing on practical skills and lasting change.
-                    </div>
+            </aside>
+            <div class="faq-main" data-aos="fade-up" data-aos-delay="100">
+                <div class="faq-filters" role="group" aria-label="Filter questions">
+                    <button type="button" data-f="all" aria-pressed="true">All</button>
+                    <button type="button" data-f="start" aria-pressed="false">Getting started</button>
+                    <button type="button" data-f="therapy" aria-pressed="false">Therapy</button>
+                    <button type="button" data-f="yoga" aria-pressed="false">Yoga</button>
+                    <button type="button" data-f="visit" aria-pressed="false">Visiting</button>
                 </div>
-            </div>
-
-            <div class="faq-item" data-aos="fade-up" data-aos-delay="200">
-                <div class="faq-question" role="button" tabindex="0" aria-expanded="false" aria-controls="faq-answer-2">
-                    <h3>Who can benefit from therapy at Mind Validation?</h3>
-                    <div class="faq-icon">
-                        <i class="fas fa-chevron-down"></i>
+                <div class="faq-list">
+                    <div class="qa open" data-cat="start">
+                        <button type="button" class="qa-q" aria-expanded="true" aria-controls="faq-a1" id="faq-q1">
+                            <span class="qa-t"><span class="qa-cat">Getting started</span><h3>How do I get started?</h3></span>
+                            <span class="qa-ic" aria-hidden="true"></span>
+                        </button>
+                        <div class="qa-a" id="faq-a1" role="region" aria-labelledby="faq-q1">
+                            <div><p>Getting started is simple with three easy steps: (1) Send an email to mindvalidation@gmail.com to introduce yourself and share what brings you here. (2) Kirby will review your request and follow up with any questions to determine if we're the right fit for your goals. (3) Begin your journey—whether it's therapy or yoga, Kirby will personalize an approach tailored to your needs. Accepted insurance includes Optum, United Healthcare, Tufts, and Harvard Pilgrim. Private pay is also available.</p></div>
+                        </div>
                     </div>
-                </div>
-                <div class="faq-answer" id="faq-answer-2" aria-hidden="true">
-                    <div class="faq-answer-content">
-                        Mind Validation serves adults dealing with anxiety, depression, ADHD, trauma, emotional
-                        regulation challenges, relationship issues, stress management, and life transitions. Whether
-                        you're struggling with daily stress or working through deeper challenges, compassionate support
-                        is available.
+                    <div class="qa" data-cat="therapy">
+                        <button type="button" class="qa-q" aria-expanded="false" aria-controls="faq-a2" id="faq-q2">
+                            <span class="qa-t"><span class="qa-cat">Therapy</span><h3>What types of therapy do you offer?</h3></span>
+                            <span class="qa-ic" aria-hidden="true"></span>
+                        </button>
+                        <div class="qa-a" id="faq-a2" role="region" aria-labelledby="faq-q2">
+                            <div><p>Kirby Gardner, LCMHC offers Cognitive Behavioral Therapy (CBT), Dialectical Behavior Therapy (DBT), trauma-focused therapy, and mindfulness-based approaches. All therapy is evidence-based and tailored to individual client needs, focusing on practical skills and lasting change.</p></div>
+                        </div>
                     </div>
-                </div>
-            </div>
-
-            <div class="faq-item" data-aos="fade-up" data-aos-delay="250">
-                <div class="faq-question" role="button" tabindex="0" aria-expanded="false" aria-controls="faq-answer-8">
-                    <h3>Do you offer virtual therapy?</h3>
-                    <div class="faq-icon">
-                        <i class="fas fa-chevron-down"></i>
+                    <div class="qa" data-cat="therapy">
+                        <button type="button" class="qa-q" aria-expanded="false" aria-controls="faq-a3" id="faq-q3">
+                            <span class="qa-t"><span class="qa-cat">Therapy</span><h3>Who is therapy here for?</h3></span>
+                            <span class="qa-ic" aria-hidden="true"></span>
+                        </button>
+                        <div class="qa-a" id="faq-a3" role="region" aria-labelledby="faq-q3">
+                            <div><p>Mind Validation serves adults dealing with anxiety, depression, ADHD, trauma, emotional regulation challenges, relationship issues, stress management, and life transitions. Whether you're struggling with daily stress or working through deeper challenges, compassionate support is available.</p></div>
+                        </div>
                     </div>
-                </div>
-                <div class="faq-answer" id="faq-answer-8" aria-hidden="true">
-                    <div class="faq-answer-content">
-                        Yes. Kirby offers both in-person sessions at the downtown Nashua, NH office and virtual sessions
-                        for adults located in Massachusetts, New Hampshire, and Vermont. Day and evening appointments
-                        are available.
+                    <div class="qa" data-cat="therapy">
+                        <button type="button" class="qa-q" aria-expanded="false" aria-controls="faq-a4" id="faq-q4">
+                            <span class="qa-t"><span class="qa-cat">Therapy</span><h3>Do you offer virtual sessions?</h3></span>
+                            <span class="qa-ic" aria-hidden="true"></span>
+                        </button>
+                        <div class="qa-a" id="faq-a4" role="region" aria-labelledby="faq-q4">
+                            <div><p>Yes. Kirby offers both in-person sessions at the downtown Nashua, NH office and virtual sessions for adults located in Massachusetts, New Hampshire, and Vermont. Flexible scheduling is available.</p></div>
+                        </div>
                     </div>
-                </div>
-            </div>
-
-            <div class="faq-item" data-aos="fade-up" data-aos-delay="300">
-                <div class="faq-question" role="button" tabindex="0" aria-expanded="false" aria-controls="faq-answer-3">
-                    <h3>Where is Mind Validation located?</h3>
-                    <div class="faq-icon">
-                        <i class="fas fa-chevron-down"></i>
+                    <div class="qa" data-cat="visit">
+                        <button type="button" class="qa-q" aria-expanded="false" aria-controls="faq-a5" id="faq-q5">
+                            <span class="qa-t"><span class="qa-cat">Visiting</span><h3>Where is the office?</h3></span>
+                            <span class="qa-ic" aria-hidden="true"></span>
+                        </button>
+                        <div class="qa-a" id="faq-a5" role="region" aria-labelledby="faq-q5">
+                            <div><p>Mind Validation is conveniently located in downtown Nashua, New Hampshire at 92 Main Street Suite #105. The entrance is between Casa Vieja Mexican Grill and Giant of Siam restaurants. The location is accessible through public transportation and street parking is typically available.</p></div>
+                        </div>
                     </div>
-                </div>
-                <div class="faq-answer" id="faq-answer-3" aria-hidden="true">
-                    <div class="faq-answer-content">
-                        Mind Validation is conveniently located in downtown Nashua, New Hampshire at 92 Main Street
-                        Suite #105. The entrance is between Casa Vieja Mexican Grill and Giant of Siam restaurants. The
-                        location is accessible through public transportation and street parking is typically available.
+                    <div class="qa" data-cat="yoga">
+                        <button type="button" class="qa-q" aria-expanded="false" aria-controls="faq-a6" id="faq-q6">
+                            <span class="qa-t"><span class="qa-cat">Yoga</span><h3>Do you offer yoga classes?</h3></span>
+                            <span class="qa-ic" aria-hidden="true"></span>
+                        </button>
+                        <div class="qa-a" id="faq-a6" role="region" aria-labelledby="faq-q6">
+                            <div><p>Yes, Kirby is a Yoga Alliance certified instructor (RYT-200) offering mindful Vinyasa yoga classes by appointment. Classes are suitable for all levels and focus on mind-body connection, stress resilience, increased body awareness, and creating a gentle community experience with personalized guidance.</p></div>
+                        </div>
                     </div>
-                </div>
-            </div>
-
-            <div class="faq-item" data-aos="fade-up" data-aos-delay="400">
-                <div class="faq-question" role="button" tabindex="0" aria-expanded="false" aria-controls="faq-answer-4">
-                    <h3>Does Mind Validation offer yoga classes?</h3>
-                    <div class="faq-icon">
-                        <i class="fas fa-chevron-down"></i>
+                    <div class="qa" data-cat="start">
+                        <button type="button" class="qa-q" aria-expanded="false" aria-controls="faq-a7" id="faq-q7">
+                            <span class="qa-t"><span class="qa-cat">Getting started</span><h3>What insurance do you accept?</h3></span>
+                            <span class="qa-ic" aria-hidden="true"></span>
+                        </button>
+                        <div class="qa-a" id="faq-a7" role="region" aria-labelledby="faq-q7">
+                            <div><p>Mind Validation accepts Optum, United Healthcare, Tufts, and Harvard Pilgrim insurance plans. Private pay is also available for those without insurance coverage or who prefer to pay out-of-pocket. Please reach out to discuss your specific insurance situation and we'll help determine the best payment option for you.</p></div>
+                        </div>
                     </div>
-                </div>
-                <div class="faq-answer" id="faq-answer-4" aria-hidden="true">
-                    <div class="faq-answer-content">
-                        Yes, Kirby is a Yoga Alliance certified instructor (RYT-200) offering mindful Vinyasa yoga
-                        classes by appointment. Classes are suitable for all levels and focus on mind-body connection,
-                        stress resilience, increased body awareness, and creating a gentle community experience with
-                        personalized guidance.
-                    </div>
-                </div>
-            </div>
-
-            <div class="faq-item" data-aos="fade-up" data-aos-delay="500">
-                <div class="faq-question" role="button" tabindex="0" aria-expanded="false" aria-controls="faq-answer-5">
-                    <h3>How do I get started?</h3>
-                    <div class="faq-icon">
-                        <i class="fas fa-chevron-down"></i>
-                    </div>
-                </div>
-                <div class="faq-answer" id="faq-answer-5" aria-hidden="true">
-                    <div class="faq-answer-content">
-                        Getting started is simple with three easy steps: (1) Send an email to mindvalidation@gmail.com
-                        to introduce yourself and share what brings you here. (2) Kirby will review your request and
-                        follow up with any questions to determine if we're the right fit for your goals. (3) Begin your
-                        journey—whether it's therapy or yoga, Kirby will personalize an approach tailored to your needs.
-                        Accepted insurance includes Optum, United Healthcare, Tufts, and Harvard Pilgrim. Private pay is
-                        also available.
-                    </div>
-                </div>
-            </div>
-
-            <div class="faq-item" data-aos="fade-up" data-aos-delay="600">
-                <div class="faq-question" role="button" tabindex="0" aria-expanded="false" aria-controls="faq-answer-6">
-                    <h3>What insurance do you accept?</h3>
-                    <div class="faq-icon">
-                        <i class="fas fa-chevron-down"></i>
-                    </div>
-                </div>
-                <div class="faq-answer" id="faq-answer-6" aria-hidden="true">
-                    <div class="faq-answer-content">
-                        Mind Validation accepts Optum, United Healthcare, Tufts, and Harvard Pilgrim insurance plans.
-                        Private pay is also available for those without insurance coverage or who prefer to pay
-                        out-of-pocket. Please reach out to discuss your specific insurance situation and we'll help
-                        determine the best payment option for you.
-                    </div>
-                </div>
-            </div>
-
-            <div class="faq-item" data-aos="fade-up" data-aos-delay="700">
-                <div class="faq-question" role="button" tabindex="0" aria-expanded="false" aria-controls="faq-answer-7">
-                    <h3>What makes Mind Validation different from other therapy practices?</h3>
-                    <div class="faq-icon">
-                        <i class="fas fa-chevron-down"></i>
-                    </div>
-                </div>
-                <div class="faq-answer" id="faq-answer-7" aria-hidden="true">
-                    <div class="faq-answer-content">
-                        Mind Validation combines clinical expertise with a holistic approach to wellness. Kirby's unique
-                        integration of evidence-based therapy (CBT, DBT) with mindfulness and yoga creates a
-                        comprehensive mind-body healing experience. With over a decade of clinical experience and
-                        multiple certifications, you receive compassionate, personalized care that addresses your whole
-                        self.
+                    <div class="qa" data-cat="therapy">
+                        <button type="button" class="qa-q" aria-expanded="false" aria-controls="faq-a8" id="faq-q8">
+                            <span class="qa-t"><span class="qa-cat">Therapy</span><h3>What makes this practice different?</h3></span>
+                            <span class="qa-ic" aria-hidden="true"></span>
+                        </button>
+                        <div class="qa-a" id="faq-a8" role="region" aria-labelledby="faq-q8">
+                            <div><p>Mind Validation combines clinical expertise with a holistic approach to wellness. Kirby's unique integration of evidence-based therapy (CBT, DBT) with mindfulness and yoga creates a comprehensive mind-body healing experience. With over a decade of clinical experience and multiple certifications, you receive compassionate, personalized care that addresses your whole self.</p></div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -1000,37 +1030,42 @@
     </section>
 
     <!-- Location Section -->
-    <section id="location" class="section-modern">
-        <svg class="location-waves" viewBox="0 0 1440 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
-            <defs><filter id="wave-shadow"><feDropShadow dx="0" dy="-6" stdDeviation="9"/></filter></defs>
-            <path class="wave-1" filter="url(#wave-shadow)" d="M0,140 C310,72 650,212 960,140 C1155,95 1320,182 1440,118 L1440,700 L0,700 Z"/>
-            <path class="wave-2" filter="url(#wave-shadow)" d="M0,250 C280,182 610,322 900,248 C1115,193 1300,298 1440,228 L1440,700 L0,700 Z"/>
-            <path class="wave-3" filter="url(#wave-shadow)" d="M0,362 C260,295 545,428 840,358 C1060,298 1290,410 1440,340 L1440,700 L0,700 Z"/>
-            <path class="wave-4" filter="url(#wave-shadow)" d="M0,468 C280,400 555,535 855,462 C1068,404 1298,515 1440,445 L1440,700 L0,700 Z"/>
-            <path class="wave-5" d="M0,568 C240,500 538,635 840,560 C1065,495 1300,615 1440,545 L1440,700 L0,700 Z"/>
-        </svg>
-        <div class="section-header" data-aos="fade-up">
-            <span class="section-badge">Office Location</span>
-            <h2 class="section-title">Downtown Nashua, New Hampshire</h2>
-            <p class="section-description">
-                My private practice is centrally located in downtown Nashua NH at 92 Main Street Suite #105. The
-                location is accessible through public transportation and typically has street parking availability.
-            </p>
-        </div>
+    <section id="location" class="mv-location">
+        <div class="mv-location-inner">
+            <div class="loc-card" data-aos="fade-up">
+                <div class="loc-info">
+                    <span class="section-badge">Office Location</span>
+                    <h2>92 Main Street</h2>
+                    <p class="loc-city">Suite 105 &middot; Downtown Nashua, NH 03060</p>
+                    <div class="loc-actions">
+                        <a class="btn-primary-modern" href="https://www.google.com/maps/dir/?api=1&amp;destination=92+Main+Street+Suite+105+Nashua+NH+03060" target="_blank" rel="noopener"><i class="fas fa-diamond-turn-right" aria-hidden="true"></i> Get directions</a>
+                        <button type="button" class="btn-secondary-modern loc-copy" id="copyAddress" data-address="92 Main Street Suite #105, Nashua, NH 03060"><i class="fas fa-copy" aria-hidden="true"></i> <span>Copy address</span></button>
+                    </div>
 
-        <div data-aos="fade-up" data-aos-delay="200">
-            <div class="location-map-container">
-                <iframe title="Map of Mind Validation at 92 Main Street, Nashua, NH"
-                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d732.3058243360645!2d-71.4661051707468!3d42.76248258330272!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89e3b12800aaa3d5%3A0x9aa8d330cafd6ac1!2sMind%20Validation!5e0!3m2!1sen!2sus!4v1659356939470!5m2!1sen!2sus"
-                    width="100%" height="500" class="location-map-iframe" allowfullscreen="true" loading="lazy"
-                    referrerpolicy="no-referrer-when-downgrade">
-                </iframe>
+                    <span class="loc-door-k">Finding the door</span>
+                    <div class="loc-front" aria-hidden="true">
+                        <div class="loc-shop">Giant of Siam<small>Thai</small></div>
+                        <div class="loc-shop loc-shop-mv"><i class="fas fa-door-open"></i><b>#105</b><small>Mind Validation</small></div>
+                        <div class="loc-shop">Casa Vieja<small>Mexican Grill</small></div>
+                    </div>
+                    <p class="loc-door">The entrance is located between Casa Vieja Mexican Grill and Giant of Siam restaurants.</p>
+
+                    <ul class="loc-facts">
+                        <li><i class="fas fa-square-parking" aria-hidden="true"></i>Street parking is typically available</li>
+                        <li><i class="fas fa-bus" aria-hidden="true"></i>Accessible through public transportation</li>
+                        <li><i class="fas fa-clock" aria-hidden="true"></i>Flexible scheduling, by appointment</li>
+                    </ul>
+                </div>
+                <div class="loc-map" id="locMap">
+                    <img src="img/map-preview.jpg" alt="Map of downtown Nashua showing Mind Validation at 92 Main Street, next to Giant of Siam" width="760" height="485" loading="lazy" decoding="async">
+                    <span class="loc-pin" aria-hidden="true"></span>
+                    <button type="button" class="loc-map-load" id="loadMap"><i class="fas fa-location-dot" aria-hidden="true"></i> Load interactive map</button>
+                    <template id="mapTemplate"><iframe title="Map of Mind Validation at 92 Main Street, Nashua, NH" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d732.3058243360645!2d-71.4661051707468!3d42.76248258330272!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89e3b12800aaa3d5%3A0x9aa8d330cafd6ac1!2sMind%20Validation!5e0!3m2!1sen!2sus!4v1659356939470!5m2!1sen!2sus" width="100%" height="100%" allowfullscreen="true" referrerpolicy="no-referrer-when-downgrade"></iframe></template>
+                </div>
             </div>
-            <div class="location-info-text">
-                <p>
-                    <i class="fas fa-info-circle"></i> The entrance is located between Casa Vieja Mexican Grill and
-                    Giant of Siam restaurants
-                </p>
+
+            <div class="loc-virtual" data-aos="fade-up" data-aos-delay="100">
+                <i class="fas fa-video" aria-hidden="true"></i><b>Not near Nashua?</b> Virtual sessions for adults in <span class="st">MA</span><span class="st">NH</span><span class="st">VT</span>
             </div>
         </div>
     </section>
@@ -1039,13 +1074,22 @@
 
     <!-- Footer -->
     <footer class="modern-footer" id="contact">
+        <div class="footer-close">
+            <img src="img/Kirby-avatar.jpg" alt="Kirby Gardner" width="192" height="192" loading="lazy">
+            <h2>Ready when you are.</h2>
+            <p>Send a short note about what brings you here. Kirby will take it from there, usually within 24 hours.</p>
+            <div class="footer-close-row">
+                <a href="#" class="btn-primary-modern contact-modal-trigger">Schedule intake</a>
+                <a href="mailto:mindvalidation@gmail.com" class="btn-secondary-modern"><i class="fas fa-envelope" aria-hidden="true"></i> mindvalidation@gmail.com</a>
+            </div>
+        </div>
         <div class="footer-inner">
 
             <!-- Col 1: Brand + tagline -->
             <div class="footer-col footer-col--brand">
-                <div class="footer-brand">
-                    <img src="img/MindValidation-Logo.png" alt="Mind Validation logo" class="footer-logo" width="833" height="837" loading="lazy" decoding="async">
-                    <span class="footer-company-name">Mind Validation</span>
+                <div class="footer-brand footer-badge">
+                    <span class="mv-ring"><img src="img/MindValidation-Logo.png" alt="Mind Validation logo" width="833" height="837" loading="lazy" decoding="async"></span>
+                    <span class="mv-wordmark footer-word">Mind Validation<small>Therapy &amp; yoga &middot; Nashua, NH</small></span>
                 </div>
                 <p class="footer-tagline">Evidence-based therapy and mindful yoga for adults in MA, NH, and VT.</p>
                 <div class="social-links">
@@ -1075,7 +1119,7 @@
                     <li><a href="#yoga">Yoga</a></li>
                     <li><a href="#certifications">Credentials</a></li>
                     <li><a href="#faq">FAQ</a></li>
-                    <li><a href="#location">Location</a></li>
+                    <li><a href="#location">Visit</a></li>
                 </ul>
             </div>
 
@@ -1097,7 +1141,7 @@
                     </li>
                     <li>
                         <i class="fas fa-clock"></i>
-                        <span>By Appointment Only</span>
+                        <span>By appointment</span>
                     </li>
                 </ul>
                 <a href="#" class="footer-cta contact-modal-trigger">
@@ -1182,81 +1226,94 @@
             disable: window.matchMedia('(prefers-reduced-motion: reduce)').matches
         });
 
-        // Smooth scroll for navigation links
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
-                if (target) {
-                    const offset = 80;
-                    const targetPosition = target.getBoundingClientRect().top + window.pageYOffset - offset;
-                    window.scrollTo({
-                        top: targetPosition,
-                        behavior: 'smooth'
-                    });
-                }
-            });
-        });
-
-        // Update active nav link on scroll
-        window.addEventListener('scroll', () => {
+        // Navigation: smooth scroll, compact header, active marker, reading progress, menu
+        (() => {
+            const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
             const nav = document.querySelector('.modern-nav');
+            const links = [...document.querySelectorAll('.nav-links a')];
+            const marker = document.querySelector('.nav-marker');
+            const progress = document.getElementById('navProgress');
+            const menuBtn = document.getElementById('navMenuBtn');
+            const sheet = document.getElementById('navSheet');
+            const menuLabel = menuBtn.querySelector('.nav-menu-label');
+            let lastY = window.scrollY;
 
-            // Add scrolled class
-            if (window.scrollY > 50) {
-                nav.classList.add('scrolled');
-            } else {
-                nav.classList.remove('scrolled');
+            const isNarrow = () => window.innerWidth <= 1040;
+
+            function setMenu(open) {
+                sheet.classList.toggle('open', open);
+                sheet.setAttribute('aria-hidden', String(!open));
+                menuBtn.setAttribute('aria-expanded', String(open));
+                menuLabel.textContent = open ? 'Close' : 'Menu';
+                document.body.style.overflow = open ? 'hidden' : '';
+                if (open) nav.classList.remove('nav-hidden');
             }
+            menuBtn.addEventListener('click', () => setMenu(!sheet.classList.contains('open')));
+            document.addEventListener('keydown', e => {
+                if (e.key === 'Escape' && sheet.classList.contains('open')) { setMenu(false); menuBtn.focus(); }
+            });
 
-            // Update active link
-            const sections = document.querySelectorAll('section[id]');
-            const scrollPosition = window.scrollY + 100;
-
-            sections.forEach(section => {
-                const sectionTop = section.offsetTop;
-                const sectionHeight = section.offsetHeight;
-                const sectionId = section.getAttribute('id');
-
-                if (scrollPosition >= sectionTop && scrollPosition < sectionTop + sectionHeight) {
-                    document.querySelectorAll('.nav-links a').forEach(link => {
-                        link.classList.remove('active');
-                        if (link.getAttribute('href') === `#${sectionId}`) {
-                            link.classList.add('active');
-                        }
+            // Smooth scroll for in-page links ("#" alone is a CTA that opens the contact modal)
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const id = this.getAttribute('href');
+                    if (id.length < 2) return;
+                    const target = document.querySelector(id);
+                    if (!target) return;
+                    if (sheet.classList.contains('open')) setMenu(false);
+                    const offset = id === '#home' ? 0 : 70;
+                    window.scrollTo({
+                        top: target.getBoundingClientRect().top + window.pageYOffset - offset,
+                        behavior: reduce ? 'auto' : 'smooth'
                     });
-                }
+                });
             });
-        });
 
-        // Mobile menu toggle
-        const mobileToggle = document.querySelector('.mobile-toggle');
-        const navLinks = document.querySelector('.nav-links');
-
-        if (mobileToggle) {
-            mobileToggle.addEventListener('click', () => {
-                mobileToggle.classList.toggle('active');
-                navLinks.classList.toggle('active');
-            });
-        }
-
-        // Close mobile menu when link is clicked
-        document.querySelectorAll('.nav-links a').forEach(link => {
-            link.addEventListener('click', () => {
-                if (window.innerWidth <= 768) {
-                    mobileToggle.classList.remove('active');
-                    navLinks.classList.remove('active');
-                }
-            });
-        });
-
-        // Handle window resize
-        window.addEventListener('resize', () => {
-            if (window.innerWidth > 768) {
-                navLinks.classList.remove('active');
-                mobileToggle.classList.remove('active');
+            // Slide the marker under the active link
+            let activeId = null;
+            function placeMarker() {
+                const a = links.find(l => l.getAttribute('href') === '#' + activeId);
+                if (!a || isNarrow()) { marker.style.opacity = 0; return; }
+                marker.style.opacity = 1;
+                marker.style.left = (a.offsetLeft + 12) + 'px';
+                marker.style.width = (a.offsetWidth - 24) + 'px';
             }
-        });
+
+            function onScroll() {
+                const y = window.scrollY;
+                nav.classList.toggle('scrolled', y > 50);
+
+                // Reading progress
+                const max = document.documentElement.scrollHeight - window.innerHeight;
+                progress.style.setProperty('--p', (max > 0 ? Math.min(1, y / max) : 0).toFixed(4));
+
+                // On phones the bar tucks away while reading down and returns on the way back up
+                if (isNarrow() && !sheet.classList.contains('open')) {
+                    if (y > lastY + 4 && y > 180) nav.classList.add('nav-hidden');
+                    else if (y < lastY - 4) nav.classList.remove('nav-hidden');
+                } else {
+                    nav.classList.remove('nav-hidden');
+                }
+                lastY = y;
+
+                // Active section
+                let current = null;
+                const probe = y + window.innerHeight * 0.35;
+                document.querySelectorAll('main section[id]').forEach(section => {
+                    if (probe >= section.offsetTop && probe < section.offsetTop + section.offsetHeight) current = section.id;
+                });
+                if (current !== activeId) {
+                    activeId = current;
+                    links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + activeId));
+                    placeMarker();
+                }
+            }
+            window.addEventListener('scroll', onScroll, { passive: true });
+            window.addEventListener('resize', () => { if (!isNarrow()) setMenu(false); placeMarker(); });
+            if (document.fonts) document.fonts.ready.then(placeMarker);
+            onScroll();
+        })();
 
         // Scroll to Top Button Functionality
         const scrollToTopBtn = document.getElementById('scrollToTop');
@@ -1278,75 +1335,23 @@
             });
         });
 
-        // Hero Service Cards — 3D tilt (skipped when reduced motion is preferred)
-        if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-            (function () {
-                document.querySelectorAll('.hero-service-box').forEach(card => {
-                    // 3D tilt — tight transition on enter so it tracks cursor
-                    card.addEventListener('mouseenter', () => {
-                        card.style.transition = [
-                            'transform 0.08s linear',
-                            'background 0.4s ease',
-                            'box-shadow 0.4s ease',
-                        ].join(',');
-                    });
-
-                    card.addEventListener('mousemove', e => {
-                        const r = card.getBoundingClientRect();
-                        const dx = (e.clientX - (r.left + r.width  / 2)) / (r.width  / 2);
-                        const dy = (e.clientY - (r.top  + r.height / 2)) / (r.height / 2);
-                        const rotY =  dx * 12;
-                        const rotX = -dy * 12;
-                        card.style.transform =
-                            'perspective(1200px) rotateX(' + rotX + 'deg) rotateY(' + rotY + 'deg) translateY(-6px)';
-                    });
-
-                    // Spring-bounce easing on leave, then clear inline transform
-                    card.addEventListener('mouseleave', () => {
-                        card.style.transition = [
-                            'transform 0.5s cubic-bezier(0.34,1.56,0.64,1)',
-                            'background 0.4s ease',
-                            'box-shadow 0.4s ease',
-                        ].join(',');
-                        card.style.transform = '';
-                    });
+        // FAQ: accordion with topic filters
+        (() => {
+            const qas = [...document.querySelectorAll('.qa')];
+            qas.forEach(qa => {
+                const q = qa.querySelector('.qa-q');
+                q.addEventListener('click', () => {
+                    const open = qa.classList.toggle('open');
+                    q.setAttribute('aria-expanded', String(open));
                 });
-            })();
-        }
-
-        // FAQ Accordion Functionality
-        const faqItems = document.querySelectorAll('.faq-item');
-
-        function toggleFAQ(item) {
-            const isActive = item.classList.contains('active');
-            const question = item.querySelector('.faq-question');
-            const answer = item.querySelector('.faq-answer');
-
-            faqItems.forEach(faq => {
-                faq.classList.remove('active');
-                faq.querySelector('.faq-question').setAttribute('aria-expanded', 'false');
-                faq.querySelector('.faq-answer').setAttribute('aria-hidden', 'true');
             });
-
-            if (!isActive) {
-                item.classList.add('active');
-                question.setAttribute('aria-expanded', 'true');
-                answer.setAttribute('aria-hidden', 'false');
-            }
-        }
-
-        faqItems.forEach(item => {
-            const question = item.querySelector('.faq-question');
-
-            question.addEventListener('click', () => toggleFAQ(item));
-
-            question.addEventListener('keydown', (e) => {
-                if (e.key === 'Enter' || e.key === ' ') {
-                    e.preventDefault();
-                    toggleFAQ(item);
-                }
+            document.querySelectorAll('.faq-filters button').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('.faq-filters button').forEach(x => x.setAttribute('aria-pressed', String(x === btn)));
+                    qas.forEach(qa => { qa.hidden = btn.dataset.f !== 'all' && qa.dataset.cat !== btn.dataset.f; });
+                });
             });
-        });
+        })();
 
         // Contact Modal
         (() => {
@@ -1479,6 +1484,311 @@
             });
         })();
 
+    </script>
+
+    <!-- V3 refresh: scroll reveals and interactive components -->
+    <script>
+        (() => {
+            const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+            // ----- Years of experience: one start year drives every "years licensed" mention -----
+            // The HTML keeps a safe static fallback ("10+", "ten") for crawlers and no-JS visitors; this upgrades it.
+            // LICENSED_SINCE: NH Board of Mental Health certificate, 2013 (Psychology Today profile).
+            const LICENSED_SINCE = 2013;
+            const years = new Date().getFullYear() - LICENSED_SINCE;
+            const WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve',
+                'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen', 'twenty'];
+            document.querySelectorAll('[data-years-since]').forEach(el => {
+                const f = el.dataset.fmt;
+                el.textContent = f === 'words' ? (WORDS[years] || String(years)) : f === 'plus' ? years + '+' : String(years);
+            });
+            document.querySelectorAll('[data-years-count]').forEach(el => {
+                el.dataset.count = years;
+                el.textContent = years + (el.dataset.suf || '');
+            });
+
+            // Count-up for [data-count] numbers (setInterval, not rAF, so it also runs in background tabs)
+            function countUp(root) {
+                root.querySelectorAll('[data-count]').forEach(el => {
+                    const to = +el.dataset.count, suf = el.dataset.suf || '';
+                    if (reduce) { el.textContent = to + suf; return; }
+                    const t0 = Date.now(), dur = 1200;
+                    const iv = setInterval(() => {
+                        const p = Math.min(1, (Date.now() - t0) / dur);
+                        el.textContent = Math.round(to * (1 - Math.pow(1 - p, 3))) + suf;
+                        if (p >= 1) clearInterval(iv);
+                    }, 30);
+                    setTimeout(() => { el.textContent = to + suf; }, dur + 120);
+                });
+            }
+
+            // Reveal: elements with .mv-reveal get .in once they are 35% visible
+            const io = new IntersectionObserver(entries => {
+                entries.forEach(entry => {
+                    if (!entry.isIntersecting) return;
+                    entry.target.classList.add('in');
+                    countUp(entry.target);
+                    io.unobserve(entry.target);
+                });
+            }, { threshold: 0.35 });
+            document.querySelectorAll('.mv-reveal').forEach(el => {
+                if (reduce) { el.classList.add('in'); } else { io.observe(el); }
+            });
+
+            // ----- Services: concern list. Desktop shows the selected detail in a panel; phones open it inline -----
+            (() => {
+                const items = [...document.querySelectorAll('.concern-item')];
+                const panel = document.getElementById('concernPanel');
+                if (!items.length || !panel) return;
+                function select(item, animate) {
+                    items.forEach(it => {
+                        const on = it === item;
+                        it.classList.toggle('on', on);
+                        it.querySelector('.concern-btn').setAttribute('aria-expanded', String(on));
+                    });
+                    panel.innerHTML = item.querySelector('.concern-detail').innerHTML;
+                    if (animate && !reduce) { panel.classList.remove('swap'); void panel.offsetWidth; panel.classList.add('swap'); }
+                }
+                items.forEach((item, i) => {
+                    const btn = item.querySelector('.concern-btn');
+                    btn.addEventListener('click', () => select(item, true));
+                    btn.addEventListener('keydown', e => {
+                        if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+                        e.preventDefault();
+                        const next = items[(i + (e.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length];
+                        select(next, true);
+                        next.querySelector('.concern-btn').focus();
+                    });
+                });
+                select(items[0], false);
+            })();
+
+            // ----- Contact CTAs inside copied panels (and any CTA that names a topic) -----
+            document.addEventListener('click', e => {
+                const trigger = e.target.closest('.contact-modal-trigger[data-topic]');
+                if (!trigger) return;
+                const inPanel = trigger.closest('#concernPanel');
+                if (inPanel) { e.preventDefault(); window.openContactModal(); }
+                const msg = document.getElementById('modal-message');
+                if (msg && !msg.value.trim()) msg.value = "I'd like help with: " + trigger.dataset.topic + '.';
+            });
+
+            // ----- Yoga: breathing tide (water rises on the inhale, rests on the hold, falls on the exhale) -----
+            (() => {
+                const stage = document.getElementById('breathStage');
+                if (!stage) return;
+                const lab = document.getElementById('breathLabel'), cnt = document.getElementById('breathCount'), read = lab.parentElement;
+                const btn = document.getElementById('breathBtn'), dots = [...document.querySelectorAll('#breath .breath-dots i')];
+                const modeBtns = [...document.querySelectorAll('#breath .breath-modes button')];
+                const level = document.getElementById('breathLevel');
+                const wBg = document.getElementById('breathWaveBg'), wFg = document.getElementById('breathWave');
+                const wDot = document.getElementById('breathDot'), wClip = document.getElementById('breathClipRect');
+                const PAT = {
+                    calm: [['Inhale', 4, 'up'], ['Hold', 2, 'top'], ['Exhale', 6, 'down']],
+                    box: [['Inhale', 4, 'up'], ['Hold', 4, 'top'], ['Exhale', 4, 'down'], ['Hold', 4, 'bot']]
+                };
+                const ROUNDS = 3, LOW = 54, HIGH = 10;
+                let mode = 'calm', running = false, t0 = 0, visible = false, raf = 0, lastPhase = -1, lastSec = -1;
+                let lastT = performance.now(), bNow = 0.2, amp = 0.7, redTimer = 0;
+
+                // Two wide waves; they extend far below the surface so scaling the amplitude never shows a gap
+                const waveD = (A, ph) => {
+                    let d = 'M-100 ' + (A * Math.sin(ph)).toFixed(2);
+                    for (let x = -95; x <= 300; x += 5) d += ' L' + x + ' ' + (A * Math.sin(2 * Math.PI * x / 100 + ph)).toFixed(2);
+                    return d + ' L300 600 L-100 600 Z';
+                };
+                document.getElementById('breathW1').setAttribute('d', waveD(5, 0));
+                document.getElementById('breathW2').setAttribute('d', waveD(7, 1.9));
+
+                const total = () => PAT[mode].reduce((n, ph) => n + ph[1], 0);
+                function drawLine() {
+                    const k = 300 / total();
+                    let x = 0, y = LOW, d = 'M0 ' + LOW;
+                    PAT[mode].forEach(([, secs, kind]) => {
+                        const x1 = x + secs * k, dx = x1 - x;
+                        if (kind === 'up') { d += ' C' + (x + dx / 2) + ' ' + LOW + ' ' + (x1 - dx / 2) + ' ' + HIGH + ' ' + x1 + ' ' + HIGH; y = HIGH; }
+                        else if (kind === 'down') { d += ' C' + (x + dx / 2) + ' ' + HIGH + ' ' + (x1 - dx / 2) + ' ' + LOW + ' ' + x1 + ' ' + LOW; y = LOW; }
+                        else d += ' L' + x1 + ' ' + y;
+                        x = x1;
+                    });
+                    wBg.setAttribute('d', d); wFg.setAttribute('d', d);
+                }
+                drawLine();
+
+                const ease = p => (1 - Math.cos(Math.PI * p)) / 2;
+                function sample(sec) {
+                    const P = PAT[mode], c = sec % total();
+                    let acc = 0;
+                    for (let i = 0; i < P.length; i++) {
+                        const [, secs, kind] = P[i];
+                        if (c < acc + secs) {
+                            const p = (c - acc) / secs;
+                            const b = kind === 'up' ? ease(p) : kind === 'down' ? 1 - ease(p) : kind === 'top' ? 1 : 0;
+                            return { b, i, kind, left: Math.ceil(acc + secs - c), cyc: c / total() };
+                        }
+                        acc += secs;
+                    }
+                    return { b: 0, i: 0, kind: 'bot', left: 0, cyc: 0 };
+                }
+                function paint(b, cyc, a) {
+                    stage.style.setProperty('--b', b.toFixed(4));
+                    level.setAttribute('transform', 'translate(0 ' + (176 - b * 134).toFixed(2) + ') scale(1 ' + a.toFixed(3) + ')');
+                    const x = cyc * 300;
+                    wDot.setAttribute('cx', x.toFixed(1));
+                    wDot.setAttribute('cy', (LOW - (LOW - HIGH) * b).toFixed(1));
+                    wClip.setAttribute('width', x.toFixed(1));
+                }
+                function frame(now) {
+                    const dt = Math.min(0.05, (now - lastT) / 1000);
+                    lastT = now;
+                    if (running) {
+                        const sec = (now - t0) / 1000;
+                        if (sec >= total() * ROUNDS) { finish(); }
+                        else {
+                            const s = sample(sec);
+                            bNow = s.b;
+                            amp += (((s.kind === 'top' || s.kind === 'bot') ? 0.3 : 1) - amp) * Math.min(1, dt * 2);
+                            paint(s.b, s.cyc, amp);
+                            const round = Math.floor(sec / total());
+                            dots.forEach((d, j) => d.classList.toggle('on', j <= round));
+                            const key = round * 10 + s.i;
+                            if (key !== lastPhase) {
+                                lastPhase = key;
+                                read.classList.add('fade');
+                                setTimeout(() => { lab.textContent = PAT[mode][s.i][0]; read.classList.remove('fade'); }, 180);
+                            }
+                            if (s.left !== lastSec) { lastSec = s.left; cnt.textContent = s.left; }
+                        }
+                    } else {
+                        // Resting: a slow, shallow breath of its own
+                        const target = 0.2 + 0.07 * Math.sin(now / 1000 * 2 * Math.PI / 7);
+                        bNow += (target - bNow) * Math.min(1, dt * 2.5);
+                        amp += (0.6 - amp) * Math.min(1, dt * 2);
+                        paint(bNow, 0, amp);
+                        wDot.setAttribute('cy', LOW);
+                    }
+                    raf = visible ? requestAnimationFrame(frame) : 0;
+                }
+                function setBtn(label, icon) { btn.querySelector('span').textContent = label; btn.querySelector('.fas').className = 'fas fa-' + icon; }
+                function start() {
+                    running = true; t0 = performance.now(); lastPhase = -1; lastSec = -1;
+                    setBtn('Stop', 'circle-xmark'); modeBtns.forEach(b => { b.disabled = true; });
+                    if (reduce) stepReduced();
+                }
+                function stop(msg) {
+                    running = false; clearTimeout(redTimer);
+                    setBtn(msg ? 'Again' : 'Breathe with me', 'wind'); modeBtns.forEach(b => { b.disabled = false; });
+                    lab.textContent = msg || 'Ready when you are';
+                    cnt.innerHTML = msg ? '3 rounds complete' : '&nbsp;';
+                    if (!msg) dots.forEach(d => d.classList.remove('on'));
+                    if (reduce) paint(0.35, 0, 0.6);
+                }
+                function finish() { stop('Nice work.'); }
+                btn.addEventListener('click', () => (running ? stop() : start()));
+                modeBtns.forEach(b => b.addEventListener('click', () => {
+                    if (running) return;
+                    mode = b.dataset.p;
+                    modeBtns.forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+                    drawLine();
+                }));
+
+                // Reduced motion: no continuous animation; one step per second
+                function stepReduced() {
+                    if (!running) return;
+                    const sec = (performance.now() - t0) / 1000;
+                    if (sec >= total() * ROUNDS) { finish(); return; }
+                    const s = sample(sec), ph = PAT[mode][s.i];
+                    paint(ph[2] === 'up' || ph[2] === 'top' ? 0.9 : 0.15, s.cyc, 0.6);
+                    lab.textContent = ph[0]; cnt.textContent = s.left;
+                    dots.forEach((d, j) => d.classList.toggle('on', j <= Math.floor(sec / total())));
+                    redTimer = setTimeout(stepReduced, 1000);
+                }
+
+                paint(0.2, 0, 0.6);
+                if (!reduce) {
+                    // Only animate while the widget is on screen
+                    new IntersectionObserver(entries => {
+                        entries.forEach(en => {
+                            visible = en.isIntersecting;
+                            if (visible && !raf) { lastT = performance.now(); raf = requestAnimationFrame(frame); }
+                        });
+                    }).observe(stage);
+                }
+            })();
+
+            // ----- Credentials: swipe controls (shown on narrow screens) -----
+            (() => {
+                const track = document.getElementById('credTrack');
+                if (!track) return;
+                const items = [...track.querySelectorAll('.c-item')];
+                const dotsEl = document.getElementById('credDots'), prev = document.getElementById('credPrev');
+                const next = document.getElementById('credNext'), pos = document.getElementById('credPos');
+                let cur = 0;
+                items.forEach((it, i) => {
+                    const b = document.createElement('button');
+                    b.type = 'button';
+                    b.setAttribute('aria-label', 'Go to ' + it.querySelector('.c-year').textContent + ': ' + it.querySelector('h3').textContent);
+                    b.innerHTML = '<span></span>';
+                    b.addEventListener('click', () => go(i));
+                    dotsEl.appendChild(b);
+                });
+                function mark(i) {
+                    cur = i;
+                    [...dotsEl.children].forEach((d, j) => d.setAttribute('aria-current', String(i === j)));
+                    prev.disabled = i === 0;
+                    next.disabled = i === items.length - 1;
+                    pos.textContent = (i + 1) + ' of ' + items.length;
+                }
+                function go(i) {
+                    i = Math.max(0, Math.min(items.length - 1, i));
+                    track.scrollTo({ left: items[i].offsetLeft - items[0].offsetLeft, behavior: reduce ? 'auto' : 'smooth' });
+                    mark(i);
+                }
+                prev.addEventListener('click', () => go(cur - 1));
+                next.addEventListener('click', () => go(cur + 1));
+                let t;
+                track.addEventListener('scroll', () => {
+                    clearTimeout(t);
+                    t = setTimeout(() => {
+                        let best = 0, bd = Infinity;
+                        items.forEach((it, i) => {
+                            const d = Math.abs(it.offsetLeft - items[0].offsetLeft - track.scrollLeft);
+                            if (d < bd) { bd = d; best = i; }
+                        });
+                        mark(best);
+                    }, 80);
+                }, { passive: true });
+                mark(0);
+            })();
+
+            // ----- Location: click-to-load map, copy address -----
+            (() => {
+                const loadBtn = document.getElementById('loadMap');
+                const mapBox = document.getElementById('locMap');
+                const tpl = document.getElementById('mapTemplate');
+                if (loadBtn && mapBox && tpl) {
+                    const load = () => {
+                        if (mapBox.classList.contains('loaded')) return;
+                        mapBox.classList.add('loaded');
+                        mapBox.appendChild(tpl.content.cloneNode(true));
+                        loadBtn.remove();
+                    };
+                    loadBtn.addEventListener('click', load);
+                    mapBox.addEventListener('click', e => { if (e.target.tagName === 'IMG') load(); });
+                }
+                const copyBtn = document.getElementById('copyAddress');
+                if (copyBtn) {
+                    copyBtn.addEventListener('click', async () => {
+                        try { await navigator.clipboard.writeText(copyBtn.dataset.address); } catch (err) { /* clipboard unavailable */ }
+                        const label = copyBtn.querySelector('span'), icon = copyBtn.querySelector('.fas');
+                        label.textContent = 'Copied!'; icon.className = 'fas fa-check';
+                        setTimeout(() => { label.textContent = 'Copy address'; icon.className = 'fas fa-copy'; }, 1800);
+                    });
+                }
+            })();
+
+            // @@v3-end
+        })();
     </script>
 
 </body>

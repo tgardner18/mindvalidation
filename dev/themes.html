@@ -4,229 +4,323 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex, nofollow" />
-    <title>Theme Previews | Mind Validation</title>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <title>Theme studio | Mind Validation</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Tilt+Neon&display=swap" rel="stylesheet" />
     <style>
         :root {
-            --bg: #141414;
-            --panel: #1e1e24;
-            --line: rgba(255, 255, 255, 0.1);
-            --text: rgba(255, 255, 255, 0.88);
-            --muted: rgba(255, 255, 255, 0.55);
+            --bg: #101016;
+            --panel: #17171f;
+            --panel-2: #1e1e28;
+            --line: rgba(255, 255, 255, 0.09);
+            --text: rgba(255, 255, 255, 0.9);
+            --muted: rgba(255, 255, 255, 0.58);
             --pink: #F30090;
+            --teal: #A0DED1;
         }
         * { box-sizing: border-box; }
-        body {
-            margin: 0;
-            font-family: 'Poppins', system-ui, sans-serif;
-            background: var(--bg);
-            color: var(--text);
-            padding: 1.5rem clamp(1rem, 3vw, 2rem) 3rem;
-        }
-        h1 { font-size: 1.4rem; margin: 0 0 0.25rem; }
-        .intro { color: var(--muted); margin: 0 0 1.5rem; font-size: 0.9rem; max-width: 70ch; }
+        body { margin: 0; font-family: 'Poppins', system-ui, sans-serif; background: var(--bg); color: var(--text); padding: 1.5rem clamp(1rem, 3vw, 2rem) 3rem; }
         code { background: rgba(255, 255, 255, 0.08); padding: 0.1em 0.4em; border-radius: 4px; font-size: 0.85em; }
+        button, input[type="date"] { font: inherit; color: var(--text); }
+        :focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+        .wrap { max-width: 1320px; margin: 0 auto; }
 
-        /* Timeline */
-        .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 1.25rem; margin-bottom: 1.25rem; }
-        .panel-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: 1rem; }
-        .panel-head h2 { font-size: 1rem; margin: 0; }
-        .timeline-scroll { overflow-x: auto; }
-        .timeline { min-width: 720px; display: grid; grid-template-columns: 170px 1fr; row-gap: 6px; font-size: 0.8rem; }
-        .months { display: grid; grid-template-columns: repeat(12, 1fr); color: var(--muted); border-bottom: 1px solid var(--line); padding-bottom: 4px; }
-        .track { position: relative; height: 22px; background: rgba(255, 255, 255, 0.03); border-radius: 6px; }
-        .bar { position: absolute; top: 3px; bottom: 3px; border-radius: 4px; min-width: 4px; opacity: 0.85; }
-        .today { position: absolute; top: -4px; bottom: -4px; width: 2px; background: #fff; opacity: 0.6; }
-        .row-label { padding-right: 0.75rem; align-self: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        /* Header */
+        .head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1.1rem; }
+        .k { font-size: 0.68rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+        h1 { margin: 0; font-family: 'Tilt Neon', sans-serif; font-weight: 400; font-size: 1.7rem; letter-spacing: 0.05em; text-transform: uppercase;
+             text-shadow: 0 0 4px rgba(255,255,255,.5), 0 0 14px rgba(243,0,144,.8), 0 0 30px rgba(243,0,144,.45); }
+        .sim { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; font-size: 0.85rem; color: var(--muted); }
+        .sim input { background: rgba(255,255,255,.06); color-scheme: dark; border: 1px solid var(--line); border-radius: 12px; min-height: 40px; padding: 0 0.6rem; }
+        .sim button, .pill-btn { min-height: 40px; padding: 0 0.95rem; border-radius: 999px; border: 1px solid rgba(255,255,255,.2); background: transparent; cursor: pointer; font-size: 0.82rem; font-weight: 600; }
+        .sim button:hover, .pill-btn:hover { border-color: var(--teal); }
+        .pill-btn[aria-pressed="true"] { background: #fff; color: #111; border-color: #fff; }
 
-        /* Controls */
-        .controls { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
-        button, select, input[type="date"] {
-            font: inherit; font-size: 0.85rem; color: var(--text);
-            background: rgba(255, 255, 255, 0.06); border: 1px solid var(--line);
-            border-radius: 50px; padding: 0.45rem 0.95rem; cursor: pointer;
-        }
-        input[type="date"] { color-scheme: dark; border-radius: 10px; }
-        button:hover { border-color: rgba(255, 255, 255, 0.35); }
-        button[aria-pressed="true"] { background: var(--pink); border-color: var(--pink); color: #fff; }
-        .swatch { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; vertical-align: 1px; }
-        .sep { width: 1px; height: 24px; background: var(--line); margin: 0 0.25rem; }
-        .status { color: var(--muted); font-size: 0.85rem; margin-top: 0.75rem; }
-        .status a { color: #fff; }
+        /* Now / next */
+        .nn { display: grid; grid-template-columns: 1.2fr 1.2fr 0.8fr; gap: 0.75rem; margin-bottom: 1.1rem; }
+        .card { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 0.9rem 1.1rem; }
+        .card b { display: block; font-size: 1.15rem; line-height: 1.3; margin-top: 2px; }
+        .card small { color: var(--muted); font-size: 0.8rem; }
+        .card.click { cursor: pointer; transition: border-color 0.2s; text-align: left; }
+        .card.click:hover { border-color: rgba(160, 222, 209, 0.5); }
+        .live-dot { display: inline-block; width: 8px; height: 8px; margin-right: 6px; border-radius: 50%; background: #7ED957; box-shadow: 0 0 8px #7ED957; animation: pulse 2s ease-in-out infinite; }
+        @keyframes pulse { 50% { opacity: 0.35; } }
+        .todo b { color: #ffc46b; font-size: 1.5rem; }
 
-        /* Palette & readability */
-        .palette { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem; }
-        .chip { display: flex; align-items: center; gap: 0.5rem; font-size: 0.78rem; color: var(--muted);
-                background: rgba(255, 255, 255, 0.04); border: 1px solid var(--line); border-radius: 10px; padding: 0.35rem 0.6rem 0.35rem 0.35rem; }
-        .chip i { width: 22px; height: 22px; border-radius: 6px; display: block; border: 1px solid rgba(255, 255, 255, 0.15); }
+        .grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 1.25rem; align-items: start; }
+        .grid > * { min-width: 0; }
+
+        /* Year wheel */
+        .wheel-card { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0.5rem; padding: 0.6rem 1rem; margin-bottom: 1rem; }
+        .wheel { width: 100%; max-width: 340px; display: block; margin: 0 auto; overflow: visible; }
+        .wheel .arc { fill: none; stroke-linecap: round; cursor: pointer; opacity: 0.82; transition: stroke-width 0.2s, opacity 0.2s, filter 0.2s; }
+        .wheel .arc:hover, .wheel .arc.sel { opacity: 1; filter: drop-shadow(0 0 6px currentColor); }
+        .wheel .arc.sel { stroke-width: 15; }
+        .wheel .trk { fill: none; stroke: rgba(255,255,255,.06); }
+        .wheel .mo { font-size: 10px; fill: rgba(255,255,255,.5); font-weight: 600; text-anchor: middle; dominant-baseline: middle; letter-spacing: .06em; }
+        .wheel .tick { stroke: rgba(255,255,255,.12); }
+        .wheel .hand { stroke: #fff; stroke-width: 2; stroke-linecap: round; filter: drop-shadow(0 0 4px #fff); }
+        .wheel .c1 { font-size: 11px; fill: rgba(255,255,255,.6); text-anchor: middle; font-weight: 600; letter-spacing: .1em; }
+        .wheel .c2 { font-size: 15px; fill: #fff; text-anchor: middle; font-weight: 700; }
+        .key { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; font-size: 0.76rem; color: var(--muted); }
+        .key i { display: inline-block; width: 18px; height: 6px; border-radius: 6px; margin-right: 8px; vertical-align: 2px; }
+
+        /* Theme list */
+        .list-head { display: flex; align-items: baseline; justify-content: space-between; margin: 0 2px 0.6rem; }
+        .list-head h2 { margin: 0; font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+        .list { display: grid; gap: 0.6rem; }
+        .tc { all: unset; box-sizing: border-box; cursor: pointer; display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; gap: 0.85rem; align-items: center; padding: 0.6rem 0.9rem 0.6rem 0.6rem; border-radius: 16px; background: rgba(255,255,255,.03); border: 1px solid var(--line); transition: border-color .25s, background .25s, transform .25s; }
+        .tc:hover { background: rgba(255,255,255,.06); transform: translateX(3px); }
+        .tc:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+        .tc.sel { border-color: var(--acc); background: linear-gradient(90deg, color-mix(in srgb, var(--acc) 14%, transparent), rgba(255,255,255,.02)); }
+        .sw { height: 40px; border-radius: 10px; background: linear-gradient(135deg, var(--c1), var(--c2)); box-shadow: inset 0 0 0 1px rgba(255,255,255,.15), 0 0 14px color-mix(in srgb, var(--acc) 40%, transparent); }
+        .tc-n { font-weight: 600; font-size: 0.95rem; display: flex; align-items: center; gap: 8px; line-height: 1.3; }
+        .tc-n i { width: 9px; height: 9px; flex: none; border-radius: 50%; background: var(--acc); box-shadow: 0 0 8px var(--acc); }
+        .tc-d { font-size: 0.78rem; color: var(--muted); }
+        .st { font-size: 0.7rem; font-weight: 700; padding: 4px 9px; border-radius: 999px; white-space: nowrap; }
+        .st.live { background: rgba(126,217,87,.15); color: #a6ec86; }
+        .st.soon { background: rgba(160,222,209,.12); color: var(--teal); }
+        .st.later { background: rgba(255,255,255,.06); color: var(--muted); }
+
+        /* Preview column */
+        .prev { position: sticky; top: 0.75rem; background: var(--panel); border: 1px solid var(--line); border-radius: 22px; overflow: hidden; }
+        .prev-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; padding: 0.75rem 1rem; border-bottom: 1px solid var(--line); }
+        .prev-top h2 { margin: 0; font-size: 1.15rem; display: flex; align-items: center; gap: 0.6rem; }
+        .prev-top h2 i { width: 12px; height: 12px; border-radius: 50%; background: var(--acc); box-shadow: 0 0 10px var(--acc); }
+        .stage { display: flex; justify-content: center; background: #000; }
+        .stage iframe { border: 0; width: 100%; height: 520px; background: #000; transition: width 0.3s ease; }
+        .stage.phone iframe { width: 390px; max-width: 100%; height: 640px; }
+        .prev-body { padding: 1rem; display: grid; gap: 0.9rem; }
+        .msg { border-radius: 16px; padding: 0.8rem 1rem; background: linear-gradient(135deg, color-mix(in srgb, var(--acc) 16%, transparent), rgba(255,255,255,.02)); border: 1px solid color-mix(in srgb, var(--acc) 40%, transparent); }
+        .msg-k { display: flex; justify-content: space-between; align-items: center; gap: 0.6rem; margin-bottom: 0.4rem; }
+        .msg p { margin: 0; font-size: 0.98rem; line-height: 1.55; font-weight: 500; }
+        .msg.none p { color: var(--muted); font-weight: 400; font-size: 0.9rem; }
+        .badge { font-size: 0.7rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; }
+        .badge.ok { background: rgba(126,217,87,.14); color: #a6ec86; }
+        .badge.pend { background: rgba(255,196,107,.14); color: #ffc46b; }
+        .chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+        .chips span { font-size: 0.76rem; font-weight: 600; padding: 6px 10px; border-radius: 999px; background: rgba(255,255,255,.06); color: rgba(255,255,255,.85); }
+        .chips .ok { background: rgba(126,217,87,.12); color: #a6ec86; }
+        .chips .bad { background: rgba(255,90,90,.15); color: #ff9a9a; }
+        .dot { display: inline-block; width: 12px; height: 12px; border-radius: 4px; border: 1px solid rgba(255,255,255,.25); vertical-align: -2px; margin-right: 3px; }
+        .acts { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+        .acts a { color: #fff; text-decoration: none; }
+        .acts .primary { background: linear-gradient(135deg, #C5006C, #8B004F); border-color: transparent; display: inline-flex; align-items: center; }
+        .palette { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+        .chip { display: flex; align-items: center; gap: 0.45rem; font-size: 0.72rem; color: var(--muted); background: rgba(255,255,255,.04); border: 1px solid var(--line); border-radius: 10px; padding: 0.3rem 0.55rem 0.3rem 0.3rem; }
+        .chip i { width: 20px; height: 20px; border-radius: 6px; display: block; border: 1px solid rgba(255,255,255,.15); }
         .chip.same { opacity: 0.45; }
-        .skin-note { color: var(--muted); font-size: 0.85rem; margin: 0 0 0.75rem; }
+        .note { color: var(--muted); font-size: 0.78rem; margin: 0; }
 
-        /* Preview */
-        .stage { display: flex; justify-content: center; background: #000; border-radius: 16px; border: 1px solid var(--line); overflow: hidden; }
-        .stage iframe { border: 0; width: 100%; height: 80vh; background: #000; transition: width 0.3s ease; }
-        .stage.phone iframe { width: 390px; max-width: 100%; height: 844px; max-height: 80vh; }
+        @media (max-width: 980px) {
+            .grid { grid-template-columns: minmax(0, 1fr); }
+            .prev { position: static; order: -1; }
+            .nn { grid-template-columns: 1fr 1fr; }
+            .nn .todo { grid-column: 1 / -1; }
+            .wheel-card { grid-template-columns: minmax(0, 1fr); }
+            .key { grid-auto-flow: column; justify-content: center; gap: 1rem; }
+            .stage iframe { height: 460px; }
+        }
+        @media (prefers-reduced-motion: reduce) { .live-dot { animation: none; } * { transition: none !important; } }
     </style>
 </head>
 <body>
-    <h1>Theme previews</h1>
-    <p class="intro">
-        Every seasonal and holiday theme, when it runs, and a live preview. On the real site you can use
-        <code>?theme=&lt;id&gt;</code> to force a theme, <code>?theme=none</code> for the plain site, or
-        <code>?date=YYYY-MM-DD</code> to see what would show on a given day.
-    </p>
-
-    <section class="panel" aria-labelledby="calendarTitle">
-        <div class="panel-head">
-            <h2 id="calendarTitle">Calendar</h2>
-            <label>Year <select id="year"></select></label>
+<div class="wrap">
+    <header class="head">
+        <div>
+            <span class="k">Mind Validation &middot; internal</span>
+            <h1>Theme studio</h1>
         </div>
-        <div class="timeline-scroll"><div class="timeline" id="timeline"></div></div>
-    </section>
-
-    <section class="panel" aria-labelledby="previewTitle">
-        <div class="panel-head">
-            <h2 id="previewTitle">Preview</h2>
-            <div class="controls">
-                <button type="button" data-device="desktop" aria-pressed="true">Desktop</button>
-                <button type="button" data-device="phone" aria-pressed="false">Phone</button>
-            </div>
-        </div>
-        <div class="controls" id="themeButtons"></div>
-        <div class="controls" style="margin-top: 0.75rem;">
-            <label for="simDate">Simulate date</label>
+        <div class="sim">
+            <label for="simDate">Simulate a date</label>
             <input type="date" id="simDate" />
-            <button type="button" id="simGo">Show that day</button>
+            <button type="button" id="simToday">Today</button>
         </div>
-        <p class="status" id="status"></p>
+    </header>
+
+    <section class="nn" aria-label="What is showing and what is coming">
+        <button type="button" class="card click" id="nowCard"><span class="k"><span class="live-dot"></span>Showing now</span><b id="nowName">&mdash;</b><small id="nowSub"></small></button>
+        <button type="button" class="card click" id="nextCard"><span class="k">Up next</span><b id="nextName">&mdash;</b><small id="nextSub"></small></button>
+        <div class="card todo"><span class="k">Messages awaiting sign-off</span><b id="todoCount">&mdash;</b><small>themes with <code>message.approved: false</code></small></div>
     </section>
 
-    <section class="panel" aria-labelledby="paletteTitle">
-        <div class="panel-head"><h2 id="paletteTitle">Palette</h2></div>
-        <p class="skin-note" id="skinNote"></p>
-        <div class="palette" id="palette"></div>
-    </section>
+    <div class="grid">
+        <div>
+            <div class="card wheel-card">
+                <svg class="wheel" id="wheel" viewBox="-180 -180 360 360" role="img" aria-label="Year wheel of themes"></svg>
+                <ul class="key" aria-hidden="true">
+                    <li><i style="background:#A0DED1"></i>Seasonal</li>
+                    <li><i style="background:#F30090"></i>Holidays</li>
+                    <li><i style="background:#7ED957"></i>Awareness</li>
+                </ul>
+            </div>
+            <div class="list-head"><h2>Coming up</h2><span class="k" id="count"></span></div>
+            <div class="list" id="list"></div>
+        </div>
 
-    <div class="stage" id="stage"><iframe id="frame" title="Site preview"></iframe></div>
+        <aside class="prev" id="prev" aria-live="polite">
+            <div class="prev-top">
+                <h2 id="pvName"></h2>
+                <div style="display:flex;gap:.4rem">
+                    <button type="button" class="pill-btn" data-device="desktop" aria-pressed="true">Desktop</button>
+                    <button type="button" class="pill-btn" data-device="phone" aria-pressed="false">Phone</button>
+                </div>
+            </div>
+            <div class="stage" id="stage"><iframe id="frame" title="Live preview of the selected theme"></iframe></div>
+            <div class="prev-body" id="pvBody"></div>
+        </aside>
+    </div>
+</div>
 
-    <script src="../js/themes.js" data-no-apply></script>
-    <script>
-        (function () {
-            const { themes, resolve, brand, accentOf } = window.MVThemes;
-            const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-            const now = new Date();
-            const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-            const iso = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
-            const fmt = d => MONTHS[d.getMonth()] + ' ' + d.getDate();
-            const frame = document.getElementById('frame');
-            const status = document.getElementById('status');
+<script src="../js/themes.js" data-no-apply></script>
+<script>
+(function () {
+    const { themes, resolve, brand, accentOf, checkContrast } = window.MVThemes;
+    const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    const DAY = 864e5;
+    const $ = id => document.getElementById(id);
+    const addDays = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
+    const fmt = d => MONTHS[d.getMonth()] + ' ' + d.getDate();
+    const days = (a, b) => Math.round((b - a) / DAY);
+    const iso = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    const todayDate = () => { const n = new Date(); return new Date(n.getFullYear(), n.getMonth(), n.getDate()); };
 
-            // ----- Calendar -----
-            const yearSelect = document.getElementById('year');
-            for (let y = today.getFullYear() - 1; y <= today.getFullYear() + 2; y++) {
-                yearSelect.add(new Option(y, y, false, y === today.getFullYear()));
-            }
+    // Ring: seasonal themes are priority 1; the two awareness days sit on their own ring
+    const AWARE = new Set(['mhmonth', 'wmhd']);
+    const ringOf = t => t.priority <= 1 ? 'season' : AWARE.has(t.id) ? 'aware' : 'holiday';
+    const RING_R = { season: 142, holiday: 120, aware: 98 };
+    const swatch = t => [(t.palette && t.palette.primary) || accentOf(t), (t.palette && (t.palette.secondary)) || brand.secondary];
 
-            function renderTimeline(year) {
-                const tl = document.getElementById('timeline');
-                const yStart = new Date(year, 0, 1), yEnd = new Date(year + 1, 0, 1);
-                const span = yEnd - yStart;
-                tl.innerHTML = '<div></div><div class="months">' + MONTHS.map(m => '<span>' + m + '</span>').join('') + '</div>';
+    const windowAt = (t, D) => [D.getFullYear() - 1, D.getFullYear()].map(y => t.window(y)).find(([s, e]) => D >= s && D < addDays(e, 1));
+    const active = (t, D) => !!windowAt(t, D);
+    const nextWindow = (t, D) => [D.getFullYear(), D.getFullYear() + 1].map(y => t.window(y)).filter(([s]) => s > D).sort((a, b) => a[0] - b[0])[0];
 
-                themes.forEach(theme => {
-                    const label = document.createElement('div');
-                    label.className = 'row-label';
-                    const windows = [year - 1, year].map(y => theme.window(y))
-                        .filter(([s, e]) => e >= yStart && s < yEnd);
-                    label.innerHTML = '<span class="swatch" style="background:' + accentOf(theme) + '"></span>' + theme.name;
-                    label.title = windows.map(([s, e]) => fmt(s) + ' – ' + fmt(e)).join(', ');
+    let D = todayDate(), sel = null;
+    const state = t => {
+        const live = resolve(D);
+        if (active(t, D)) return live === t ? { c: 'live', l: 'Live now' } : { c: 'later', l: 'Under ' + live.name };
+        const k = days(D, nextWindow(t, D)[0]);
+        return { c: k <= 30 ? 'soon' : 'later', l: k === 1 ? 'Tomorrow' : 'In ' + k + ' days' };
+    };
+    const messageStatus = t => !t.message ? null : (t.message.approved === false ? 'pend' : 'ok');
 
-                    const track = document.createElement('div');
-                    track.className = 'track';
-                    windows.forEach(([s, e]) => {
-                        const from = Math.max(s, yStart), to = Math.min(new Date(e.getFullYear(), e.getMonth(), e.getDate() + 1), yEnd);
-                        const bar = document.createElement('div');
-                        bar.className = 'bar';
-                        bar.style.left = ((from - yStart) / span * 100) + '%';
-                        bar.style.width = ((to - from) / span * 100) + '%';
-                        bar.style.background = accentOf(theme);
-                        bar.title = theme.name + ': ' + fmt(s) + ' – ' + fmt(e);
-                        track.appendChild(bar);
-                    });
-                    if (year === today.getFullYear()) {
-                        const mark = document.createElement('div');
-                        mark.className = 'today';
-                        mark.style.left = ((today - yStart) / span * 100) + '%';
-                        mark.title = 'Today';
-                        track.appendChild(mark);
-                    }
-                    tl.append(label, track);
-                });
-            }
-            yearSelect.addEventListener('change', () => renderTimeline(+yearSelect.value));
-            renderTimeline(today.getFullYear());
+    function renderNow() {
+        const live = resolve(D);
+        $('nowName').textContent = live ? live.name : 'Plain site';
+        $('nowSub').textContent = live ? 'Since ' + fmt(windowAt(live, D)[0]) + ' \u00b7 ends ' + fmt(windowAt(live, D)[1]) : 'No theme scheduled today';
+        $('nowCard').dataset.id = live ? live.id : 'none';
+        const nx = themes.map(t => ({ t, w: nextWindow(t, D) })).filter(x => x.w && resolve(x.w[0]) === x.t).sort((a, b) => a.w[0] - b.w[0])[0];
+        if (nx) {
+            const k = days(D, nx.w[0]);
+            $('nextName').textContent = nx.t.name;
+            $('nextSub').textContent = (k === 1 ? 'Starts tomorrow' : 'Starts in ' + k + ' days') + ' \u00b7 ' + fmt(nx.w[0]);
+            $('nextCard').dataset.id = nx.t.id;
+        }
+        $('todoCount').textContent = themes.filter(t => messageStatus(t) === 'pend').length;
+    }
 
-            // ----- Palette -----
-            const ROLE_LABELS = {
-                primary: 'Primary', primaryLight: 'Primary light', primaryDeep: 'Primary deep', primaryDark: 'Primary dark',
-                button: 'Button', buttonDeep: 'Button end', neon: 'Neon glow',
-                secondary: 'Secondary', secondaryMid: 'Secondary mid', secondarySoft: 'Secondary soft', secondaryDark: 'Secondary dark', secondaryInk: 'Secondary ink',
-                tertiary: 'Tertiary', tertiaryDeep: 'Tertiary deep'
-            };
-            function renderPalette(theme) {
-                const palette = (theme && theme.palette) || {};
-                const skin = theme && theme.palette ? (theme.skin === 'full' ? 'Full skin' : 'Accent skin') : 'Brand colours (no skin)';
-                document.getElementById('skinNote').textContent = (theme ? theme.name + ': ' : 'Plain site: ') + skin +
-                    '. Faded swatches are inherited from the brand palette.';
-                document.getElementById('palette').innerHTML = Object.keys(ROLE_LABELS).map(role => {
-                    const own = role in palette, hex = own ? palette[role] : brand[role];
-                    return '<span class="chip' + (own ? '' : ' same') + '"><i style="background:' + hex + '"></i>' + ROLE_LABELS[role] + '<br>' + hex + '</span>';
-                }).join('');
-            }
+    function renderList() {
+        const live = resolve(D);
+        const order = themes.slice().sort((a, b) => {
+            const ka = active(a, D) ? (a === live ? -2 : -1) : days(D, nextWindow(a, D)[0]);
+            const kb = active(b, D) ? (b === live ? -2 : -1) : days(D, nextWindow(b, D)[0]);
+            return ka - kb;
+        });
+        const plain = { id: 'none', name: 'Plain site', plain: true };
+        $('count').textContent = themes.length + ' themes';
+        $('list').innerHTML = order.concat([plain]).map(t => {
+            const acc = t.plain ? brand.primary : accentOf(t), [c1, c2] = t.plain ? [brand.primary, brand.secondary] : swatch(t);
+            const s = t.plain ? (live ? { c: 'later', l: 'Fallback' } : { c: 'live', l: 'Live now' }) : state(t);
+            const w = t.plain ? null : (windowAt(t, D) || nextWindow(t, D));
+            const pend = messageStatus(t) === 'pend' ? ' \u00b7 <span style="color:#ffc46b">message pending</span>' : '';
+            return '<button type="button" class="tc' + (sel === t.id ? ' sel' : '') + '" data-id="' + t.id + '" style="--acc:' + acc + ';--c1:' + c1 + ';--c2:' + c2 + '">' +
+                '<span class="sw"></span><span><span class="tc-n"><i></i>' + t.name + '</span><span class="tc-d">' + (w ? fmt(w[0]) + ' \u2013 ' + fmt(w[1]) : 'When nothing else is scheduled') + pend + '</span></span>' +
+                '<span class="st ' + s.c + '">' + s.l + '</span></button>';
+        }).join('');
+    }
 
-            // ----- Preview -----
-            const buttons = document.getElementById('themeButtons');
-            const choices = [{ id: '', name: 'Auto (today)' }].concat(themes, [{ id: 'none', name: 'None (plain site)' }]);
+    const polar = (r, a) => { const rad = (a - 90) * Math.PI / 180; return [r * Math.cos(rad), r * Math.sin(rad)]; };
+    function arcPath(r, a0, a1) {
+        if (a1 - a0 < 2.6) { const m = (a0 + a1) / 2; a0 = m - 1.3; a1 = m + 1.3; }
+        const [x0, y0] = polar(r, a0), [x1, y1] = polar(r, a1);
+        return 'M' + x0.toFixed(2) + ' ' + y0.toFixed(2) + ' A' + r + ' ' + r + ' 0 ' + (a1 - a0 > 180 ? 1 : 0) + ' 1 ' + x1.toFixed(2) + ' ' + y1.toFixed(2);
+    }
+    function renderWheel() {
+        const Y = D.getFullYear(), y0 = new Date(Y, 0, 1), y1 = new Date(Y + 1, 0, 1), span = y1 - y0, ang = d => (d - y0) / span * 360;
+        let s = Object.values(RING_R).map(r => '<circle class="trk" r="' + r + '" stroke-width="12"/>').join('');
+        MONTHS.forEach((m, i) => {
+            const a = ang(new Date(Y, i, 1)), [tx, ty] = polar(152, a), [tx2, ty2] = polar(158, a), [lx, ly] = polar(168, ang(new Date(Y, i, 15)));
+            s += '<line class="tick" x1="' + tx.toFixed(1) + '" y1="' + ty.toFixed(1) + '" x2="' + tx2.toFixed(1) + '" y2="' + ty2.toFixed(1) + '"/><text class="mo" x="' + lx.toFixed(1) + '" y="' + ly.toFixed(1) + '">' + m.toUpperCase() + '</text>';
+        });
+        themes.forEach(t => [Y - 1, Y].forEach(yy => {
+            let [a, b] = t.window(yy); b = addDays(b, 1);
+            if (b <= y0 || a >= y1) return;
+            a = a < y0 ? y0 : a; b = b > y1 ? y1 : b;
+            const [s0, e0] = t.window(yy);
+            s += '<path class="arc' + (sel === t.id ? ' sel' : '') + '" data-id="' + t.id + '" d="' + arcPath(RING_R[ringOf(t)], ang(a), ang(b)) + '" stroke="' + accentOf(t) + '" style="color:' + accentOf(t) + '" stroke-width="12"><title>' + t.name + ': ' + fmt(s0) + ' \u2013 ' + fmt(e0) + '</title></path>';
+        }));
+        const ah = ang(D), [hx0, hy0] = polar(54, ah), [hx, hy] = polar(152, ah), live = resolve(D);
+        s += '<line class="hand" x1="' + hx0.toFixed(1) + '" y1="' + hy0.toFixed(1) + '" x2="' + hx.toFixed(1) + '" y2="' + hy.toFixed(1) + '"/><circle cx="' + hx.toFixed(1) + '" cy="' + hy.toFixed(1) + '" r="4.5" fill="#fff"/>' +
+            '<circle r="52" fill="rgba(255,255,255,.03)" stroke="rgba(255,255,255,.08)"/><text class="c1" y="-12">' + (D.getTime() === todayDate().getTime() ? 'TODAY' : 'SIMULATED') + '</text><text class="c2" y="8">' + fmt(D) +
+            '</text><text class="c1" y="26" style="fill:' + (live ? accentOf(live) : '#fff') + ';letter-spacing:.02em">' + (live ? live.name.replace(' (seasonal)', '') : 'Plain') + '</text>';
+        $('wheel').innerHTML = s;
+    }
 
-            function show(query, label) {
-                const url = '../index.html' + query;
-                frame.src = url;
-                status.innerHTML = 'Showing <strong></strong> · <a target="_blank" rel="noopener">open in new tab</a>';
-                status.querySelector('strong').textContent = label;
-                status.querySelector('a').href = url;
-                buttons.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.query === query)));
-            }
+    const ROLES = { primary: 'Primary', primaryLight: 'Light', primaryDeep: 'Deep', button: 'Button', neon: 'Neon', secondary: 'Secondary', secondaryDark: 'Sec. dark', tertiary: 'Tertiary' };
+    function effectsOf(t) {
+        const out = [];
+        (t.effects || []).forEach(e => out.push(e.type === 'drift' ? e.preset : e.type));
+        if (t.ornament || t.ornamentText) out.push('sign');
+        if (t.snowman) out.push('snowman'); if (t.cobwebs) out.push('cobwebs');
+        return out;
+    }
+    function renderPreview() {
+        const t = sel === 'none' ? { id: 'none', name: 'Plain site', plain: true } : themes.find(x => x.id === sel);
+        const acc = t.plain ? brand.primary : accentOf(t);
+        $('prev').style.setProperty('--acc', acc);
+        $('pvName').innerHTML = '<i></i>' + t.name;
+        const q = t.plain ? '?theme=none' : '?theme=' + t.id;
+        const url = '../index.html' + q;
+        if ($('frame').dataset.src !== url) { $('frame').dataset.src = url; $('frame').src = url; }
 
-            choices.forEach(c => {
-                const b = document.createElement('button');
-                b.type = 'button';
-                b.dataset.query = c.id ? '?theme=' + c.id : '';
-                b.innerHTML = (c.window ? '<span class="swatch" style="background:' + accentOf(c) + '"></span>' : '') + c.name;
-                b.addEventListener('click', () => {
-                    const auto = resolve(today);
-                    renderPalette(c.id === 'none' ? null : (c.id ? c : auto));
-                    show(b.dataset.query, c.id ? c.name : 'Auto: ' + (auto ? auto.name : 'no theme today'));
-                });
-                buttons.appendChild(b);
-            });
+        const w = t.plain ? null : (windowAt(t, D) || nextWindow(t, D));
+        const ms = t.plain ? null : messageStatus(t);
+        const fails = t.palette ? checkContrast(t.palette).filter(r => !r.pass) : [];
+        const pal = t.palette || {};
+        $('pvBody').innerHTML =
+            '<p class="note">' + (w ? fmt(w[0]) + ' \u2013 ' + fmt(w[1]) + ' \u00b7 priority ' + t.priority : 'Shown when no theme applies') + '</p>' +
+            '<div class="msg' + (t.message ? '' : ' none') + '"><div class="msg-k"><span class="k">Hero message</span>' +
+                (ms ? '<span class="badge ' + ms + '">' + (ms === 'ok' ? 'Live' : 'Pending sign-off \u2013 hidden on the live site') + '</span>' : '') + '</div>' +
+                '<p>' + (t.message ? '\u201c' + t.message.text + '\u201d' : (t.plain ? 'The everyday site.' : 'No message: seasonal visuals only.')) + '</p></div>' +
+            '<div class="chips">' + (t.plain ? '<span>No theme</span>' : effectsOf(t).map(e => '<span>' + e + '</span>').join('') +
+                '<span>' + (t.palette ? (t.skin === 'full' ? 'Full colour skin' : 'Accent skin') : 'Brand colours') + '</span>' +
+                (t.palette ? (fails.length ? '<span class="bad">Contrast: ' + fails.length + ' fail</span>' : '<span class="ok">Contrast AA \u2713</span>') : '')) + '</div>' +
+            (t.palette ? '<div class="palette">' + Object.keys(ROLES).map(r => '<span class="chip' + (r in pal ? '' : ' same') + '"><i style="background:' + (pal[r] || brand[r]) + '"></i>' + ROLES[r] + '<br>' + (pal[r] || brand[r]) + '</span>').join('') + '</div>' : '') +
+            '<div class="acts"><a class="pill-btn primary" target="_blank" rel="noopener" href="' + url + '">Open in new tab</a><button type="button" class="pill-btn" id="copyLink">Copy live link</button></div>';
+        const live = 'https://mindvalidation.com/' + q;
+        $('copyLink').addEventListener('click', async e => { try { await navigator.clipboard.writeText(live); } catch (_) {} e.target.textContent = 'Copied!'; setTimeout(() => { e.target.textContent = 'Copy live link'; }, 1500); });
+    }
 
-            const simDate = document.getElementById('simDate');
-            simDate.value = iso(today);
-            document.getElementById('simGo').addEventListener('click', () => {
-                if (!simDate.value) return;
-                const [y, m, d] = simDate.value.split('-').map(Number);
-                const t = resolve(new Date(y, m - 1, d));
-                renderPalette(t);
-                show('?date=' + simDate.value, simDate.value + ' → ' + (t ? t.name : 'no theme'));
-            });
+    function pick(id) { sel = id; renderList(); renderWheel(); renderPreview(); }
+    function setDate(d) {
+        D = d; $('simDate').value = iso(d); renderNow();
+        const live = resolve(D); sel = live ? live.id : 'none';
+        // a simulated date previews that day: ?date= on the live page
+        renderList(); renderWheel(); renderPreview();
+        if (D.getTime() !== todayDate().getTime()) { const f = $('frame'); f.dataset.src = ''; f.src = '../index.html?date=' + iso(D); }
+    }
 
-            document.querySelectorAll('[data-device]').forEach(b => b.addEventListener('click', () => {
-                document.getElementById('stage').classList.toggle('phone', b.dataset.device === 'phone');
-                document.querySelectorAll('[data-device]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
-            }));
-
-            buttons.querySelector('button').click();
-        })();
-    </script>
+    document.addEventListener('click', e => {
+        const c = e.target.closest('.tc, .arc, .card.click');
+        if (c && c.dataset.id) { pick(c.dataset.id); if (c.classList.contains('arc')) { const row = document.querySelector('.tc[data-id="' + c.dataset.id + '"]'); if (row) row.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } return; }
+        const d = e.target.closest('[data-device]');
+        if (d) { $('stage').classList.toggle('phone', d.dataset.device === 'phone'); document.querySelectorAll('[data-device]').forEach(x => x.setAttribute('aria-pressed', String(x === d))); }
+    });
+    $('simDate').addEventListener('change', () => { if (!$('simDate').value) return; const [y, m, d] = $('simDate').value.split('-').map(Number); setDate(new Date(y, m - 1, d)); });
+    $('simToday').addEventListener('click', () => setDate(todayDate()));
+    setDate(todayDate());
+})();
+</script>
 </body>
 </html>
