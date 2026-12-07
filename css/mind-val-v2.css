@@ -6484,7 +6484,7 @@
 
 
         /* ================= Rounded system: header capsule, seam shadows, modal, sticky bar ================= */
-        :root { --mv-shadow-seam: rgb(var(--c-primary-dark) / 0.42); }
+        :root { --mv-shadow-seam: rgb(var(--c-primary-dark) / 0.42); --mv-nav-r: 26px; }
 
         /* Header: flat over the hero, then it lifts into a floating rounded capsule once you scroll */
         .modern-nav {
@@ -6493,29 +6493,22 @@
                 border-radius 0.4s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
         }
         .modern-nav.scrolled {
-            top: 10px;
-            left: max(10px, calc(50% - 660px));
-            right: max(10px, calc(50% - 660px));
-            width: auto;
-            border-radius: 999px;
+            border-radius: 0 0 var(--mv-nav-r) var(--mv-nav-r);
             overflow: hidden;
-            background: rgba(14, 12, 20, 0.86);
+            background: rgba(14, 12, 20, 0.88);
             box-shadow:
-                0 1px 0 rgba(255, 255, 255, 0.07) inset,
-                0 0 0 1px rgba(255, 255, 255, 0.07),
-                0 18px 40px -12px rgba(0, 0, 0, 0.55),
-                0 6px 18px -6px rgb(var(--c-primary-dark) / 0.35);
+                0 1px 0 rgba(255, 255, 255, 0.06) inset,
+                0 18px 40px -14px rgba(0, 0, 0, 0.6),
+                0 8px 22px -8px rgb(var(--c-primary-dark) / 0.4);
         }
         .modern-nav.scrolled::after { display: none; }
-        .modern-nav.scrolled .nav-container { padding: 0.4rem 0.6rem 0.4rem 1rem; }
-        .modern-nav.nav-hidden { transform: translateY(calc(-100% - 24px)); }
-        .modern-nav.scrolled .nav-progress { bottom: 2px; left: 28px; width: calc(100% - 56px); border-radius: 2px; }
+        .modern-nav.nav-hidden { transform: translateY(-115%); }
+        .modern-nav.scrolled .nav-progress { bottom: 0; }
 
         /* Menu open: the sheet sits behind the header, so Menu/Close and the logo stay visible and tappable */
         .nav-sheet { z-index: 999; }
         .modern-nav.menu-open,
         .modern-nav.menu-open.scrolled {
-            top: 0; left: 0; right: 0; width: 100%;
             border-radius: 0;
             background: transparent;
             box-shadow: none;
@@ -6526,11 +6519,7 @@
         .modern-nav.menu-open .nav-container { padding: 0.9rem 1.25rem; }
         .modern-nav.menu-open .nav-progress { opacity: 0; }
 
-        @media (max-width: 768px) {
-            .modern-nav.scrolled { top: 8px; left: 8px; right: 8px; }
-            .modern-nav.scrolled .nav-container { padding: 0.35rem 0.5rem 0.35rem 0.85rem; }
-            .modern-nav.menu-open.scrolled .nav-container { padding: 0.9rem 1.25rem; }
-        }
+        @media (max-width: 768px) { :root { --mv-nav-r: 22px; } }
 
         /* Phone menu: fits without clipping the call to action */
         .nav-sheet { padding: 5.6rem 1.5rem 1.25rem; gap: 1rem; height: 100vh; height: 100dvh; }
@@ -6644,4 +6633,19 @@
         }
 
         .scroll-to-top { z-index: 998; }
-        .modern-nav.scrolled .nav-container { max-width: none; }
+
+        /* Services/Yoga block: rounded at the top as well, and lifted off the section above */
+        .mv-night {
+            border-radius: var(--mv-seam-r);
+            box-shadow:
+                0 -22px 44px -26px var(--mv-shadow-seam),
+                0 30px 56px -24px var(--mv-shadow-seam),
+                0 12px 24px -12px rgba(0, 0, 0, 0.35);
+        }
+
+        /* Booking pill: roomier on desktop, one line per label, and out of the way while the menu is open */
+        .sticky-cta-bar { max-width: 880px; }
+        .sticky-cta-bar .btn-primary-modern { white-space: nowrap; }
+        .sticky-cta-bar-text { white-space: nowrap; }
+        @media (max-width: 576px) { .sticky-cta-bar-text { white-space: normal; } }
+        body:has(.nav-sheet.open) .sticky-cta-bar { opacity: 0; pointer-events: none; }
