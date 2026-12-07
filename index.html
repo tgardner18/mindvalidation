@@ -578,88 +578,176 @@
     </section>
 
     <!-- Services Section -->
-    <section id="services" class="services-section">
+    <section id="services" class="mv-services">
         <div class="section-header" data-aos="fade-up">
-            <span class="section-badge">What I Can Do For You</span>
-            <h2 class="section-title">Services & Treatment Types</h2>
+            <span class="section-badge">What I Can Help With</span>
+            <h2 class="section-title">What brings you here?</h2>
             <p class="section-description">
-                My diverse professional background has allowed me to gain hands-on experience with a wide range of
-                mental health issues. I leverage real-life experiences to deliver comprehensive services and treatments.
+                Choose what's on your mind to see how we'd work on it together.
             </p>
         </div>
 
-        <div class="services-grid">
-            <!-- Therapeutic Approach -->
-            <div class="service-card" data-aos="fade-up" data-aos-delay="100">
-                <div class="service-icon">
-                    <i class="fas fa-user-md"></i>
-                </div>
-                <h3>Therapy on Your Terms</h3>
-                <p>Evidence-based care with the flexibility to fit your life</p>
-                <div class="service-card-split">
-                    <div class="service-card-split-col">
-                        <h4 class="service-split-label">Expertise</h4>
-                        <p class="service-split-desc">Tailored therapeutic methods</p>
-                        <ul class="service-list">
-                            <li>Cognitive Behavioral Therapy (CBT)</li>
-                            <li>Dialectical Behavior Therapy (DBT)</li>
-                            <li>Trauma-Informed Care</li>
-                            <li>Mindfulness-Based Techniques</li>
-                        </ul>
-                    </div>
-                    <div class="service-card-split-col">
-                        <h4 class="service-split-label">Flexibility</h4>
-                        <p class="service-split-desc">Sessions shaped around your life</p>
-                        <ul class="service-list">
-                            <li>Day & Evening Hours</li>
-                            <li>Virtual or In-Person</li>
-                            <li>By Appointment</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Relationship & Life Skills -->
-            <div class="service-card" data-aos="fade-up" data-aos-delay="300">
-                <div class="service-icon">
-                    <i class="fas fa-users"></i>
-                </div>
-                <h3>Strength & Growth</h3>
-                <p>Building healthier connections and personal development</p>
-                <ul class="service-list">
-                    <li>Family Conflict Resolution</li>
-                    <li>Self-Esteem & Coping Skills</li>
-                    <li>Peer Relationships</li>
-                    <li>Stress Management</li>
-                    <li>Emotional Regulation</li>
-                    <li>Life Transitions</li>
-                    <li>Mindfulness-Based Techniques</li>
-                </ul>
-            </div>
+        <div class="concern-layout" data-aos="fade-up" data-aos-delay="100">
+            <ul class="concern-list" aria-label="What brings you here">
+                <li class="concern-count" aria-hidden="true">7 common reasons</li>
+                    <li class="concern-item on" data-concern="anxiety">
+                        <button type="button" class="concern-btn" aria-expanded="true" aria-controls="concern-anxiety">
+                            <span class="concern-ico" aria-hidden="true"><i class="fas fa-wind"></i></span>
+                            <span>Anxiety &amp; worry</span>
+                            <i class="fas fa-arrow-right concern-go" aria-hidden="true"></i>
+                        </button>
+                        <div class="concern-detail" id="concern-anxiety" role="region" aria-label="Anxiety &amp; emotional regulation">
+                            <div class="concern-main">
+                                <span class="concern-k">Focus area</span>
+                                <h3>Anxiety &amp; emotional regulation</h3>
+                                <p>Learn tools to manage thoughts and feelings so worry doesn't control your life.</p>
+                                <div class="concern-tags"><span>CBT</span><span>DBT</span><span>Mindfulness-based</span></div>
+                                <a href="#" class="btn-primary-modern contact-modal-trigger" data-topic="Anxiety &amp; emotional regulation">Tell Kirby about this</a>
+                            </div>
+                            <div class="concern-side">
+                                <h4>How we might work on it</h4>
+                                <ul><li>Notice the thought patterns that fuel worry</li><li>Calm your body when emotions run high</li><li>Practice small, doable skills between sessions</li></ul>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="concern-item" data-concern="trauma">
+                        <button type="button" class="concern-btn" aria-expanded="false" aria-controls="concern-trauma">
+                            <span class="concern-ico" aria-hidden="true"><i class="fas fa-hand-holding-heart"></i></span>
+                            <span>Trauma</span>
+                            <i class="fas fa-arrow-right concern-go" aria-hidden="true"></i>
+                        </button>
+                        <div class="concern-detail" id="concern-trauma" role="region" aria-label="Trauma recovery &amp; processing">
+                            <div class="concern-main">
+                                <span class="concern-k">Focus area</span>
+                                <h3>Trauma recovery &amp; processing</h3>
+                                <p>Heal from past hurts with validated, gentle therapeutic approaches.</p>
+                                <div class="concern-tags"><span>Trauma-informed care</span><span>Trauma-focused CBT</span></div>
+                                <a href="#" class="btn-primary-modern contact-modal-trigger" data-topic="Trauma recovery &amp; processing">Tell Kirby about this</a>
+                            </div>
+                            <div class="concern-side">
+                                <h4>How we might work on it</h4>
+                                <ul><li>Move at a pace that feels safe</li><li>Build grounding skills before going deeper</li><li>Make sense of what happened, without reliving it alone</li></ul>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="concern-item" data-concern="adhd">
+                        <button type="button" class="concern-btn" aria-expanded="false" aria-controls="concern-adhd">
+                            <span class="concern-ico" aria-hidden="true"><i class="fas fa-bullseye"></i></span>
+                            <span>ADHD &amp; focus</span>
+                            <i class="fas fa-arrow-right concern-go" aria-hidden="true"></i>
+                        </button>
+                        <div class="concern-detail" id="concern-adhd" role="region" aria-label="ADHD support &amp; coping skills">
+                            <div class="concern-main">
+                                <span class="concern-k">Focus area</span>
+                                <h3>ADHD support &amp; coping skills</h3>
+                                <p>Practical strategies to improve focus, structure, and daily functioning.</p>
+                                <div class="concern-tags"><span>CBT</span><span>Skills-based</span></div>
+                                <a href="#" class="btn-primary-modern contact-modal-trigger" data-topic="ADHD support &amp; coping skills">Tell Kirby about this</a>
+                            </div>
+                            <div class="concern-side">
+                                <h4>How we might work on it</h4>
+                                <ul><li>Design routines that work with your brain</li><li>Break big tasks into clear next steps</li><li>Be kinder to yourself about the hard days</li></ul>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="concern-item" data-concern="esteem">
+                        <button type="button" class="concern-btn" aria-expanded="false" aria-controls="concern-esteem">
+                            <span class="concern-ico" aria-hidden="true"><i class="fas fa-face-smile"></i></span>
+                            <span>Self-esteem</span>
+                            <i class="fas fa-arrow-right concern-go" aria-hidden="true"></i>
+                        </button>
+                        <div class="concern-detail" id="concern-esteem" role="region" aria-label="Self-esteem &amp; relationship growth">
+                            <div class="concern-main">
+                                <span class="concern-k">Focus area</span>
+                                <h3>Self-esteem &amp; relationship growth</h3>
+                                <p>Gain confidence and develop healthier patterns in connection with others.</p>
+                                <div class="concern-tags"><span>CBT</span><span>Assertiveness</span><span>Motivational interviewing</span></div>
+                                <a href="#" class="btn-primary-modern contact-modal-trigger" data-topic="Self-esteem &amp; relationship growth">Tell Kirby about this</a>
+                            </div>
+                            <div class="concern-side">
+                                <h4>How we might work on it</h4>
+                                <ul><li>Challenge the inner critic</li><li>Ask for what you need, clearly and kindly</li><li>Build relationships that feel mutual</li></ul>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="concern-item" data-concern="family">
+                        <button type="button" class="concern-btn" aria-expanded="false" aria-controls="concern-family">
+                            <span class="concern-ico" aria-hidden="true"><i class="fas fa-people-group"></i></span>
+                            <span>Family conflict</span>
+                            <i class="fas fa-arrow-right concern-go" aria-hidden="true"></i>
+                        </button>
+                        <div class="concern-detail" id="concern-family" role="region" aria-label="Family conflict resolution">
+                            <div class="concern-main">
+                                <span class="concern-k">Focus area</span>
+                                <h3>Family conflict resolution</h3>
+                                <p>Work through tension at home with communication and boundary-setting skills.</p>
+                                <div class="concern-tags"><span>DBT</span><span>Assertiveness</span></div>
+                                <a href="#" class="btn-primary-modern contact-modal-trigger" data-topic="Family conflict resolution">Tell Kirby about this</a>
+                            </div>
+                            <div class="concern-side">
+                                <h4>How we might work on it</h4>
+                                <ul><li>Step out of the same old arguments</li><li>Set boundaries without guilt</li><li>Stay steady when emotions run high</li></ul>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="concern-item" data-concern="stress">
+                        <button type="button" class="concern-btn" aria-expanded="false" aria-controls="concern-stress">
+                            <span class="concern-ico" aria-hidden="true"><i class="fas fa-leaf"></i></span>
+                            <span>Stress &amp; burnout</span>
+                            <i class="fas fa-arrow-right concern-go" aria-hidden="true"></i>
+                        </button>
+                        <div class="concern-detail" id="concern-stress" role="region" aria-label="Stress management">
+                            <div class="concern-main">
+                                <span class="concern-k">Focus area</span>
+                                <h3>Stress management</h3>
+                                <p>Build a personal toolkit for pressure at work and at home, from breath work to problem-solving.</p>
+                                <div class="concern-tags"><span>CBT</span><span>Mindfulness-based</span><span>Optional yoga</span></div>
+                                <a href="#" class="btn-primary-modern contact-modal-trigger" data-topic="Stress management">Tell Kirby about this</a>
+                            </div>
+                            <div class="concern-side">
+                                <h4>How we might work on it</h4>
+                                <ul><li>Spot your early warning signs</li><li>Use breath and movement to reset</li><li>Protect time and energy that matter</li></ul>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="concern-item" data-concern="transitions">
+                        <button type="button" class="concern-btn" aria-expanded="false" aria-controls="concern-transitions">
+                            <span class="concern-ico" aria-hidden="true"><i class="fas fa-compass"></i></span>
+                            <span>Life transitions</span>
+                            <i class="fas fa-arrow-right concern-go" aria-hidden="true"></i>
+                        </button>
+                        <div class="concern-detail" id="concern-transitions" role="region" aria-label="Life transitions">
+                            <div class="concern-main">
+                                <span class="concern-k">Focus area</span>
+                                <h3>Life transitions</h3>
+                                <p>Find steadiness through big changes like a move, a new role, a loss, or a new chapter.</p>
+                                <div class="concern-tags"><span>CBT</span><span>Motivational interviewing</span></div>
+                                <a href="#" class="btn-primary-modern contact-modal-trigger" data-topic="Life transitions">Tell Kirby about this</a>
+                            </div>
+                            <div class="concern-side">
+                                <h4>How we might work on it</h4>
+                                <ul><li>Make room for mixed feelings</li><li>Clarify what you want from this next chapter</li><li>Take the first concrete steps</li></ul>
+                            </div>
+                        </div>
+                    </li>
+            </ul>
+            <div class="concern-panel" id="concernPanel" aria-live="polite"></div>
         </div>
 
-        <!-- Therapy Benefits Callout -->
-        <div class="therapy-benefits-callout" data-aos="fade-up" data-aos-delay="400">
-            <h3>How Therapy Can Help You</h3>
-            <p class="therapy-benefits-subtitle">Discover the transformative power of evidence-based therapeutic support
-            </p>
-            <div class="therapy-benefits-grid">
-                <div class="therapy-benefit-item">
-                    <h4>Anxiety & Emotional Regulation</h4>
-                    <p>Learn tools to manage thoughts and feelings so worry doesn't control your life.</p>
-                </div>
-                <div class="therapy-benefit-item">
-                    <h4>Trauma Recovery & Processing</h4>
-                    <p>Heal from past hurts with validated, gentle therapeutic approaches.</p>
-                </div>
-                <div class="therapy-benefit-item">
-                    <h4>ADHD Support & Coping Skills</h4>
-                    <p>Practical strategies to improve focus, structure, and daily functioning.</p>
-                </div>
-                <div class="therapy-benefit-item">
-                    <h4>Self-Esteem & Relationship Growth</h4>
-                    <p>Gain confidence and develop healthier patterns in connection with others.</p>
-                </div>
+        <div class="mv-terms" data-aos="fade-up" data-aos-delay="150">
+            <h3>Therapy on Your Terms</h3>
+            <p class="mv-terms-sub">Evidence-based care, scheduled around your life.</p>
+            <div class="mv-terms-grid">
+                <div class="mv-term"><i class="fas fa-door-open" aria-hidden="true"></i><b>In person</b><span>Downtown Nashua, NH</span></div>
+                <div class="mv-term"><i class="fas fa-video" aria-hidden="true"></i><b>Virtual</b><span>Adults in MA, NH &amp; VT</span></div>
+                <div class="mv-term"><i class="fas fa-sliders" aria-hidden="true"></i><b>Flexible scheduling</b><span>We'll find a time that works</span></div>
+                <div class="mv-term"><i class="fas fa-calendar-check" aria-hidden="true"></i><b>By appointment</b><span>One-on-one sessions</span></div>
+            </div>
+            <div class="mv-methods">
+                <span>Cognitive Behavioral Therapy (CBT)</span>
+                <span>Dialectical Behavior Therapy (DBT)</span>
+                <span>Trauma-Informed Care</span>
+                <span>Mindfulness-Based Techniques</span>
             </div>
         </div>
     </section>
@@ -1489,6 +1577,44 @@
             }, { threshold: 0.35 });
             document.querySelectorAll('.mv-reveal').forEach(el => {
                 if (reduce) { el.classList.add('in'); } else { io.observe(el); }
+            });
+
+            // ----- Services: concern list. Desktop shows the selected detail in a panel; phones open it inline -----
+            (() => {
+                const items = [...document.querySelectorAll('.concern-item')];
+                const panel = document.getElementById('concernPanel');
+                if (!items.length || !panel) return;
+                function select(item, animate) {
+                    items.forEach(it => {
+                        const on = it === item;
+                        it.classList.toggle('on', on);
+                        it.querySelector('.concern-btn').setAttribute('aria-expanded', String(on));
+                    });
+                    panel.innerHTML = item.querySelector('.concern-detail').innerHTML;
+                    if (animate && !reduce) { panel.classList.remove('swap'); void panel.offsetWidth; panel.classList.add('swap'); }
+                }
+                items.forEach((item, i) => {
+                    const btn = item.querySelector('.concern-btn');
+                    btn.addEventListener('click', () => select(item, true));
+                    btn.addEventListener('keydown', e => {
+                        if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+                        e.preventDefault();
+                        const next = items[(i + (e.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length];
+                        select(next, true);
+                        next.querySelector('.concern-btn').focus();
+                    });
+                });
+                select(items[0], false);
+            })();
+
+            // ----- Contact CTAs inside copied panels (and any CTA that names a topic) -----
+            document.addEventListener('click', e => {
+                const trigger = e.target.closest('.contact-modal-trigger[data-topic]');
+                if (!trigger) return;
+                const inPanel = trigger.closest('#concernPanel');
+                if (inPanel) { e.preventDefault(); window.openContactModal(); }
+                const msg = document.getElementById('modal-message');
+                if (msg && !msg.value.trim()) msg.value = "I'd like help with: " + trigger.dataset.topic + '.';
             });
 
             // @@v3-end
