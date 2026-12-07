@@ -850,80 +850,79 @@
         <div class="hero-gradient-orb hero-orb-right" aria-hidden="true"></div>
     </section>
 
-    <!-- Certifications Section - Timeline Style -->
-    <section id="certifications" class="section-modern">
-        <div class="section-header" data-aos="fade-up">
-            <span class="section-badge">Professional Credentials</span>
-            <h2 class="section-title">Certifications</h2>
-            <p class="section-description">
-                Comprehensive training and continuous professional development
-            </p>
-        </div>
-
-        <div class="cert-timeline">
-            <div class="cert-item" data-aos="fade-right" data-aos-duration="1000">
-                <div class="cert-content">
-                    <div class="cert-icon-wrapper">
-                        <i class="fas fa-om"></i>
-                    </div>
-                    <h4>Yoga Certification</h4>
-                    <p>200 Hours of Yoga Alliance Certified Training at Sutra Studio</p>
-                    <span class="cert-date">April 2024 – Present</span>
-                </div>
-                <div class="cert-dot"></div>
-                <div class="cert-empty"></div>
+    <!-- Certifications Section: chronological timeline -->
+    <section id="certifications" class="mv-creds">
+        <div class="mv-creds-inner">
+            <div class="section-header" data-aos="fade-up">
+                <span class="section-badge">Professional Credentials</span>
+                <h2 class="section-title">Trained since 2010</h2>
+                <p class="section-description">Licensed, certified, and always learning, in the order it happened.</p>
             </div>
 
-            <div class="cert-item" data-aos="fade-left" data-aos-duration="1000">
-                <div class="cert-empty"></div>
-                <div class="cert-dot"></div>
-                <div class="cert-content">
-                    <div class="cert-icon-wrapper">
-                        <i class="fas fa-brain"></i>
-                    </div>
-                    <h4>Cognitive Behavior Therapy</h4>
-                    <p>Beck Institute for Cognitive Behavior Therapy</p>
-                    <span class="cert-date">December 2011 – Present</span>
+            <div class="creds-license" data-aos="fade-up">
+                <i class="fas fa-award" aria-hidden="true"></i>
+                <div>
+                    <b>Licensed Clinical Mental Health Counselor (LCMHC)</b>
+                    <span>Licensed therapy services for adults in MA, NH &amp; VT &middot; <span data-years-since data-fmt="plus">10+</span> years in practice</span>
                 </div>
             </div>
 
-            <div class="cert-item" data-aos="fade-right" data-aos-duration="1000">
-                <div class="cert-content">
-                    <div class="cert-icon-wrapper">
-                        <i class="fas fa-heart-pulse"></i>
-                    </div>
-                    <h4>Trauma-Focused CBT</h4>
-                    <p>Medical University of South Carolina</p>
-                    <span class="cert-date">June 2010 – Present</span>
-                </div>
-                <div class="cert-dot"></div>
-                <div class="cert-empty"></div>
+            <div class="c-track mv-reveal" id="credTrack">
+                <ol class="c-list">
+                    <li class="c-item">
+                        <span class="c-year">2010</span><span class="c-dot" aria-hidden="true"></span>
+                        <div class="c-card">
+                            <span class="c-ico" aria-hidden="true"><i class="fas fa-heart-pulse"></i></span>
+                            <h3>Trauma-Focused CBT</h3>
+                            <p>Medical University of South Carolina</p>
+                            <span class="c-tag">Clinical</span>
+                        </div>
+                    </li>
+                    <li class="c-item">
+                        <span class="c-year">2011</span><span class="c-dot" aria-hidden="true"></span>
+                        <div class="c-card">
+                            <span class="c-ico" aria-hidden="true"><i class="fas fa-brain"></i></span>
+                            <h3>Cognitive Behavior Therapy</h3>
+                            <p>Beck Institute for Cognitive Behavior Therapy</p>
+                            <span class="c-tag">Clinical</span>
+                        </div>
+                    </li>
+                    <li class="c-item">
+                        <span class="c-year">2012</span><span class="c-dot" aria-hidden="true"></span>
+                        <div class="c-card">
+                            <span class="c-ico" aria-hidden="true"><i class="fas fa-comment-dots"></i></span>
+                            <h3>Assertiveness Training</h3>
+                            <p>American Management Association</p>
+                            <span class="c-tag">Clinical</span>
+                        </div>
+                    </li>
+                    <li class="c-item">
+                        <span class="c-year">2012</span><span class="c-dot" aria-hidden="true"></span>
+                        <div class="c-card">
+                            <span class="c-ico" aria-hidden="true"><i class="fas fa-handshake"></i></span>
+                            <h3>Motivational Interviewing</h3>
+                            <p>Greater Manchester Mental Health Center</p>
+                            <span class="c-tag">Clinical</span>
+                        </div>
+                    </li>
+                    <li class="c-item is-movement">
+                        <span class="c-year">2024</span><span class="c-dot" aria-hidden="true"></span>
+                        <div class="c-card">
+                            <span class="c-ico" aria-hidden="true"><i class="fas fa-om"></i></span>
+                            <h3>Yoga Alliance RYT-200</h3>
+                            <p>200 hours of Yoga Alliance certified training at Sutra Studio</p>
+                            <span class="c-tag">Movement</span>
+                        </div>
+                    </li>
+                </ol>
             </div>
-
-            <div class="cert-item" data-aos="fade-left" data-aos-duration="1000">
-                <div class="cert-empty"></div>
-                <div class="cert-dot"></div>
-                <div class="cert-content">
-                    <div class="cert-icon-wrapper">
-                        <i class="fas fa-comment-dots"></i>
-                    </div>
-                    <h4>Assertiveness Training</h4>
-                    <p>American Management Association</p>
-                    <span class="cert-date">June 2012 – Present</span>
+            <div class="c-ctrl" id="credCtrl">
+                <button type="button" id="credPrev" aria-label="Previous credential"><i class="fas fa-arrow-left" aria-hidden="true"></i></button>
+                <div>
+                    <div class="c-dots" id="credDots"></div>
+                    <div class="c-swipe"><span id="credPos">1 of 5</span> &middot; swipe <i class="fas fa-arrow-right" aria-hidden="true"></i></div>
                 </div>
-            </div>
-
-            <div class="cert-item" data-aos="fade-right" data-aos-duration="1000">
-                <div class="cert-content">
-                    <div class="cert-icon-wrapper">
-                        <i class="fas fa-handshake"></i>
-                    </div>
-                    <h4>Motivational Interviewing</h4>
-                    <p>Greater Manchester Mental Health Center</p>
-                    <span class="cert-date">September 2012 – Present</span>
-                </div>
-                <div class="cert-dot"></div>
-                <div class="cert-empty"></div>
+                <button type="button" id="credNext" aria-label="Next credential"><i class="fas fa-arrow-right" aria-hidden="true"></i></button>
             </div>
         </div>
     </section>
@@ -1764,6 +1763,51 @@
                         });
                     }).observe(stage);
                 }
+            })();
+
+            // ----- Credentials: swipe controls (shown on narrow screens) -----
+            (() => {
+                const track = document.getElementById('credTrack');
+                if (!track) return;
+                const items = [...track.querySelectorAll('.c-item')];
+                const dotsEl = document.getElementById('credDots'), prev = document.getElementById('credPrev');
+                const next = document.getElementById('credNext'), pos = document.getElementById('credPos');
+                let cur = 0;
+                items.forEach((it, i) => {
+                    const b = document.createElement('button');
+                    b.type = 'button';
+                    b.setAttribute('aria-label', 'Go to ' + it.querySelector('.c-year').textContent + ': ' + it.querySelector('h3').textContent);
+                    b.innerHTML = '<span></span>';
+                    b.addEventListener('click', () => go(i));
+                    dotsEl.appendChild(b);
+                });
+                function mark(i) {
+                    cur = i;
+                    [...dotsEl.children].forEach((d, j) => d.setAttribute('aria-current', String(i === j)));
+                    prev.disabled = i === 0;
+                    next.disabled = i === items.length - 1;
+                    pos.textContent = (i + 1) + ' of ' + items.length;
+                }
+                function go(i) {
+                    i = Math.max(0, Math.min(items.length - 1, i));
+                    track.scrollTo({ left: items[i].offsetLeft - items[0].offsetLeft, behavior: reduce ? 'auto' : 'smooth' });
+                    mark(i);
+                }
+                prev.addEventListener('click', () => go(cur - 1));
+                next.addEventListener('click', () => go(cur + 1));
+                let t;
+                track.addEventListener('scroll', () => {
+                    clearTimeout(t);
+                    t = setTimeout(() => {
+                        let best = 0, bd = Infinity;
+                        items.forEach((it, i) => {
+                            const d = Math.abs(it.offsetLeft - items[0].offsetLeft - track.scrollLeft);
+                            if (d < bd) { bd = d; best = i; }
+                        });
+                        mark(best);
+                    }, 80);
+                }, { passive: true });
+                mark(0);
             })();
 
             // @@v3-end
