@@ -10,7 +10,7 @@ module.exports = defineConfig({
     grepInvert: process.env.SHOTS ? undefined : /@shots/,
     use: { baseURL: `http://localhost:${PORT}` },
     webServer: {
-        command: `python3 -m http.server ${PORT}`,
+        command: `python3 dev/serve.py ${PORT}`,
         url: `http://localhost:${PORT}/index.html`,
         reuseExistingServer: true,
         stdout: 'ignore',

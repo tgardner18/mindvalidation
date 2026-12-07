@@ -6,6 +6,12 @@ import http.server
 import sys
 
 
+class Server(http.server.ThreadingHTTPServer):
+    # The default backlog is 5, so a browser opening a burst of connections (or parallel test workers) gets
+    # intermittent "connection reset" errors on css/js/images. A larger queue makes local testing reliable.
+    request_queue_size = 128
+
+
 class NoCacheHandler(http.server.SimpleHTTPRequestHandler):
     def end_headers(self):
         self.send_header('Cache-Control', 'no-store, must-revalidate')
@@ -16,4 +22,4 @@ class NoCacheHandler(http.server.SimpleHTTPRequestHandler):
 if __name__ == '__main__':
     port = int(sys.argv[1]) if len(sys.argv) > 1 else 8000
     print(f'Serving http://localhost:{port} (no-cache)')
-    http.server.ThreadingHTTPServer(('', port), NoCacheHandler).serve_forever()
+    Server(('', port), NoCacheHandler).serve_forever()
