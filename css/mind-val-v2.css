@@ -5405,3 +5405,182 @@
             .c-list::after { transform: none !important; }
             .c-swipe .fas { animation: none; }
         }
+
+
+        /* ---------- FAQ ---------- */
+        .mv-faq {
+            padding: 6rem 2rem 6rem;
+            background: linear-gradient(180deg, #ffffff, #f7f7fb);
+            color: #1a1a2e;
+        }
+
+        .mv-faq-inner { max-width: 1140px; margin: 0 auto; }
+
+        .faq-layout {
+            display: grid;
+            grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+            gap: 3.5rem;
+            align-items: start;
+        }
+
+        .faq-aside { position: sticky; top: 7rem; }
+
+        .faq-aside .section-title { display: block; text-align: left; margin: 0.9rem 0 0.7rem; }
+        .faq-aside .section-title::after { margin-left: 0; margin-right: auto; }
+
+        .faq-aside-lede { margin: 0 0 1.6rem; color: #555566; }
+
+        .faq-ask {
+            display: flex;
+            gap: 0.9rem;
+            align-items: center;
+            padding: 1.1rem;
+            border-radius: 22px;
+            background: #ffffff;
+            border: 1px solid #ececf2;
+            box-shadow: 0 14px 34px rgba(26, 26, 46, 0.07);
+        }
+
+        .faq-ask img {
+            width: 56px;
+            height: 56px;
+            flex: none;
+            border-radius: 50%;
+            object-fit: cover;
+            box-shadow: 0 0 0 3px #ffffff, 0 0 0 5px rgb(var(--c-secondary));
+        }
+
+        .faq-ask b { display: block; margin-bottom: 0.1rem; font-size: 0.98rem; }
+        .faq-ask span { display: block; margin-bottom: 0.6rem; font-size: 0.84rem; color: #555566; }
+        .faq-ask .btn-primary-modern { padding: 0.65rem 1.25rem; font-size: 0.88rem; }
+
+        .faq-filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1.1rem;
+        }
+
+        .faq-filters button {
+            min-height: 40px;
+            padding: 0 1rem;
+            border-radius: 999px;
+            border: 1px solid #e1e1ea;
+            background: #ffffff;
+            color: #1a1a2e;
+            font-family: inherit;
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: border-color 0.25s ease, color 0.25s ease, background 0.25s ease;
+        }
+
+        .faq-filters button:hover { border-color: rgb(var(--c-tertiary)); color: rgb(var(--c-tertiary)); }
+        .faq-filters button[aria-pressed='true'] { background: #1a1a2e; border-color: #1a1a2e; color: #ffffff; }
+
+        .qa {
+            margin-bottom: 0.75rem;
+            overflow: hidden;
+            border-radius: 20px;
+            background: #ffffff;
+            border: 1px solid #ececf2;
+            transition: box-shadow 0.35s ease, border-color 0.35s ease;
+        }
+
+        .qa[hidden] { display: none; }
+        .qa.open { border-color: rgb(var(--c-primary) / 0.35); box-shadow: 0 16px 40px rgb(var(--c-primary) / 0.08); }
+
+        .qa-q {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            width: 100%;
+            min-height: 44px;
+            padding: 1.25rem 1.4rem;
+            border: 0;
+            background: none;
+            font-family: inherit;
+            text-align: left;
+            color: #1a1a2e;
+            cursor: pointer;
+        }
+
+        .qa-q:focus-visible { outline: 2px solid rgb(var(--c-tertiary)); outline-offset: -2px; border-radius: 20px; }
+
+        .qa-t { flex: 1; }
+
+        .qa-cat {
+            display: block;
+            margin-bottom: 2px;
+            font-size: 0.66rem;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: rgb(var(--c-tertiary));
+        }
+
+        .qa-t h3 { margin: 0; font-size: 1.02rem; line-height: 1.4; font-weight: 600; color: #1a1a2e; }
+
+        .qa-ic {
+            position: relative;
+            width: 34px;
+            height: 34px;
+            flex: none;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            background: rgb(var(--c-primary) / 0.08);
+            color: rgb(var(--c-primary-deep));
+            transition: background 0.3s ease, color 0.3s ease, transform 0.4s ease;
+        }
+
+        .qa-ic::before,
+        .qa-ic::after {
+            content: '';
+            position: absolute;
+            width: 12px;
+            height: 2px;
+            border-radius: 2px;
+            background: currentColor;
+            transition: transform 0.4s ease;
+        }
+
+        .qa-ic::after { transform: rotate(90deg); }
+
+        .qa.open .qa-ic { background: rgb(var(--c-button)); color: #ffffff; transform: rotate(180deg); }
+        .qa.open .qa-ic::after { transform: rotate(0); }
+
+        .qa-a {
+            display: grid;
+            grid-template-rows: 0fr;
+            transition: grid-template-rows 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+        }
+
+        .qa.open .qa-a { grid-template-rows: 1fr; }
+        .qa-a > div { overflow: hidden; }
+
+        .qa-a p {
+            margin: 0 1.4rem 1.4rem 1.4rem;
+            padding-left: 1rem;
+            border-left: 3px solid rgb(var(--c-primary));
+            font-size: 0.96rem;
+            line-height: 1.75;
+            color: #4a4a5e;
+        }
+
+        @media (max-width: 992px) {
+            .faq-layout { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+            .faq-aside { position: static; }
+        }
+
+        @media (max-width: 768px) {
+            .mv-faq { padding: 4rem 1.25rem; }
+            .faq-filters { flex-wrap: nowrap; overflow-x: auto; margin: 0 -1.25rem 1rem; padding: 0 1.25rem; scrollbar-width: none; }
+            .faq-filters::-webkit-scrollbar { display: none; }
+            .faq-filters button { flex: none; }
+            .qa-t h3 { font-size: 0.96rem; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .qa-a, .qa-ic, .qa-ic::after { transition: none; }
+        }
