@@ -6794,3 +6794,19 @@
         /* Content always clears the wave zones */
         .hero-section { padding-bottom: calc(1.25rem + var(--wv-h)); }
         .hero-section .hero-content { padding-bottom: 3.25rem; }
+
+        /* Footer: one continuous glow from the curve down (no separate block edge), and no horizontal rules */
+        .modern-footer {
+            background:
+                radial-gradient(ellipse 62% 460px at 50% calc(var(--wv-h) + 90px), rgb(var(--c-primary) / 0.22), transparent 72%),
+                linear-gradient(180deg, #17121f, #121017);
+        }
+        .footer-close { background: none; border-bottom: 0; }
+        .footer-bottom { border-top: 0; }
+
+        /* Mint side of the Visit-to-footer edge: a soft green-grey shadow instead of a violet smear */
+        .mv-wave.w5 .sh { opacity: 0.4; }
+        .mv-wave.w5 .sh i { background: linear-gradient(90deg, rgb(var(--c-secondary-dark) / 0.22), rgb(var(--c-secondary-dark) / 0.3)); }
+
+        /* Header stays a true dark over light sections (no grey show-through) */
+        .modern-nav.scrolled { background: rgba(14, 12, 20, 0.96); }
