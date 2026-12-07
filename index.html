@@ -1183,38 +1183,38 @@
     </footer>
 
     <!-- Contact Modal -->
-    <div class="contact-modal-overlay" id="contactModal" role="dialog" aria-modal="true" aria-labelledby="contactModalTitle">
+    <div class="contact-modal-overlay" id="contactModal" role="dialog" aria-modal="true" aria-labelledby="contactModalTitle" aria-describedby="contactModalSub">
         <div class="contact-modal">
             <button class="contact-modal-close" id="contactModalClose" aria-label="Close">
                 <i class="fas fa-times"></i>
             </button>
             <div class="contact-modal-header">
-                <div class="contact-modal-icon">
-                    <i class="fas fa-envelope"></i>
+                <div class="contact-modal-icon" aria-hidden="true">
+                    <svg viewBox="0 0 160 76"><use href="#mv-lotus"/></svg>
                 </div>
-                <h3 class="contact-modal-title" id="contactModalTitle">Let's Connect</h3>
-                <p class="contact-modal-subtitle">Have a question or ready to start your journey? Send a message and
-                    Kirby will follow up with you.</p>
+                <h3 class="contact-modal-title" id="contactModalTitle">Let's connect</h3>
+                <p class="contact-modal-subtitle" id="contactModalSub">Tell Kirby a little about what brings you here. She replies personally, usually within 24 hours.</p>
             </div>
             <form class="contact-modal-form" id="contactModalForm">
                 <div class="contact-modal-field">
-                    <label for="modal-name">Your Name</label>
-                    <input type="text" id="modal-name" placeholder="First and last name" required>
+                    <label for="modal-name">Your name</label>
+                    <input type="text" id="modal-name" placeholder="First and last name" autocomplete="name" required>
                 </div>
                 <div class="contact-modal-field">
-                    <label for="modal-email">Your Email</label>
-                    <input type="email" id="modal-email" placeholder="you@example.com" required>
+                    <label for="modal-email">Your email</label>
+                    <input type="email" id="modal-email" placeholder="you@example.com" autocomplete="email" inputmode="email" required>
                 </div>
                 <div class="contact-modal-field">
-                    <label for="modal-message">Message</label>
+                    <label for="modal-message">Message <span>(optional)</span></label>
                     <textarea id="modal-message" rows="3"
-                        placeholder="Tell me a bit about what brings you here..."></textarea>
+                        placeholder="Whatever you're comfortable sharing…"></textarea>
                 </div>
                 <button type="submit" class="contact-modal-submit">
-                    <i class="fas fa-paper-plane"></i> Send Message
+                    <i class="fas fa-paper-plane"></i> Send message
                 </button>
             </form>
-            <button class="contact-modal-dismiss" id="contactModalDismiss">No thanks, maybe later</button>
+            <p class="contact-modal-privacy"><i class="fas fa-lock" aria-hidden="true"></i> Private and confidential. Prefer to talk? <a href="tel:+19515472909">Call Kirby</a></p>
+            <button class="contact-modal-dismiss" id="contactModalDismiss">Maybe later</button>
         </div>
     </div>
 
@@ -1272,6 +1272,7 @@
                 sheet.setAttribute('aria-hidden', String(!open));
                 menuBtn.setAttribute('aria-expanded', String(open));
                 menuLabel.textContent = open ? 'Close' : 'Menu';
+                nav.classList.toggle('menu-open', open);
                 document.body.style.overflow = open ? 'hidden' : '';
                 if (open) nav.classList.remove('nav-hidden');
             }
@@ -1423,11 +1424,26 @@
             });
 
             // Expose modal opener for CTA buttons
+            let opener = null;
             window.openContactModal = function () {
+                opener = document.activeElement;
                 overlay.classList.add('active');
                 document.body.style.overflow = 'hidden';
-                closeBtn.focus();
+                setTimeout(() => document.getElementById('modal-name').focus({ preventScroll: true }), 120);
             };
+
+            // Keep Tab inside the dialog while it is open, and hand focus back when it closes
+            overlay.addEventListener('keydown', (e) => {
+                if (e.key !== 'Tab') return;
+                const f = [...overlay.querySelectorAll('button, input, textarea, a[href]')].filter(el => !el.disabled && el.offsetParent !== null);
+                if (!f.length) return;
+                const first = f[0], last = f[f.length - 1];
+                if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+                else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+            });
+            new MutationObserver(() => {
+                if (!overlay.classList.contains('active') && opener && opener.focus) { opener.focus({ preventScroll: true }); opener = null; }
+            }).observe(overlay, { attributes: true, attributeFilter: ['class'] });
 
             document.querySelectorAll('.contact-modal-trigger').forEach(btn => {
                 btn.addEventListener('click', (e) => {
@@ -1456,7 +1472,7 @@
                 emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, {
                     from_name: name,
                     from_email: email,
-                    message: message || '(No message provided)'
+                    message: (message || '(No message provided)')
                 }).then(() => {
                     submitBtn.innerHTML = '<i class="fas fa-check"></i> Sent!';
                     submitBtn.classList.add('contact-modal-submit-success');

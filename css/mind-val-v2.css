@@ -6481,3 +6481,167 @@
                 radial-gradient(ellipse at 50% 100%, rgb(var(--c-primary) / 0.14) 0%, transparent 50%),
                 linear-gradient(0deg, #1a1a21 0%, #101015 22%, #000000 46%, #000000 100%);
         }
+
+
+        /* ================= Rounded system: header capsule, seam shadows, modal, sticky bar ================= */
+        :root { --mv-shadow-seam: rgb(var(--c-primary-dark) / 0.42); }
+
+        /* Header: flat over the hero, then it lifts into a floating rounded capsule once you scroll */
+        .modern-nav {
+            transition: background 0.35s ease, box-shadow 0.35s ease, top 0.4s cubic-bezier(0.2, 0.7, 0.2, 1),
+                left 0.4s cubic-bezier(0.2, 0.7, 0.2, 1), right 0.4s cubic-bezier(0.2, 0.7, 0.2, 1),
+                border-radius 0.4s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
+        }
+        .modern-nav.scrolled {
+            top: 10px;
+            left: max(10px, calc(50% - 660px));
+            right: max(10px, calc(50% - 660px));
+            width: auto;
+            border-radius: 999px;
+            overflow: hidden;
+            background: rgba(14, 12, 20, 0.86);
+            box-shadow:
+                0 1px 0 rgba(255, 255, 255, 0.07) inset,
+                0 0 0 1px rgba(255, 255, 255, 0.07),
+                0 18px 40px -12px rgba(0, 0, 0, 0.55),
+                0 6px 18px -6px rgb(var(--c-primary-dark) / 0.35);
+        }
+        .modern-nav.scrolled::after { display: none; }
+        .modern-nav.scrolled .nav-container { padding: 0.4rem 0.6rem 0.4rem 1rem; }
+        .modern-nav.nav-hidden { transform: translateY(calc(-100% - 24px)); }
+        .modern-nav.scrolled .nav-progress { bottom: 2px; left: 28px; width: calc(100% - 56px); border-radius: 2px; }
+
+        /* Menu open: the sheet sits behind the header, so Menu/Close and the logo stay visible and tappable */
+        .nav-sheet { z-index: 999; }
+        .modern-nav.menu-open,
+        .modern-nav.menu-open.scrolled {
+            top: 0; left: 0; right: 0; width: 100%;
+            border-radius: 0;
+            background: transparent;
+            box-shadow: none;
+            backdrop-filter: none;
+            -webkit-backdrop-filter: none;
+            transform: none;
+        }
+        .modern-nav.menu-open .nav-container { padding: 0.9rem 1.25rem; }
+        .modern-nav.menu-open .nav-progress { opacity: 0; }
+
+        @media (max-width: 768px) {
+            .modern-nav.scrolled { top: 8px; left: 8px; right: 8px; }
+            .modern-nav.scrolled .nav-container { padding: 0.35rem 0.5rem 0.35rem 0.85rem; }
+            .modern-nav.menu-open.scrolled .nav-container { padding: 0.9rem 1.25rem; }
+        }
+
+        /* Phone menu: fits without clipping the call to action */
+        .nav-sheet { padding: 5.6rem 1.5rem 1.25rem; gap: 1rem; height: 100vh; height: 100dvh; }
+        .nav-sheet li a { padding: 0.5rem 0.15rem; font-size: 1.25rem; }
+        .nav-sheet-foot { margin-top: auto; }
+        @media (max-height: 740px) { .nav-sheet li a em { display: none; } .nav-sheet li a { padding: 0.7rem 0.15rem; } }
+
+        /* Seams: the rounded dark sections sit above what follows and cast a soft shadow onto it */
+        .hero-section, .mv-night { position: relative; z-index: 3; }
+        .hero-section {
+            box-shadow: 0 26px 50px -22px var(--mv-shadow-seam), 0 10px 22px -12px rgba(0, 0, 0, 0.35);
+        }
+        .mv-night {
+            box-shadow: 0 30px 56px -24px var(--mv-shadow-seam), 0 12px 24px -12px rgba(0, 0, 0, 0.35);
+        }
+        .modern-footer {
+            position: relative; z-index: 3;
+            box-shadow: 0 -26px 50px -22px var(--mv-shadow-seam), 0 -10px 22px -12px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Sticky booking bar: a floating rounded pill instead of an edge-to-edge strip */
+        .sticky-cta-bar {
+            left: 12px; right: 12px; bottom: 12px;
+            max-width: 760px; margin: 0 auto;
+            border: 1px solid rgb(var(--c-button) / 0.35);
+            border-radius: 999px;
+            padding: 0.6rem 0.7rem 0.6rem 1.5rem;
+            transform: translateY(calc(100% + 24px));
+            box-shadow: 0 18px 40px -10px rgba(0, 0, 0, 0.6), 0 6px 18px -6px rgb(var(--c-primary-dark) / 0.4);
+        }
+        .sticky-cta-bar.visible { transform: translateY(0); }
+        @media (max-width: 576px) {
+            .sticky-cta-bar { left: 10px; right: 10px; bottom: 10px; padding: 0.45rem 0.5rem 0.45rem 1.1rem; }
+            .sticky-bar-active .scroll-to-top { bottom: 5rem; }
+        }
+
+        /* ---------- Inquiry modal ---------- */
+        .contact-modal-overlay {
+            background: radial-gradient(ellipse at 50% 30%, rgb(var(--c-primary-dark) / 0.35), rgba(6, 5, 10, 0.82) 70%);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            transition: opacity 0.4s ease, visibility 0.4s ease;
+        }
+        .contact-modal {
+            max-width: 480px;
+            max-height: calc(100dvh - 2rem);
+            overflow-y: auto;
+            border-radius: 32px;
+            padding: 2.6rem 2.4rem 1.6rem;
+            background:
+                radial-gradient(ellipse at 50% -10%, rgb(var(--c-primary) / 0.22), transparent 55%),
+                linear-gradient(180deg, #1d1823 0%, #121016 100%);
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            box-shadow:
+                0 1px 0 rgba(255, 255, 255, 0.08) inset,
+                0 40px 80px -20px rgba(0, 0, 0, 0.75),
+                0 12px 40px -8px rgb(var(--c-primary-dark) / 0.45);
+            transform: translateY(28px) scale(0.96);
+            transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .contact-modal-close { top: 1.1rem; right: 1.1rem; width: 40px; height: 40px; color: rgba(255, 255, 255, 0.6); background: rgba(255, 255, 255, 0.06); }
+        .contact-modal-close:hover { background: rgba(255, 255, 255, 0.14); }
+        .contact-modal-header { margin-bottom: 1.5rem; }
+        .contact-modal-icon {
+            width: 76px; height: 76px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgb(var(--c-primary-light) / 0.35);
+            box-shadow: 0 0 0 6px rgb(var(--c-primary) / 0.07), 0 10px 30px -6px rgb(var(--c-primary) / 0.5);
+            color: rgb(var(--c-primary-light));
+        }
+        .contact-modal-icon svg { width: 46px; height: 22px; overflow: visible; }
+        .contact-modal-title { font-size: 1.7rem; letter-spacing: -0.01em; }
+        .contact-modal-subtitle { font-size: 0.92rem; color: rgba(255, 255, 255, 0.68); max-width: 34ch; margin: 0 auto; }
+        .contact-modal-field label { color: rgba(255, 255, 255, 0.7); font-size: 0.72rem; }
+        .contact-modal-field label span { text-transform: none; letter-spacing: 0; font-weight: 400; color: rgba(255, 255, 255, 0.5); }
+        .contact-modal-field input, .contact-modal-field textarea {
+            border-radius: 18px; padding: 0.9rem 1.15rem; font-size: 1rem;
+            background: rgba(255, 255, 255, 0.05); border-color: rgba(255, 255, 255, 0.12);
+        }
+        .contact-modal-field input::placeholder, .contact-modal-field textarea::placeholder { color: rgba(255, 255, 255, 0.4); }
+        .contact-modal-field input:focus, .contact-modal-field textarea:focus {
+            border-color: rgb(var(--c-primary-light)); background: rgba(255, 255, 255, 0.08);
+            box-shadow: 0 0 0 4px rgb(var(--c-primary) / 0.18);
+        }
+        .contact-modal-submit { padding: 1rem 2rem; box-shadow: 0 14px 28px -10px rgb(var(--c-button) / 0.6); }
+        .contact-modal-privacy { margin: 1rem 0 0; text-align: center; font-size: 0.78rem; color: rgba(255, 255, 255, 0.55); }
+        .contact-modal-privacy i { margin-right: 0.3rem; color: rgb(var(--c-secondary)); }
+        .contact-modal-privacy a { color: rgb(var(--c-secondary)); text-decoration: underline; text-underline-offset: 2px; }
+        .contact-modal-dismiss { color: rgba(255, 255, 255, 0.5); margin-top: 0.4rem; padding: 0.6rem 1rem; }
+        .contact-modal-dismiss:hover { color: rgba(255, 255, 255, 0.85); }
+        .contact-modal-submit-success { background: rgb(var(--c-secondary-dark)) !important; box-shadow: 0 14px 28px -10px rgb(var(--c-secondary-dark) / 0.6) !important; }
+        .contact-modal-submit-error { background: #b3261e !important; box-shadow: none !important; }
+
+        /* Phones: a bottom sheet with generous rounded top corners */
+        @media (max-width: 560px) {
+            .contact-modal-overlay { align-items: flex-end; padding: 0; }
+            .contact-modal {
+                max-width: none; max-height: 94dvh;
+                border-radius: 32px 32px 0 0; padding: 2.2rem 1.35rem calc(1.2rem + env(safe-area-inset-bottom));
+                transform: translateY(100%);
+            }
+            .contact-modal::before {
+                content: ''; position: absolute; top: 0.6rem; left: 50%; width: 42px; height: 4px; margin-left: -21px;
+                border-radius: 4px; background: rgba(255, 255, 255, 0.22);
+            }
+            .contact-modal-icon { width: 64px; height: 64px; }
+            .contact-modal-title { font-size: 1.5rem; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .modern-nav, .contact-modal, .sticky-cta-bar { transition: none; }
+        }
+
+        .scroll-to-top { z-index: 998; }
+        .modern-nav.scrolled .nav-container { max-width: none; }
