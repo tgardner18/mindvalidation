@@ -752,91 +752,97 @@
         </div>
     </section>
 
-    <!-- Yoga Section - Retro Neon Design -->
-    <section id="yoga" class="yoga-section">
-        <div class="section-header" data-aos="fade-up">
-            <span class="section-badge">Yoga Studio</span>
-            <h2 class="section-title">Mindful Movement Meets Therapeutic Support</h2>
-            <p class="section-description">
-                Integrate body, breath, and presence with Vinyasa yoga designed to complement your wellness journey.
-                Whether you are new to yoga or a seasoned practitioner, all levels are welcome in a warm, supportive
-                environment. Yoga is an optional add-on — it is not required to begin or continue therapy.
-            </p>
-        </div>
+    <!-- Yoga Section -->
+    <section id="yoga" class="mv-yoga">
+        <div class="mv-yoga-inner">
+            <div data-aos="fade-up">
+                <span class="section-badge">Yoga Studio</span>
+                <h2 class="neon-title" data-aos="zoom-in" data-aos-duration="1000">Yoga Class</h2>
+                <p class="yoga-lede">Mindful movement meets therapeutic support. Integrate body, breath, and presence with Vinyasa yoga. All levels are welcome in a warm, supportive environment.</p>
+                <span class="yoga-optional"><i class="fas fa-leaf" aria-hidden="true"></i>Yoga is an optional add-on. It is not required to begin or continue therapy.</span>
+            </div>
 
-        <div class="neon-container">
-            <h2 class="neon-title" data-aos="zoom-in" data-aos-duration="1000">
-                YOGA CLASS
-            </h2>
-
-            <div class="neon-divider" data-aos="fade-up" data-aos-delay="200"></div>
-
-            <div class="yoga-benefits-cards" data-aos="fade-up" data-aos-delay="250">
-                <div class="yoga-benefit-card" data-aos="fade-up" data-aos-delay="280">
-                    <div class="yoga-benefit-card-icon">
-                        <i class="fas fa-shield-heart"></i>
+            <div class="yoga-grid" data-aos="fade-up" data-aos-delay="100">
+                <div class="breath" id="breath">
+                    <h3>Take a breath with me</h3>
+                    <p class="breath-note">Breathe in as the tide rises, out as it falls.</p>
+                    <div class="breath-modes" role="group" aria-label="Breathing pattern">
+                        <button type="button" data-p="calm" aria-pressed="true">Calm &middot; 4-2-6</button>
+                        <button type="button" data-p="box" aria-pressed="false">Box &middot; 4-4-4-4</button>
                     </div>
-                    <h3 class="yoga-benefit-card-title">Stress Resilience</h3>
-                    <p class="yoga-benefit-card-desc">Build lasting calm through breath-centered movement and deep
-                        relaxation techniques.</p>
+                    <div class="breath-stage" id="breathStage" aria-hidden="true">
+                        <span class="breath-ripple"></span><span class="breath-ripple r2"></span>
+                        <svg class="breath-vessel" viewBox="0 0 200 200">
+                            <defs>
+                                <clipPath id="breathClip"><circle cx="100" cy="100" r="86"/></clipPath>
+                                <linearGradient id="breathWater1" gradientUnits="userSpaceOnUse" x1="0" y1="-8" x2="0" y2="150">
+                                    <stop offset="0" style="stop-color: rgb(var(--c-secondary-soft)); stop-opacity: .95"/>
+                                    <stop offset=".3" style="stop-color: rgb(var(--c-secondary-mid)); stop-opacity: .9"/>
+                                    <stop offset="1" style="stop-color: rgb(var(--c-secondary-dark)); stop-opacity: .95"/>
+                                </linearGradient>
+                                <linearGradient id="breathWater2" gradientUnits="userSpaceOnUse" x1="0" y1="-10" x2="0" y2="120">
+                                    <stop offset="0" style="stop-color: rgb(var(--c-primary-light)); stop-opacity: .75"/>
+                                    <stop offset="1" style="stop-color: rgb(var(--c-tertiary)); stop-opacity: .45"/>
+                                </linearGradient>
+                                <radialGradient id="breathGlass" cx=".34" cy=".28" r=".85">
+                                    <stop offset="0" stop-color="#fff" stop-opacity=".12"/>
+                                    <stop offset=".6" stop-color="#fff" stop-opacity="0"/>
+                                </radialGradient>
+                            </defs>
+                            <circle cx="100" cy="100" r="86" fill="rgba(255,255,255,.035)"/>
+                            <g clip-path="url(#breathClip)"><g id="breathLevel"><path id="breathW2" class="wv w2" fill="url(#breathWater2)"/><path id="breathW1" class="wv w1" fill="url(#breathWater1)"/></g></g>
+                            <circle cx="100" cy="100" r="86" fill="url(#breathGlass)"/>
+                            <circle cx="100" cy="100" r="86" fill="none" stroke="rgba(255,255,255,.24)" stroke-width="2"/>
+                            <path d="M40 78 A62 62 0 0 1 78 38" fill="none" stroke="rgba(255,255,255,.4)" stroke-width="3.5" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <div class="breath-read"><span id="breathLabel" aria-live="polite">Ready when you are</span><b id="breathCount" aria-hidden="true">&nbsp;</b></div>
+                    <svg class="breath-wave" viewBox="0 0 300 64" preserveAspectRatio="none" aria-hidden="true">
+                        <defs>
+                            <linearGradient id="breathLine" x1="0" x2="1">
+                                <stop offset="0" style="stop-color: rgb(var(--c-secondary))"/>
+                                <stop offset="1" style="stop-color: rgb(var(--c-primary))"/>
+                            </linearGradient>
+                            <clipPath id="breathLineClip"><rect id="breathClipRect" x="0" y="0" width="0" height="64"/></clipPath>
+                        </defs>
+                        <path id="breathWaveBg" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="2" stroke-linecap="round"/>
+                        <path id="breathWave" fill="none" stroke="url(#breathLine)" stroke-width="3" stroke-linecap="round" clip-path="url(#breathLineClip)"/>
+                        <circle id="breathDot" r="5" cx="0" cy="54" fill="#fff"/>
+                    </svg>
+                    <div class="breath-foot">
+                        <div class="breath-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+                        <button type="button" class="btn-secondary-modern breath-btn" id="breathBtn"><i class="fas fa-wind" aria-hidden="true"></i> <span>Breathe with me</span></button>
+                    </div>
                 </div>
-                <div class="yoga-benefit-card" data-aos="fade-up" data-aos-delay="350">
-                    <div class="yoga-benefit-card-icon">
-                        <i class="fas fa-person-rays"></i>
+
+                <div class="ticket">
+                    <div class="ticket-main">
+                        <span class="ticket-k">Admit one &middot; small group</span>
+                        <h3>Vinyasa Flow</h3>
+                        <dl class="ticket-rows">
+                            <div><dt>Level</dt><dd>All levels</dd></div>
+                            <div><dt>Style</dt><dd>Breath-linked movement</dd></div>
+                            <div><dt>Where</dt><dd>Downtown Nashua</dd></div>
+                            <div><dt>When</dt><dd>By appointment</dd></div>
+                        </dl>
+                        <p class="mats-note">Never more than 8 mats, so everyone gets personal guidance.</p>
+                        <div class="mats mv-reveal" aria-hidden="true">
+                            <span class="mat" data-t="Mat 1"></span><span class="mat" data-t="Mat 2"></span><span class="mat" data-t="Mat 3"></span><span class="mat" data-t="Mat 4"></span><span class="mat" data-t="Mat 5"></span><span class="mat" data-t="Mat 6"></span><span class="mat" data-t="Mat 7"></span><span class="mat" data-t="This one could be yours"></span>
+                        </div>
+                        <a href="#" class="btn-primary-modern contact-modal-trigger">Book Your Session</a>
                     </div>
-                    <h3 class="yoga-benefit-card-title">Body Awareness</h3>
-                    <p class="yoga-benefit-card-desc">Deepen your mind-body connection and grow confidence through
-                        intentional movement.</p>
-                </div>
-                <div class="yoga-benefit-card" data-aos="fade-up" data-aos-delay="420">
-                    <div class="yoga-benefit-card-icon">
-                        <i class="fas fa-people-group"></i>
+                    <div class="ticket-stub">
+                        <img class="ticket-stamp" src="img/RYT-200.jpg" alt="Yoga Alliance RYT-200 certification seal" width="850" height="850" loading="lazy" decoding="async">
+                        <div><b>RYT-200</b><br><small>Yoga Alliance Certified</small></div>
                     </div>
-                    <h3 class="yoga-benefit-card-title">Gentle Community</h3>
-                    <p class="yoga-benefit-card-desc">A warm, supportive small-group experience with personalized
-                        guidance every step of the way.</p>
                 </div>
             </div>
 
-            <div class="yoga-pills" data-aos="fade-up" data-aos-delay="300">
-                <div class="yoga-pill" data-aos="fade-up" data-aos-delay="350">
-                    <div class="yoga-pill-icon"><i class="fas fa-users"></i></div>
-                    <div class="yoga-pill-content">
-                        <span class="yoga-pill-label">All Levels</span>
-                        <span class="yoga-pill-desc">Beginners to advanced welcome</span>
-                    </div>
-                </div>
-                <div class="yoga-pill" data-aos="fade-up" data-aos-delay="400">
-                    <div class="yoga-pill-icon"><i class="fas fa-om"></i></div>
-                    <div class="yoga-pill-content">
-                        <span class="yoga-pill-label">Vinyasa Flow</span>
-                        <span class="yoga-pill-desc">Breath-linked mindful movement</span>
-                    </div>
-                </div>
-                <div class="yoga-pill" data-aos="fade-up" data-aos-delay="450">
-                    <div class="yoga-pill-icon"><i class="fas fa-calendar-check"></i></div>
-                    <div class="yoga-pill-content">
-                        <span class="yoga-pill-label">By Appointment</span>
-                        <span class="yoga-pill-desc">Small groups of up to 8</span>
-                    </div>
-                </div>
-            </div>
-
-            <div class="yoga-cert-seal" data-aos="zoom-in" data-aos-delay="400">
-                <div class="cert-seal-ring"></div>
-                <div class="cert-seal-inner">
-                    <img src="img/RYT-200.jpg" alt="Yoga Alliance RYT-200 certification seal" class="cert-seal-img" width="850" height="850" loading="lazy" decoding="async">
-                </div>
-                <div class="cert-seal-text">
-                    <span class="cert-seal-title">RYT-200</span>
-                    <span class="cert-seal-divider"></span>
-                    <span class="cert-seal-subtitle"><i class="fas fa-check-circle"></i> Yoga Alliance Certified</span>
-                </div>
-            </div>
-
-            <div data-aos="fade-up" data-aos-delay="500">
-                <a href="#" class="btn-primary-modern yoga-cta-margin contact-modal-trigger">Book Your Session</a>
-            </div>
+            <ul class="yoga-benefits" data-aos="fade-up" data-aos-delay="150">
+                <li><i class="fas fa-shield-heart" aria-hidden="true"></i><div><b>Stress Resilience</b><span>Build lasting calm through breath-centered movement and deep relaxation techniques.</span></div></li>
+                <li><i class="fas fa-person-rays" aria-hidden="true"></i><div><b>Body Awareness</b><span>Deepen your mind-body connection and grow confidence through intentional movement.</span></div></li>
+                <li><i class="fas fa-people-group" aria-hidden="true"></i><div><b>Gentle Community</b><span>A warm, supportive small-group experience with personalized guidance every step of the way.</span></div></li>
+            </ul>
         </div>
 
         <!-- Gradient Orb Decorations -->
@@ -1616,6 +1622,149 @@
                 const msg = document.getElementById('modal-message');
                 if (msg && !msg.value.trim()) msg.value = "I'd like help with: " + trigger.dataset.topic + '.';
             });
+
+            // ----- Yoga: breathing tide (water rises on the inhale, rests on the hold, falls on the exhale) -----
+            (() => {
+                const stage = document.getElementById('breathStage');
+                if (!stage) return;
+                const lab = document.getElementById('breathLabel'), cnt = document.getElementById('breathCount'), read = lab.parentElement;
+                const btn = document.getElementById('breathBtn'), dots = [...document.querySelectorAll('#breath .breath-dots i')];
+                const modeBtns = [...document.querySelectorAll('#breath .breath-modes button')];
+                const level = document.getElementById('breathLevel');
+                const wBg = document.getElementById('breathWaveBg'), wFg = document.getElementById('breathWave');
+                const wDot = document.getElementById('breathDot'), wClip = document.getElementById('breathClipRect');
+                const PAT = {
+                    calm: [['Inhale', 4, 'up'], ['Hold', 2, 'top'], ['Exhale', 6, 'down']],
+                    box: [['Inhale', 4, 'up'], ['Hold', 4, 'top'], ['Exhale', 4, 'down'], ['Hold', 4, 'bot']]
+                };
+                const ROUNDS = 3, LOW = 54, HIGH = 10;
+                let mode = 'calm', running = false, t0 = 0, visible = false, raf = 0, lastPhase = -1, lastSec = -1;
+                let lastT = performance.now(), bNow = 0.2, amp = 0.7, redTimer = 0;
+
+                // Two wide waves; they extend far below the surface so scaling the amplitude never shows a gap
+                const waveD = (A, ph) => {
+                    let d = 'M-100 ' + (A * Math.sin(ph)).toFixed(2);
+                    for (let x = -95; x <= 300; x += 5) d += ' L' + x + ' ' + (A * Math.sin(2 * Math.PI * x / 100 + ph)).toFixed(2);
+                    return d + ' L300 600 L-100 600 Z';
+                };
+                document.getElementById('breathW1').setAttribute('d', waveD(5, 0));
+                document.getElementById('breathW2').setAttribute('d', waveD(7, 1.9));
+
+                const total = () => PAT[mode].reduce((n, ph) => n + ph[1], 0);
+                function drawLine() {
+                    const k = 300 / total();
+                    let x = 0, y = LOW, d = 'M0 ' + LOW;
+                    PAT[mode].forEach(([, secs, kind]) => {
+                        const x1 = x + secs * k, dx = x1 - x;
+                        if (kind === 'up') { d += ' C' + (x + dx / 2) + ' ' + LOW + ' ' + (x1 - dx / 2) + ' ' + HIGH + ' ' + x1 + ' ' + HIGH; y = HIGH; }
+                        else if (kind === 'down') { d += ' C' + (x + dx / 2) + ' ' + HIGH + ' ' + (x1 - dx / 2) + ' ' + LOW + ' ' + x1 + ' ' + LOW; y = LOW; }
+                        else d += ' L' + x1 + ' ' + y;
+                        x = x1;
+                    });
+                    wBg.setAttribute('d', d); wFg.setAttribute('d', d);
+                }
+                drawLine();
+
+                const ease = p => (1 - Math.cos(Math.PI * p)) / 2;
+                function sample(sec) {
+                    const P = PAT[mode], c = sec % total();
+                    let acc = 0;
+                    for (let i = 0; i < P.length; i++) {
+                        const [, secs, kind] = P[i];
+                        if (c < acc + secs) {
+                            const p = (c - acc) / secs;
+                            const b = kind === 'up' ? ease(p) : kind === 'down' ? 1 - ease(p) : kind === 'top' ? 1 : 0;
+                            return { b, i, kind, left: Math.ceil(acc + secs - c), cyc: c / total() };
+                        }
+                        acc += secs;
+                    }
+                    return { b: 0, i: 0, kind: 'bot', left: 0, cyc: 0 };
+                }
+                function paint(b, cyc, a) {
+                    stage.style.setProperty('--b', b.toFixed(4));
+                    level.setAttribute('transform', 'translate(0 ' + (176 - b * 134).toFixed(2) + ') scale(1 ' + a.toFixed(3) + ')');
+                    const x = cyc * 300;
+                    wDot.setAttribute('cx', x.toFixed(1));
+                    wDot.setAttribute('cy', (LOW - (LOW - HIGH) * b).toFixed(1));
+                    wClip.setAttribute('width', x.toFixed(1));
+                }
+                function frame(now) {
+                    const dt = Math.min(0.05, (now - lastT) / 1000);
+                    lastT = now;
+                    if (running) {
+                        const sec = (now - t0) / 1000;
+                        if (sec >= total() * ROUNDS) { finish(); }
+                        else {
+                            const s = sample(sec);
+                            bNow = s.b;
+                            amp += (((s.kind === 'top' || s.kind === 'bot') ? 0.3 : 1) - amp) * Math.min(1, dt * 2);
+                            paint(s.b, s.cyc, amp);
+                            const round = Math.floor(sec / total());
+                            dots.forEach((d, j) => d.classList.toggle('on', j <= round));
+                            const key = round * 10 + s.i;
+                            if (key !== lastPhase) {
+                                lastPhase = key;
+                                read.classList.add('fade');
+                                setTimeout(() => { lab.textContent = PAT[mode][s.i][0]; read.classList.remove('fade'); }, 180);
+                            }
+                            if (s.left !== lastSec) { lastSec = s.left; cnt.textContent = s.left; }
+                        }
+                    } else {
+                        // Resting: a slow, shallow breath of its own
+                        const target = 0.2 + 0.07 * Math.sin(now / 1000 * 2 * Math.PI / 7);
+                        bNow += (target - bNow) * Math.min(1, dt * 2.5);
+                        amp += (0.6 - amp) * Math.min(1, dt * 2);
+                        paint(bNow, 0, amp);
+                        wDot.setAttribute('cy', LOW);
+                    }
+                    raf = visible ? requestAnimationFrame(frame) : 0;
+                }
+                function setBtn(label, icon) { btn.querySelector('span').textContent = label; btn.querySelector('.fas').className = 'fas fa-' + icon; }
+                function start() {
+                    running = true; t0 = performance.now(); lastPhase = -1; lastSec = -1;
+                    setBtn('Stop', 'circle-xmark'); modeBtns.forEach(b => { b.disabled = true; });
+                    if (reduce) stepReduced();
+                }
+                function stop(msg) {
+                    running = false; clearTimeout(redTimer);
+                    setBtn(msg ? 'Again' : 'Breathe with me', 'wind'); modeBtns.forEach(b => { b.disabled = false; });
+                    lab.textContent = msg || 'Ready when you are';
+                    cnt.innerHTML = msg ? '3 rounds complete' : '&nbsp;';
+                    if (!msg) dots.forEach(d => d.classList.remove('on'));
+                    if (reduce) paint(0.35, 0, 0.6);
+                }
+                function finish() { stop('Nice work.'); }
+                btn.addEventListener('click', () => (running ? stop() : start()));
+                modeBtns.forEach(b => b.addEventListener('click', () => {
+                    if (running) return;
+                    mode = b.dataset.p;
+                    modeBtns.forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+                    drawLine();
+                }));
+
+                // Reduced motion: no continuous animation; one step per second
+                function stepReduced() {
+                    if (!running) return;
+                    const sec = (performance.now() - t0) / 1000;
+                    if (sec >= total() * ROUNDS) { finish(); return; }
+                    const s = sample(sec), ph = PAT[mode][s.i];
+                    paint(ph[2] === 'up' || ph[2] === 'top' ? 0.9 : 0.15, s.cyc, 0.6);
+                    lab.textContent = ph[0]; cnt.textContent = s.left;
+                    dots.forEach((d, j) => d.classList.toggle('on', j <= Math.floor(sec / total())));
+                    redTimer = setTimeout(stepReduced, 1000);
+                }
+
+                paint(0.2, 0, 0.6);
+                if (!reduce) {
+                    // Only animate while the widget is on screen
+                    new IntersectionObserver(entries => {
+                        entries.forEach(en => {
+                            visible = en.isIntersecting;
+                            if (visible && !raf) { lastT = performance.now(); raf = requestAnimationFrame(frame); }
+                        });
+                    }).observe(stage);
+                }
+            })();
 
             // @@v3-end
         })();

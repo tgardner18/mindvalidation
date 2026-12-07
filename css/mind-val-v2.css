@@ -4780,3 +4780,369 @@
             .concern-panel.swap > *,
             .concern-item.on .concern-detail { animation: none; }
         }
+
+
+        /* ---------- Yoga ---------- */
+        .mv-yoga {
+            position: relative;
+            overflow: hidden;
+            padding: 6rem 2rem;
+            text-align: center;
+            color: #ffffff;
+            background: linear-gradient(180deg, var(--dark-bg) 0%, #000 50%, var(--dark-bg) 100%);
+        }
+
+        .mv-yoga-inner {
+            position: relative;
+            z-index: 1;
+            max-width: 1140px;
+            margin: 0 auto;
+        }
+
+        .mv-yoga .neon-title {
+            margin: 1.4rem 0 0.9rem;
+            font-size: clamp(2.6rem, 7vw, 5.4rem);
+            letter-spacing: 0.1em;
+        }
+
+        .yoga-lede {
+            max-width: 660px;
+            margin: 0 auto 0.75rem;
+            font-size: 1.15rem;
+            font-weight: 500;
+            color: rgba(255, 255, 255, 0.88);
+        }
+
+        .yoga-optional {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 2.9rem;
+            padding: 0.4rem 0.9rem;
+            border-radius: 999px;
+            font-size: 0.82rem;
+            color: rgba(255, 255, 255, 0.78);
+            border: 1px dashed rgba(255, 255, 255, 0.28);
+        }
+
+        .yoga-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+            gap: 1.75rem;
+            align-items: stretch;
+            text-align: left;
+        }
+
+        .yoga-grid > * { min-width: 0; }
+
+        /* ----- Breathing tide ----- */
+        .breath {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 1.75rem 1.6rem 1.5rem;
+            text-align: center;
+            overflow: hidden;
+            border-radius: 28px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background:
+                radial-gradient(ellipse at 50% 38%, rgb(var(--c-primary) / 0.1), transparent 60%),
+                rgba(255, 255, 255, 0.035);
+        }
+
+        .breath h3 { margin: 0 0 0.25rem; font-size: 1.25rem; font-weight: 700; }
+        .breath-note { margin: 0 0 0.9rem; font-size: 0.88rem; color: rgba(255, 255, 255, 0.7); }
+
+        .breath-modes {
+            display: inline-flex;
+            gap: 3px;
+            padding: 3px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .breath-modes button {
+            min-height: 38px;
+            padding: 0 0.9rem;
+            border: 0;
+            border-radius: 999px;
+            background: transparent;
+            color: rgba(255, 255, 255, 0.7);
+            font-family: inherit;
+            font-weight: 600;
+            font-size: 0.78rem;
+            cursor: pointer;
+            transition: background 0.25s ease, color 0.25s ease;
+        }
+
+        .breath-modes button:hover { color: #ffffff; }
+        .breath-modes button[aria-pressed='true'] { background: rgb(var(--c-secondary) / 0.16); color: rgb(var(--c-secondary)); }
+        .breath-modes button:disabled { cursor: default; opacity: 0.5; }
+
+        .breath-stage {
+            --b: 0;
+            position: relative;
+            width: 250px;
+            height: 250px;
+            margin: 0.5rem auto 0.25rem;
+            display: grid;
+            place-items: center;
+        }
+
+        .breath-stage > * { grid-area: 1 / 1; }
+
+        .breath-vessel {
+            width: 212px;
+            height: 212px;
+            overflow: visible;
+            filter:
+                drop-shadow(0 18px 30px rgba(0, 0, 0, 0.45))
+                drop-shadow(0 0 calc(10px + var(--b) * 26px) rgb(var(--c-secondary) / calc(0.15 + var(--b) * 0.3)));
+        }
+
+        .breath-vessel .wv { transform-box: view-box; }
+        .breath-vessel .w1 { animation: mv-wave-r 5.5s linear infinite; }
+        .breath-vessel .w2 { animation: mv-wave-l 8s linear infinite; }
+
+        @keyframes mv-wave-r { from { transform: translateX(0); } to { transform: translateX(100px); } }
+        @keyframes mv-wave-l { from { transform: translateX(100px); } to { transform: translateX(0); } }
+
+        .breath-ripple {
+            width: 212px;
+            height: 212px;
+            border-radius: 50%;
+            border: 1.5px solid rgb(var(--c-secondary) / 0.5);
+            opacity: calc(0.08 + var(--b) * 0.4);
+            transform: scale(calc(1 + var(--b) * 0.1));
+        }
+
+        .breath-ripple.r2 {
+            border-color: rgb(var(--c-primary) / 0.4);
+            opacity: calc(0.04 + var(--b) * 0.28);
+            transform: scale(calc(1.02 + var(--b) * 0.18));
+        }
+
+        .breath-read {
+            min-height: 62px;
+            margin-top: -4px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .breath-read span { font-size: 1.3rem; font-weight: 600; transition: opacity 0.35s ease; }
+        .breath-read b { min-height: 1.3em; font-size: 0.9rem; font-weight: 500; letter-spacing: 0.08em; color: rgb(var(--c-secondary)); }
+        .breath-read.fade span { opacity: 0; }
+
+        .breath-wave { width: 100%; max-width: 300px; height: 56px; margin: 0.25rem 0 0.9rem; overflow: visible; }
+        .breath-wave #breathDot { filter: drop-shadow(0 0 6px #ffffff); }
+
+        .breath-foot { display: flex; flex-direction: column; align-items: center; gap: 0.75rem; }
+        .breath-dots { display: flex; gap: 8px; justify-content: center; }
+
+        .breath-dots i {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.18);
+            transition: background 0.4s ease, box-shadow 0.4s ease;
+        }
+
+        .breath-dots i.on { background: rgb(var(--c-primary)); box-shadow: 0 0 10px rgb(var(--c-primary)); }
+
+        .breath-btn { padding: 0.8rem 1.5rem; font-size: 0.95rem; }
+
+        /* ----- Class ticket ----- */
+        .ticket {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 170px;
+            overflow: hidden;
+            border-radius: 28px;
+            background: linear-gradient(135deg, #1b0b16, #0c0c12 70%);
+            border: 1px solid rgb(var(--c-primary) / 0.35);
+            box-shadow: 0 0 0 1px rgb(var(--c-primary) / 0.1), 0 0 40px rgb(var(--c-primary) / 0.15);
+        }
+
+        .ticket-main { padding: 1.9rem 2rem; }
+
+        .ticket-k {
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: rgb(var(--c-primary-light));
+        }
+
+        .ticket-main h3 { margin: 0.3rem 0 1.15rem; font-size: 1.7rem; font-weight: 700; }
+
+        .ticket-rows {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.85rem 1.25rem;
+            margin: 0 0 1.4rem;
+        }
+
+        .ticket-rows div { padding-top: 0.6rem; border-top: 1px solid rgba(255, 255, 255, 0.1); }
+        .ticket-rows dt { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255, 255, 255, 0.6); }
+        .ticket-rows dd { margin: 2px 0 0; font-size: 0.95rem; font-weight: 600; }
+
+        .mats-note { margin: 0 0 0.65rem; font-size: 0.82rem; color: rgba(255, 255, 255, 0.72); }
+
+        .mats { display: flex; gap: 7px; margin-bottom: 1.5rem; }
+
+        .mat {
+            position: relative;
+            flex: 1;
+            height: 44px;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            transition: background 0.4s ease, border-color 0.4s ease, transform 0.3s ease, box-shadow 0.4s ease;
+        }
+
+        .mats.in .mat {
+            background: linear-gradient(180deg, rgb(var(--c-primary) / 0.55), rgb(var(--c-primary-deep) / 0.35));
+            border-color: rgb(var(--c-primary) / 0.6);
+        }
+
+        .mats.in .mat:nth-child(2) { transition-delay: 0.08s; }
+        .mats.in .mat:nth-child(3) { transition-delay: 0.16s; }
+        .mats.in .mat:nth-child(4) { transition-delay: 0.24s; }
+        .mats.in .mat:nth-child(5) { transition-delay: 0.32s; }
+        .mats.in .mat:nth-child(6) { transition-delay: 0.4s; }
+        .mats.in .mat:nth-child(7) { transition-delay: 0.48s; }
+
+        .mats.in .mat:nth-child(8) {
+            transition-delay: 0.56s;
+            background: rgb(var(--c-secondary) / 0.18);
+            border: 1px dashed rgb(var(--c-secondary));
+        }
+
+        .mat:hover { transform: translateY(-4px); box-shadow: 0 0 18px rgb(var(--c-primary) / 0.5); }
+
+        .mat::after {
+            content: attr(data-t);
+            position: absolute;
+            bottom: calc(100% + 8px);
+            left: 50%;
+            transform: translateX(-50%) translateY(4px);
+            padding: 0.25rem 0.5rem;
+            border-radius: 6px;
+            white-space: nowrap;
+            font-size: 0.7rem;
+            font-weight: 600;
+            background: #ffffff;
+            color: #111111;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.2s ease, transform 0.2s ease;
+        }
+
+        .mat:hover::after { opacity: 1; transform: translateX(-50%); }
+
+        .ticket-stub {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 0.65rem;
+            padding: 1.5rem 0.9rem;
+            text-align: center;
+            border-left: 2px dashed rgba(255, 255, 255, 0.2);
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .ticket-stub::before,
+        .ticket-stub::after {
+            content: '';
+            position: absolute;
+            left: -13px;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: #0a0a0e;
+        }
+
+        .ticket-stub::before { top: -12px; }
+        .ticket-stub::after { bottom: -12px; }
+
+        .ticket-stamp {
+            width: 104px;
+            height: 104px;
+            border-radius: 50%;
+            object-fit: cover;
+            transform: rotate(-12deg);
+            box-shadow: 0 0 0 4px rgb(var(--c-secondary) / 0.6), 0 0 24px rgb(var(--c-primary) / 0.4);
+            transition: transform 0.5s cubic-bezier(0.3, 1.6, 0.5, 1);
+        }
+
+        .ticket-stub:hover .ticket-stamp { transform: rotate(0) scale(1.06); }
+
+        .ticket-stub b { font-size: 1.1rem; letter-spacing: 0.12em; text-shadow: 0 0 12px rgb(var(--c-primary) / 0.8); }
+        .ticket-stub small { font-size: 0.74rem; color: rgba(255, 255, 255, 0.72); }
+
+        .yoga-benefits {
+            list-style: none;
+            margin: 2.1rem 0 0;
+            padding: 0;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            text-align: left;
+        }
+
+        .yoga-benefits li {
+            display: flex;
+            gap: 0.9rem;
+            align-items: flex-start;
+            padding: 1rem 1.15rem;
+            border-radius: 18px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .yoga-benefits .fas {
+            width: 40px;
+            height: 40px;
+            flex: none;
+            display: grid;
+            place-items: center;
+            border-radius: 12px;
+            background: rgb(var(--c-secondary) / 0.12);
+            color: rgb(var(--c-secondary));
+        }
+
+        .yoga-benefits b { display: block; font-size: 0.98rem; }
+        .yoga-benefits span { font-size: 0.85rem; line-height: 1.55; color: rgba(255, 255, 255, 0.72); }
+
+        /* Skinned themes: the ticket's gradient follows the palette */
+        html[data-skin] .ticket { background: linear-gradient(135deg, rgb(var(--c-primary-dark) / 0.55), #0c0c12 70%); }
+
+        @media (max-width: 992px) {
+            .yoga-grid { grid-template-columns: minmax(0, 1fr); }
+            .yoga-benefits { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 768px) {
+            .mv-yoga { padding: 4rem 1.25rem; }
+            .mv-yoga .neon-title { font-size: clamp(2.6rem, 14vw, 4rem); }
+            .yoga-optional { margin-bottom: 2rem; }
+            .breath-stage { transform: scale(0.88); margin: -10px auto -14px; }
+            .ticket { grid-template-columns: minmax(0, 1fr); }
+            .ticket-main { padding: 1.5rem 1.35rem; }
+            .ticket-stub { flex-direction: row; justify-content: flex-start; text-align: left; gap: 1rem; padding: 1.1rem 1.5rem; border-left: 0; border-top: 2px dashed rgba(255, 255, 255, 0.2); }
+            .ticket-stub::before,
+            .ticket-stub::after { left: auto; bottom: auto; top: -13px; }
+            .ticket-stub::before { left: -12px; }
+            .ticket-stub::after { right: -12px; }
+            .ticket-stamp { width: 72px; height: 72px; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .breath-vessel .w1,
+            .breath-vessel .w2 { animation: none; }
+            .mats .mat { transition: none; }
+        }
