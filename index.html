@@ -1030,37 +1030,42 @@
     </section>
 
     <!-- Location Section -->
-    <section id="location" class="section-modern">
-        <svg class="location-waves" viewBox="0 0 1440 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
-            <defs><filter id="wave-shadow"><feDropShadow dx="0" dy="-6" stdDeviation="9"/></filter></defs>
-            <path class="wave-1" filter="url(#wave-shadow)" d="M0,140 C310,72 650,212 960,140 C1155,95 1320,182 1440,118 L1440,700 L0,700 Z"/>
-            <path class="wave-2" filter="url(#wave-shadow)" d="M0,250 C280,182 610,322 900,248 C1115,193 1300,298 1440,228 L1440,700 L0,700 Z"/>
-            <path class="wave-3" filter="url(#wave-shadow)" d="M0,362 C260,295 545,428 840,358 C1060,298 1290,410 1440,340 L1440,700 L0,700 Z"/>
-            <path class="wave-4" filter="url(#wave-shadow)" d="M0,468 C280,400 555,535 855,462 C1068,404 1298,515 1440,445 L1440,700 L0,700 Z"/>
-            <path class="wave-5" d="M0,568 C240,500 538,635 840,560 C1065,495 1300,615 1440,545 L1440,700 L0,700 Z"/>
-        </svg>
-        <div class="section-header" data-aos="fade-up">
-            <span class="section-badge">Office Location</span>
-            <h2 class="section-title">Downtown Nashua, New Hampshire</h2>
-            <p class="section-description">
-                My private practice is centrally located in downtown Nashua NH at 92 Main Street Suite #105. The
-                location is accessible through public transportation and typically has street parking availability.
-            </p>
-        </div>
+    <section id="location" class="mv-location">
+        <div class="mv-location-inner">
+            <div class="loc-card" data-aos="fade-up">
+                <div class="loc-info">
+                    <span class="section-badge">Office Location</span>
+                    <h2>92 Main Street</h2>
+                    <p class="loc-city">Suite 105 &middot; Downtown Nashua, NH 03060</p>
+                    <div class="loc-actions">
+                        <a class="btn-primary-modern" href="https://www.google.com/maps/dir/?api=1&amp;destination=92+Main+Street+Suite+105+Nashua+NH+03060" target="_blank" rel="noopener"><i class="fas fa-diamond-turn-right" aria-hidden="true"></i> Get directions</a>
+                        <button type="button" class="btn-secondary-modern loc-copy" id="copyAddress" data-address="92 Main Street Suite #105, Nashua, NH 03060"><i class="fas fa-copy" aria-hidden="true"></i> <span>Copy address</span></button>
+                    </div>
 
-        <div data-aos="fade-up" data-aos-delay="200">
-            <div class="location-map-container">
-                <iframe title="Map of Mind Validation at 92 Main Street, Nashua, NH"
-                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d732.3058243360645!2d-71.4661051707468!3d42.76248258330272!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89e3b12800aaa3d5%3A0x9aa8d330cafd6ac1!2sMind%20Validation!5e0!3m2!1sen!2sus!4v1659356939470!5m2!1sen!2sus"
-                    width="100%" height="500" class="location-map-iframe" allowfullscreen="true" loading="lazy"
-                    referrerpolicy="no-referrer-when-downgrade">
-                </iframe>
+                    <span class="loc-door-k">Finding the door</span>
+                    <div class="loc-front" aria-hidden="true">
+                        <div class="loc-shop">Giant of Siam<small>Thai</small></div>
+                        <div class="loc-shop loc-shop-mv"><i class="fas fa-door-open"></i><b>#105</b><small>Mind Validation</small></div>
+                        <div class="loc-shop">Casa Vieja<small>Mexican Grill</small></div>
+                    </div>
+                    <p class="loc-door">The entrance is located between Casa Vieja Mexican Grill and Giant of Siam restaurants.</p>
+
+                    <ul class="loc-facts">
+                        <li><i class="fas fa-square-parking" aria-hidden="true"></i>Street parking is typically available</li>
+                        <li><i class="fas fa-bus" aria-hidden="true"></i>Accessible through public transportation</li>
+                        <li><i class="fas fa-clock" aria-hidden="true"></i>Flexible scheduling, by appointment</li>
+                    </ul>
+                </div>
+                <div class="loc-map" id="locMap">
+                    <img src="img/map-preview.jpg" alt="Map of downtown Nashua showing Mind Validation at 92 Main Street, next to Giant of Siam" width="760" height="485" loading="lazy" decoding="async">
+                    <span class="loc-pin" aria-hidden="true"></span>
+                    <button type="button" class="loc-map-load" id="loadMap"><i class="fas fa-location-dot" aria-hidden="true"></i> Load interactive map</button>
+                    <template id="mapTemplate"><iframe title="Map of Mind Validation at 92 Main Street, Nashua, NH" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d732.3058243360645!2d-71.4661051707468!3d42.76248258330272!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89e3b12800aaa3d5%3A0x9aa8d330cafd6ac1!2sMind%20Validation!5e0!3m2!1sen!2sus!4v1659356939470!5m2!1sen!2sus" width="100%" height="100%" allowfullscreen="true" referrerpolicy="no-referrer-when-downgrade"></iframe></template>
+                </div>
             </div>
-            <div class="location-info-text">
-                <p>
-                    <i class="fas fa-info-circle"></i> The entrance is located between Casa Vieja Mexican Grill and
-                    Giant of Siam restaurants
-                </p>
+
+            <div class="loc-virtual" data-aos="fade-up" data-aos-delay="100">
+                <i class="fas fa-video" aria-hidden="true"></i><b>Not near Nashua?</b> Virtual sessions for adults in <span class="st">MA</span><span class="st">NH</span><span class="st">VT</span>
             </div>
         </div>
     </section>
@@ -1745,6 +1750,32 @@
                     }, 80);
                 }, { passive: true });
                 mark(0);
+            })();
+
+            // ----- Location: click-to-load map, copy address -----
+            (() => {
+                const loadBtn = document.getElementById('loadMap');
+                const mapBox = document.getElementById('locMap');
+                const tpl = document.getElementById('mapTemplate');
+                if (loadBtn && mapBox && tpl) {
+                    const load = () => {
+                        if (mapBox.classList.contains('loaded')) return;
+                        mapBox.classList.add('loaded');
+                        mapBox.appendChild(tpl.content.cloneNode(true));
+                        loadBtn.remove();
+                    };
+                    loadBtn.addEventListener('click', load);
+                    mapBox.addEventListener('click', e => { if (e.target.tagName === 'IMG') load(); });
+                }
+                const copyBtn = document.getElementById('copyAddress');
+                if (copyBtn) {
+                    copyBtn.addEventListener('click', async () => {
+                        try { await navigator.clipboard.writeText(copyBtn.dataset.address); } catch (err) { /* clipboard unavailable */ }
+                        const label = copyBtn.querySelector('span'), icon = copyBtn.querySelector('.fas');
+                        label.textContent = 'Copied!'; icon.className = 'fas fa-check';
+                        setTimeout(() => { label.textContent = 'Copy address'; icon.className = 'fas fa-copy'; }, 1800);
+                    });
+                }
             })();
 
             // @@v3-end

@@ -5584,3 +5584,232 @@
         @media (prefers-reduced-motion: reduce) {
             .qa-a, .qa-ic, .qa-ic::after { transition: none; }
         }
+
+
+        /* ---------- Location ---------- */
+        .mv-location {
+            padding: 6rem 2rem 5.5rem;
+            color: #1a1a2e;
+            background: linear-gradient(180deg, #f5fbfa, #dff3ee);
+        }
+
+        .mv-location-inner { max-width: 1140px; margin: 0 auto; }
+
+        .loc-card {
+            display: grid;
+            grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+            overflow: hidden;
+            border-radius: 30px;
+            background: #ffffff;
+            box-shadow: 0 30px 70px rgb(var(--c-secondary-dark) / 0.16);
+        }
+
+        .loc-card > * { min-width: 0; }
+
+        .loc-info { padding: 2.5rem 2.5rem 2.25rem; }
+
+        .loc-info h2 {
+            margin: 0.9rem 0 0.1rem;
+            font-size: clamp(1.7rem, 3vw, 2.3rem);
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            line-height: 1.15;
+            color: #1a1a2e;
+        }
+
+        .loc-city { margin: 0 0 1.4rem; font-size: 1.05rem; color: #555566; }
+
+        .loc-actions { display: flex; flex-wrap: wrap; gap: 0.65rem; margin-bottom: 1.75rem; }
+
+        .loc-actions .btn-primary-modern,
+        .loc-actions .btn-secondary-modern {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.55rem;
+            min-height: 48px;
+            padding: 0 1.4rem;
+            font-size: 0.92rem;
+        }
+
+        /* The ghost button sits on white here, so it uses the dark palette */
+        .loc-actions .btn-secondary-modern {
+            color: #1a1a2e;
+            border-color: rgba(26, 26, 46, 0.25);
+            background: transparent;
+        }
+
+        .loc-actions .btn-secondary-modern:hover { background: rgba(26, 26, 46, 0.05); border-color: #1a1a2e; color: #1a1a2e; }
+
+        .loc-door-k {
+            display: block;
+            margin-bottom: 0.65rem;
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: rgb(var(--c-secondary-dark));
+        }
+
+        /* Illustrated storefront row, left to right as you face the building: Giant of Siam | Mind Validation | Casa Vieja */
+        .loc-front {
+            display: grid;
+            grid-template-columns: 1fr 1.15fr 1fr;
+            align-items: end;
+            gap: 6px;
+            margin-bottom: 0.65rem;
+        }
+
+        .loc-shop {
+            min-height: 74px;
+            padding: 0.7rem 0.5rem 0.6rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            text-align: center;
+            font-size: 0.76rem;
+            font-weight: 600;
+            line-height: 1.25;
+            color: #555566;
+            background: #f1f1f6;
+            border-radius: 12px 12px 4px 4px;
+            border-bottom: 4px solid #d9d9e4;
+        }
+
+        .loc-shop small { font-weight: 400; font-size: 0.68rem; }
+
+        .loc-shop-mv {
+            min-height: 96px;
+            color: #ffffff;
+            background: linear-gradient(180deg, #2a0a1f, #12121a);
+            border-bottom-color: rgb(var(--c-primary));
+            box-shadow: 0 0 0 2px rgb(var(--c-primary) / 0.5), 0 0 26px rgb(var(--c-primary) / 0.35);
+        }
+
+        .loc-shop-mv .fas { margin-bottom: 0.35rem; font-size: 1.25rem; color: rgb(var(--c-secondary)); filter: drop-shadow(0 0 6px rgb(var(--c-secondary) / 0.8)); }
+        .loc-shop-mv b { font-size: 0.95rem; text-shadow: 0 0 10px rgb(var(--c-primary) / 0.9); }
+
+        .loc-door { margin: 0 0 1.4rem; font-size: 0.86rem; color: #555566; }
+
+        .loc-facts { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.65rem; }
+
+        .loc-facts li { display: flex; align-items: center; gap: 0.75rem; font-size: 0.9rem; color: #3c3c50; }
+
+        .loc-facts .fas {
+            width: 34px;
+            height: 34px;
+            flex: none;
+            display: grid;
+            place-items: center;
+            border-radius: 10px;
+            font-size: 0.85rem;
+            background: rgb(var(--c-secondary) / 0.28);
+            color: rgb(var(--c-secondary-dark));
+        }
+
+        .loc-map { position: relative; min-height: 420px; background: #e8ece9; }
+
+        .loc-map img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            /* the marker sits at 50% / 33.6% of the image; aligning that point keeps the pulse ring on it at any crop */
+            object-position: 50% 33.6%;
+            cursor: pointer;
+        }
+
+        .loc-map iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+        .loc-map.loaded img, .loc-map.loaded .loc-pin { display: none; }
+
+        /* Pulsing pin over the preview, where the Mind Validation marker sits in the image */
+        .loc-pin {
+            position: absolute;
+            left: 50%;
+            top: 33.6%;
+            width: 22px;
+            height: 22px;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+        }
+
+        .loc-pin::before,
+        .loc-pin::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            border: 3px solid rgb(var(--c-primary));
+            animation: mv-ping 2.4s cubic-bezier(0.2, 0.6, 0.3, 1) infinite;
+        }
+
+        .loc-pin::after { animation-delay: 1.2s; }
+
+        @keyframes mv-ping {
+            0%   { transform: scale(0.6); opacity: 1; }
+            100% { transform: scale(4.2); opacity: 0; }
+        }
+
+        .loc-map-load {
+            position: absolute;
+            right: 1rem;
+            bottom: 1rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            min-height: 44px;
+            padding: 0 1rem;
+            border: 0;
+            border-radius: 999px;
+            background: #ffffff;
+            color: #1a1a2e;
+            font-family: inherit;
+            font-weight: 600;
+            font-size: 0.84rem;
+            cursor: pointer;
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18);
+        }
+
+        .loc-virtual {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            max-width: 760px;
+            margin: 1.6rem auto 0;
+            padding: 1rem 1.4rem;
+            border-radius: 999px;
+            font-size: 0.95rem;
+            background: rgba(255, 255, 255, 0.7);
+            border: 1px solid rgb(var(--c-secondary-dark) / 0.18);
+        }
+
+        .loc-virtual .fas { color: rgb(var(--c-secondary-dark)); }
+
+        .loc-virtual .st {
+            display: inline-grid;
+            place-items: center;
+            width: 40px;
+            height: 30px;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            background: #1a1a2e;
+            color: #ffffff;
+        }
+
+        @media (max-width: 900px) {
+            .loc-card { grid-template-columns: minmax(0, 1fr); }
+            .loc-map { order: -1; min-height: 280px; }
+        }
+
+        @media (max-width: 768px) {
+            .mv-location { padding: 4rem 1.25rem; }
+            .loc-info { padding: 1.75rem 1.4rem; }
+            .loc-virtual { border-radius: 22px; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .loc-pin::before, .loc-pin::after { animation: none; opacity: 0.6; }
+        }
