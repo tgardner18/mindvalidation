@@ -124,7 +124,7 @@ Two saturated colors carry the visual weight. Pink is the charge; teal is the br
 - **Electric Magenta Deep** (`#B8006D` / `oklch(43% 0.28 350)`): The gradient terminus for `--gradient-primary`. Appears only as the dark end of linear-gradient(135deg) on buttons, backgrounds, and borders. Never used as a flat fill.
 
 ### Secondary
-- **Voltage Violet** (`#504BFD` / `oklch(50% 0.28 264)`): Section badge text on light backgrounds. The vibrant start of `--gradient-secondary`. Used on even-numbered certification items to introduce color variety without a third hue.
+- **Voltage Violet** (`#504BFD` / `oklch(50% 0.28 264)`): Heading underlines and credential accents on light backgrounds. The vibrant start of `--gradient-secondary`. Used on even-numbered certification items to introduce color variety without a third hue.
 - **Deep Indigo** (`#020887` / `oklch(18% 0.20 264)`): The deep terminus of `--gradient-secondary`. Never a flat fill; only appears as the dark end of the secondary gradient on certification section even items.
 
 ### Tertiary
@@ -190,10 +190,10 @@ Kinetic and confident. Every button either pulses with Electric Magenta or holds
 - **Nav CTA:** Identical to primary but smaller padding (`0.75rem 1.5rem`) and a persistent neon box-shadow. The nav CTA never collapses to a ghost on scroll.
 
 ### Chips and Badges
-- **Section Badge:** Pink-tinted background (`rgba(252,49,169,0.1)`), Voltage Violet text, 2px solid pink border, pill radius. Uppercase, 0.85rem, 2px letter-spacing. Always appears above a section headline. A thin gradient line extends below via `::after`.
+- **Section Eyebrow:** (replaces the old outlined pill) A bare uppercase label, 0.8rem, 0.28em tracking, flanked by short gradient rules. Seafoam Signal on dark sections, Electric Magenta Deep on white ones; left-aligned headers keep only the trailing rule. Never put a bordered pill above a section headline.
 - **Credential Badge:** Light pink tint, Electric Magenta text, pill radius. Used in inline clusters (flex-wrap); designed to scan not read.
 - **Insurance Pill:** Seafoam-tinted background, Seafoam Signal text, pill radius. A muted secondary variant for non-CTA labeling.
-- **Section Badge on Dark:** Swaps Voltage Violet text for Seafoam Signal text; background becomes `rgba(152,223,210,0.2)`. Do not use Voltage Violet on dark backgrounds; contrast is insufficient.
+- **Glass panels:** Section heads (Yoga) and the Getting started band sit in a frosted panel (white 4-7% fill, 1px white 10% border, 18px blur, large radius) on the shared night background, so a section reads as distinct without a hard colour change.
 
 ### Cards
 - **Hero Service Boxes (signature component):** Glass dark surface (`rgba(255,255,255,0.05)`) with 25px radius, 3D tilt on mousemove (12deg max rotation via JS), shimmer border animation on hover, inner aurora glow overlay, ghost watermark icon. These are the system's most complex components; do not simplify them in future iterations.
@@ -243,3 +243,21 @@ The modal is the site's primary conversion point. It uses a dark glass surface (
 - **Don't** make the contact modal fire without user intent. Auto-fire modals break the "motion is grounding" principle. Prefer a persistent CTA element that remains visible without interrupting reading.
 - **Don't** produce generic healthcare visual patterns: clinical blues, stock-photo grids, heavy tables of service costs. This site is a brand, not a directory.
 - **Don't** produce corporate therapy chain visual patterns: franchise-feel repetition, anonymous stock portraits, interchangeable section layouts. Every section should be identifiably Kirby's.
+
+## 7. Refinements (December 2026 polish pass)
+
+**Wordmark.** MIND is Poppins 800 white; VALIDATION is Poppins 300 in Seafoam Signal; both tracked wide and uppercase, no glow (glow belongs to the neon signs). Same lockup in header and footer.
+
+**Hero copy.** The statement line is large (1.15-1.5rem, 500) with a short magenta-to-seafoam rule above it; "with Kirby Gardner, LCMHC" is its own seafoam line with her avatar. The trust note ("I read and answer every message myself") lives in the Getting started panel, not the hero.
+
+**Shared night.** Services and Yoga share one backdrop (`.mv-night`): ink with faint indigo, magenta and seafoam radial glows, separated by a lotus ornament on a glow line. Dark sections end in rounded bottom corners (`--mv-seam-r`); the footer has rounded top corners.
+
+**Scale.** The root font size steps up with the screen (106% base, 112.5% from 1800px, 118.75% from 2200px). Content widths use `--mv-wrap` and `--mv-wrap-md` (fluid clamps) so wide monitors are used, not letterboxed.
+
+**Motion.** One choreographed hero entrance (signs power on, then copy rises behind them); staggered reveals for lists and grids; a soft pointer light on dark cards; scroll-linked depth on the hero and portrait (CSS `animation-timeline`, progressive enhancement). Everything is off under `prefers-reduced-motion`. Never animate layout properties.
+
+**Breathing guide.** A pink-only petal bloom (two counter-rotating rings of translucent circles, edge-lit, additive blend) inside a 60-tick dial. Ticks light up around the cycle; seafoam ticks mark phase changes; the countdown number lives below the shape, never inside it. Background glow is still and deep, never light or drifting.
+
+**Botanicals.** Quiet and few: the lotus on the section seam and one large filled lotus on the Vinyasa Flow ticket. No small sprigs or scattered leaves.
+
+**Don't:** reintroduce dashed perforations on the ticket; use blue/violet inside the breathing animation; measure sections with `offsetTop` (sections sit inside positioned wrappers; use `getBoundingClientRect`).

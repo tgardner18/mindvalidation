@@ -3252,17 +3252,29 @@
 
         /* ---------- Shared: neon wordmark (Tilt Neon + glow stack) ---------- */
         .mv-wordmark {
-            font-family: 'Tilt Neon', sans-serif;
-            font-weight: 400;
-            line-height: 1.05;
-            letter-spacing: 0.06em;
+            display: inline-flex;
+            flex-wrap: wrap;
+            align-items: baseline;
+            column-gap: 0.32em;
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.1;
+            letter-spacing: 0.16em;
             text-transform: uppercase;
             color: #ffffff;
-            text-shadow:
-                0 0 4px rgba(255, 255, 255, 0.5),
-                0 0 12px color-mix(in srgb, var(--neon-glow, rgb(var(--c-primary))) 85%, transparent),
-                0 0 28px color-mix(in srgb, var(--neon-glow, rgb(var(--c-primary))) 50%, transparent);
         }
+
+        /* Two weights, one name: MIND is the anchor, VALIDATION is the breath */
+        .mv-wordmark b {
+            font-weight: 800;
+            letter-spacing: 0.12em;
+        }
+
+        .mv-wordmark > span {
+            font-weight: 300;
+            color: rgb(var(--c-secondary));
+        }
+
+        .mv-wordmark small { flex-basis: 100%; }
 
         /* ---------- Navigation ---------- */
         .modern-nav {
@@ -3274,7 +3286,7 @@
 
         /* One dark-glass treatment over every section (the old translucent black turned grey over white sections) */
         .modern-nav.scrolled {
-            background: rgba(14, 14, 20, 0.8);
+            background: rgba(14, 14, 20, 0.94);
             backdrop-filter: blur(14px) saturate(160%);
             -webkit-backdrop-filter: blur(14px) saturate(160%);
             box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
@@ -3332,7 +3344,7 @@
         }
 
         .logo-word {
-            font-size: 1.45rem;
+            font-size: 1.3rem;
             transition: font-size 0.35s ease;
         }
 
@@ -3341,16 +3353,16 @@
             font-family: 'Poppins', sans-serif;
             font-size: 0.64rem;
             letter-spacing: 0.16em;
-            color: rgba(255, 255, 255, 0.66);
-            text-shadow: none;
-            margin-top: 5px;
+            font-weight: 500;
+            color: rgba(255, 255, 255, 0.62);
+            margin-top: 6px;
             max-height: 20px;
             overflow: hidden;
             transition: max-height 0.35s ease, opacity 0.3s ease, margin 0.35s ease;
         }
 
         .modern-nav.scrolled .logo-word {
-            font-size: 1.2rem;
+            font-size: 1.1rem;
         }
 
         .modern-nav.scrolled .logo-word small {
@@ -3621,7 +3633,7 @@
 
             .logo-word,
             .modern-nav.scrolled .logo-word {
-                font-size: 1.05rem;
+                font-size: 0.95rem;
             }
         }
 
@@ -3675,7 +3687,7 @@
 
         .hero-section .hero-content {
             max-width: 1100px;
-            padding: 9.5rem 2rem 4.5rem;
+            padding: 9.5rem 2rem 3.25rem;
         }
 
         .hero-eyebrow {
@@ -3735,12 +3747,55 @@
         }
 
         .hero-lede {
-            max-width: 660px;
-            margin: 1rem auto 2.25rem;
-            font-size: 1.05rem;
-            line-height: 1.7;
-            color: rgba(255, 255, 255, 0.78);
+            position: relative;
+            max-width: 30ch;
+            margin: 1.9rem auto 0.6rem;
+            padding-top: 1.4rem;
+            font-size: clamp(1.15rem, 2vw, 1.5rem);
+            font-weight: 500;
+            line-height: 1.45;
+            letter-spacing: -0.005em;
+            color: rgba(255, 255, 255, 0.92);
             text-wrap: balance;
+        }
+
+        /* short pink-to-teal rule: ties the lede to the Mind / Body signs above it */
+        .hero-lede::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            width: 72px;
+            height: 2px;
+            transform: translateX(-50%);
+            border-radius: 2px;
+            background: linear-gradient(90deg, rgb(var(--c-primary)), rgb(var(--c-secondary)));
+            box-shadow: 0 0 14px rgb(var(--c-primary) / 0.5);
+        }
+
+        .hero-byline {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.55rem;
+            margin: 0 auto 1.9rem;
+            font-size: 0.95rem;
+            font-weight: 600;
+            letter-spacing: 0.02em;
+            color: rgb(var(--c-secondary));
+        }
+
+        .hero-byline img {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            object-fit: cover;
+            box-shadow: 0 0 0 2px rgb(var(--c-secondary));
+        }
+
+        .hero-byline span {
+            font-weight: 300;
+            color: rgba(255, 255, 255, 0.6);
+            margin-right: 0.2em;
         }
 
         .nobr { white-space: nowrap; }
@@ -3901,9 +3956,21 @@
             padding: 4rem 2rem 4.5rem;
             text-align: center;
             color: #ffffff;
-            background: linear-gradient(180deg, transparent 0%, rgb(8 8 12 / 0.55) 100%);
-            border-top: 1px solid rgba(255, 255, 255, 0.06);
+            max-width: 1080px;
+            margin: 0 clamp(1rem, 4vw, 3rem) 4.5rem;
+            border-radius: 32px;
+            background: linear-gradient(160deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.025));
+            border: 1px solid rgba(255, 255, 255, 0.11);
+            -webkit-backdrop-filter: blur(18px);
+            backdrop-filter: blur(18px);
+            box-shadow: 0 30px 70px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.1);
         }
+
+        @media (min-width: 1160px) {
+            .mv-steps { margin-left: auto; margin-right: auto; }
+        }
+
+        .mv-steps-note { margin: 0 auto 1.6rem; }
 
         .mv-steps h2 {
             margin: 0 0 0.4rem;
@@ -4046,7 +4113,8 @@
         @media (max-width: 768px) {
             .hero-section .hero-content { padding: 7rem 1.25rem 3.25rem; }
             .hero-eyebrow { font-size: 0.74rem; padding: 0.45rem 0.8rem; margin-bottom: 1.25rem; }
-            .hero-lede { font-size: 0.98rem; margin-bottom: 1.6rem; }
+            .hero-lede { margin-top: 1.8rem; padding-top: 1.3rem; }
+            .hero-byline { margin-bottom: 1.6rem; }
             .hero-paths { grid-template-columns: 1fr; gap: 0.75rem; margin-bottom: 1.6rem; }
             .hero-path { padding: 0.9rem 1rem; column-gap: 0.85rem; }
             .hero-path-icon { width: 48px; height: 48px; font-size: 1.2rem; border-radius: 14px; }
@@ -4056,7 +4124,7 @@
             .hero-section .hero-cta-section .btn-secondary-modern { text-align: center; }
             .hero-trust { border-radius: 20px; }
 
-            .mv-steps { padding: 3.25rem 1.25rem 3.5rem; }
+            .mv-steps { padding: 2.5rem 1.1rem 2.5rem; margin-bottom: 3rem; border-radius: 24px; }
             .mv-steps-list { grid-template-columns: 1fr; gap: 1.75rem; text-align: left; max-width: 420px; }
             .mv-steps-list::before,
             .mv-steps-list::after { left: 29px; right: auto; top: 30px; bottom: 30px; width: 2px; height: auto; }
@@ -4877,6 +4945,16 @@
 
         .mv-eyebrow::after { transform: scaleX(-1); }
 
+        /* On white sections the label turns magenta, matching "Meet Kirby" */
+        .mv-eyebrow.on-light { color: rgb(var(--c-primary-deep)); }
+        .mv-eyebrow.on-light::before,
+        .mv-eyebrow.on-light::after { background: linear-gradient(90deg, transparent, rgb(var(--c-primary) / 0.55)); }
+
+        /* Left-aligned headers keep the label flush with the heading, so only the trailing rule shows */
+        .mv-eyebrow.left { justify-content: flex-start; }
+        .mv-eyebrow.left::before { display: none; }
+        .mv-eyebrow.left::after { transform: none; width: 3rem; background: linear-gradient(90deg, rgb(var(--c-primary) / 0.55), transparent); }
+
         /* Glass panel behind the yoga header */
         .yoga-head {
             position: relative;
@@ -4901,7 +4979,7 @@
 
         .yoga-grid > * { min-width: 0; }
 
-        /* ----- Breathing tide ----- */
+        /* ----- Breathing guide ----- */
         .breath {
             display: flex;
             flex-direction: column;
@@ -5117,8 +5195,8 @@
             gap: 0.65rem;
             padding: 1.5rem 0.9rem;
             text-align: center;
-            border-left: 2px dashed rgba(255, 255, 255, 0.2);
-            background: rgba(255, 255, 255, 0.02);
+            border-left: 0;
+            background: linear-gradient(90deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.015));
         }
 
         .ticket-stub::before,
@@ -5201,7 +5279,7 @@
             .breath-stage { transform: scale(0.88); margin: -10px auto -14px; }
             .ticket { grid-template-columns: minmax(0, 1fr); }
             .ticket-main { padding: 1.5rem 1.35rem; }
-            .ticket-stub { flex-direction: row; justify-content: flex-start; text-align: left; gap: 1rem; padding: 1.1rem 1.5rem; border-left: 0; border-top: 2px dashed rgba(255, 255, 255, 0.2); }
+            .ticket-stub { flex-direction: row; justify-content: flex-start; text-align: left; gap: 1rem; padding: 1.1rem 1.5rem; border-left: 0; border-top: 0; }
             .ticket-stub::before,
             .ticket-stub::after { left: auto; bottom: auto; top: -13px; }
             .ticket-stub::before { left: -12px; }
@@ -5936,7 +6014,7 @@
         .footer-badge:hover .mv-ring::before { animation-duration: 2.4s; }
         .footer-badge:hover .mv-ring img { transform: rotate(-8deg) scale(1.05); }
 
-        .footer-word { font-size: 1.65rem; }
+        .footer-word { font-size: 1.5rem; }
 
         .footer-word small {
             display: block;
@@ -5946,11 +6024,460 @@
             letter-spacing: 0.02em;
             text-transform: none;
             color: rgba(255, 255, 255, 0.6);
-            text-shadow: none;
+            letter-spacing: 0.02em;
         }
 
         @media (max-width: 768px) {
             .footer-close { padding: 3.5rem 1.25rem 3rem; }
             .footer-badge .mv-ring { --sz: 64px; }
             .footer-word { font-size: 1.4rem; }
+        }
+
+
+        /* ---------- Wide screens: containers and type grow with the monitor ---------- */
+        :root {
+            --mv-wrap: clamp(1140px, 76vw, 1560px);
+            --mv-wrap-md: clamp(1000px, 62vw, 1300px);
+        }
+
+        .nav-container,
+        .modern-nav .nav-container { max-width: calc(var(--mv-wrap) + 4rem); }
+        .footer-inner { max-width: calc(var(--mv-wrap) + 4rem); }
+        .mv-about { max-width: calc(var(--mv-wrap) + 4rem); }
+        .mv-yoga-inner,
+        .mv-creds-inner,
+        .mv-faq-inner,
+        .mv-location-inner { max-width: var(--mv-wrap); }
+        .concern-layout,
+        .mv-terms { max-width: var(--mv-wrap-md); }
+        .mv-steps { max-width: var(--mv-wrap-md); }
+        .hero-section .hero-content { max-width: var(--mv-wrap-md); }
+        .hero-words { font-size: clamp(2.3rem, 11vw, 9.5rem); }
+
+        /* Type scale: every rem size steps up together (small labels were 11-13px) */
+        html { font-size: 106.25%; }
+
+        @media (min-width: 1800px) {
+            html { font-size: 112.5%; }
+        }
+
+        @media (min-width: 2200px) {
+            html { font-size: 118.75%; }
+        }
+
+        @media (max-width: 768px) {
+            .logo-word,
+            .modern-nav.scrolled .logo-word { flex-wrap: nowrap; font-size: 0.8rem; letter-spacing: 0.13em; }
+            .hero-eyebrow { font-size: 0.66rem; letter-spacing: 0; padding: 0.45rem 0.75rem; }
+        }
+
+
+        /* =====================================================================
+           Motion layer: choreographed entrance, scroll depth, pointer light
+           ===================================================================== */
+        :root { --mv-ease: cubic-bezier(0.16, 1, 0.3, 1); }
+
+        @keyframes mv-rise {
+            from { opacity: 0; transform: translateY(20px); }
+            to   { opacity: 1; transform: none; }
+        }
+
+        /* Hero: the signs power on first, then the supporting copy settles in behind them */
+        .hero-eyebrow      { animation: mv-rise 0.9s var(--mv-ease) 0.05s both; }
+        .hero-lead         { animation: mv-rise 0.9s var(--mv-ease) 0.2s both; }
+        .hero-lede         { animation: mv-rise 1s var(--mv-ease) 1.05s both; }
+        .hero-byline       { animation: mv-rise 1s var(--mv-ease) 1.2s both; }
+        .hero-paths        { animation: mv-rise 1s var(--mv-ease) 1.35s both; }
+        .hero-cta-section  { animation: mv-rise 1s var(--mv-ease) 1.5s both; }
+
+        /* Staggered children (class added by script, removed once settled so hover states are untouched) */
+        .mv-stagger > * {
+            opacity: 0;
+            transform: translateY(18px);
+            transition: opacity 0.8s var(--mv-ease), transform 0.8s var(--mv-ease);
+            transition-delay: calc(var(--i, 0) * 70ms);
+        }
+        .mv-stagger.in > * { opacity: 1; transform: none; }
+
+        /* Pointer light on dark cards */
+        .mv-spot::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), rgb(var(--c-secondary) / 0.14), transparent 62%);
+        }
+        .mv-spot:hover::after { opacity: 1; }
+
+        /* Scroll-linked depth (progressive enhancement; skipped for reduced motion) */
+        @supports (animation-timeline: view()) {
+            @media (prefers-reduced-motion: no-preference) {
+                @keyframes mv-hero-out {
+                    to { transform: translateY(-56px) scale(0.97); opacity: 0.2; }
+                }
+                @keyframes mv-aurora-par {
+                    from { transform: translateY(0) scale(1.12); }
+                    to   { transform: translateY(16vh) scale(1.12); }
+                }
+                @keyframes mv-photo-par {
+                    from { transform: translateY(26px); }
+                    to   { transform: translateY(-26px); }
+                }
+                .hero-section .hero-content {
+                    animation: mv-hero-out linear both;
+                    animation-timeline: view();
+                    animation-range: exit 0% exit 60%;
+                }
+                .hero-aurora {
+                    animation: mv-aurora-par linear both;
+                    animation-timeline: scroll(root);
+                    animation-range: 0 100vh;
+                }
+                .about-photo-frame {
+                    animation: mv-photo-par linear both;
+                    animation-timeline: view();
+                    animation-range: cover;
+                }
+            }
+        }
+
+        /* ---------- Botanical touches ---------- */
+        @keyframes mv-sway {
+            from { transform: rotate(-2.2deg); }
+            to   { transform: rotate(2.2deg); }
+        }
+
+
+        .mv-night-seam {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1.1rem;
+            height: auto;
+            background: none;
+        }
+        .mv-night-seam::before,
+        .mv-night-seam::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgb(var(--c-secondary) / 0.38));
+        }
+        .mv-night-seam::after { background: linear-gradient(90deg, rgb(var(--c-primary) / 0.45), transparent); }
+        .mv-night-seam svg {
+            width: 46px;
+            height: auto;
+            color: rgb(var(--c-secondary));
+            opacity: 0.85;
+            filter: drop-shadow(0 0 8px rgb(var(--c-secondary) / 0.4));
+        }
+
+        /* Vinyasa Flow ticket: fills the card's height, with a filled lotus beside the title */
+        .ticket-main {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        .ticket-main > * { position: relative; z-index: 1; }
+        .ticket-main h3 { font-size: 2.1rem; }
+        .ticket-main .ticket-rows { margin: auto 0; row-gap: 1.1rem; padding: 1.3rem 0; }
+        .ticket-main .ticket-rows dd { font-size: 1.08rem; }
+        .ticket-main .mats-note { font-size: 0.9rem; }
+        .ticket-main .mat { height: 52px; }
+        .ticket-main .btn-primary-modern { align-self: flex-start; }
+
+
+
+
+        /* Breathing: a lotus opens behind the vessel on the inhale and folds back on the exhale */
+        .mv-yoga { --yb: 0.2; }
+
+        .mv-yoga-inner::before {
+            content: '';
+            position: absolute;
+            top: -7rem;
+            left: 50%;
+            z-index: -1;
+            width: min(960px, 118%);
+            height: 560px;
+            pointer-events: none;
+            transform: translateX(-50%) scale(calc(0.9 + var(--yb) * 0.22));
+            background: radial-gradient(closest-side, rgb(var(--c-primary) / calc(0.07 + var(--yb) * 0.26)), transparent);
+        }
+
+        .breath {
+            background:
+                radial-gradient(ellipse at 50% 38%, rgb(var(--c-primary) / calc(0.05 + var(--yb, 0.2) * 0.18)), transparent 62%),
+                rgba(255, 255, 255, 0.035);
+        }
+
+
+        @media (prefers-reduced-motion: reduce) {
+            .hero-eyebrow, .hero-lead, .hero-lede, .hero-byline, .hero-paths, .hero-cta-section { animation: none; }
+            .mv-stagger > * { opacity: 1; transform: none; transition: none; }
+            .ticket-lotus-art, .breath-aura { animation: none; }
+        }
+
+        @media (max-width: 768px) {
+            .ticket-lotus-art { width: 150px; top: 1.2rem; right: 1.4rem; }
+            .breath-aura { width: 200px; height: 200px; }
+        }
+
+
+        /* Ticket: one large, filled lotus rising from the bottom corner */
+        @keyframes mv-lotus-breathe {
+            from { transform: scale(0.97) translateY(2px); }
+            to   { transform: scale(1.03) translateY(-3px); }
+        }
+
+        .ticket-lotus-art {
+            position: absolute;
+            z-index: 0;
+            top: 2.6rem;
+            right: 2.2rem;
+            width: 200px;
+            height: auto;
+            opacity: 0.9;
+            filter: drop-shadow(0 0 26px rgb(var(--c-primary) / 0.35));
+            transform-origin: 50% 100%;
+            animation: mv-lotus-breathe 7s ease-in-out infinite alternate;
+            pointer-events: none;
+        }
+
+        /* Breathing: soft light layers swell with the inhale (no hard edges) */
+        @keyframes mv-aura-spin { to { rotate: 360deg; } }
+
+        .breath-aura {
+            grid-area: 1 / 1;
+            width: 236px;
+            height: 236px;
+            border-radius: 50%;
+            pointer-events: none;
+            filter: blur(18px);
+            mix-blend-mode: screen;
+        }
+        .breath-aura.a {
+            background: radial-gradient(circle, rgb(var(--c-secondary) / 0.6), rgb(var(--c-secondary) / 0) 68%);
+            opacity: calc(0.3 + var(--b) * 0.55);
+            transform: scale(calc(0.6 + var(--b) * 0.7));
+        }
+        .breath-aura.b {
+            background: radial-gradient(circle at 32% 32%, rgb(var(--c-primary-light) / 0.65), rgb(var(--c-primary) / 0) 62%);
+            opacity: calc(0.25 + var(--b) * 0.5);
+            transform: scale(calc(0.55 + var(--b) * 0.72));
+            animation: mv-aura-spin 18s linear infinite;
+        }
+        .breath-aura.c {
+            background: radial-gradient(circle at 70% 68%, rgb(var(--c-tertiary) / 0.7), rgb(var(--c-tertiary) / 0) 62%);
+            opacity: calc(0.2 + var(--b) * 0.5);
+            transform: scale(calc(0.5 + var(--b) * 0.78));
+            animation: mv-aura-spin 26s linear infinite reverse;
+        }
+
+        @media (max-width: 600px) {
+            .ticket-lotus-art { display: none; }
+        }
+
+        /* No perforation: the stub is set apart by its tint alone */
+        .ticket-stub::before,
+        .ticket-stub::after { display: none; }
+
+
+        /* Breathing: calmer glow behind the vessel, livelier water inside it */
+        .breath-aura { mix-blend-mode: normal; }
+        .breath-aura.a { opacity: calc(0.14 + var(--b) * 0.26); }
+        .breath-aura.b { opacity: calc(0.12 + var(--b) * 0.24); }
+        .breath-aura.c { opacity: calc(0.1 + var(--b) * 0.24); }
+
+        .mv-yoga-inner::before {
+            background: radial-gradient(closest-side, rgb(var(--c-primary) / calc(0.04 + var(--yb) * 0.13)), transparent);
+        }
+        .breath {
+            background:
+                radial-gradient(ellipse at 50% 38%, rgb(var(--c-primary) / calc(0.04 + var(--yb, 0.2) * 0.1)), transparent 62%),
+                rgba(255, 255, 255, 0.03);
+        }
+        .mv-yoga .hero-gradient-orb { opacity: 0.16; }
+
+        .breath-vessel .w3 { animation: mv-wave-r 3.6s linear infinite; }
+
+        .breath-vessel .breath-light .bl {
+            fill: #ffffff;
+            fill-opacity: 0.3;
+            transform-box: fill-box;
+            transform-origin: center;
+        }
+        .breath-vessel .bl1 { animation: mv-light-a 9s ease-in-out infinite alternate; }
+        .breath-vessel .bl2 { animation: mv-light-b 12s ease-in-out infinite alternate; }
+        .breath-vessel .bl3 { animation: mv-light-a 7s ease-in-out infinite alternate-reverse; }
+
+        @keyframes mv-light-a {
+            0%   { transform: translate(-30px, 6px) scale(0.85); fill-opacity: 0.14; }
+            50%  { fill-opacity: 0.5; }
+            100% { transform: translate(34px, -8px) scale(1.2); fill-opacity: 0.18; }
+        }
+        @keyframes mv-light-b {
+            0%   { transform: translate(32px, -6px) scale(1.15); fill-opacity: 0.16; }
+            50%  { fill-opacity: 0.46; }
+            100% { transform: translate(-36px, 8px) scale(0.85); fill-opacity: 0.12; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .breath-vessel .w3, .breath-vessel .bl { animation: none; }
+        }
+
+        /* a darker current drifting through the water adds depth */
+        .breath-vessel .breath-light .bl4 { fill: rgb(var(--c-primary-dark)); fill-opacity: 0.55; animation: mv-light-b 10s ease-in-out infinite alternate-reverse; }
+
+
+        /* Breathing ambience, take three: still and deep-toned. Nothing drifts; it only swells with the breath. */
+        .mv-yoga .hero-gradient-orb { display: none; }
+
+        .mv-yoga-inner::before {
+            transform: translateX(-50%);
+            background: radial-gradient(closest-side, rgb(var(--c-primary-dark) / calc(0.1 + var(--yb) * 0.1)), transparent);
+        }
+
+        .breath {
+            background:
+                radial-gradient(ellipse at 50% 40%, rgb(var(--c-primary-dark) / calc(0.14 + var(--yb, 0.2) * 0.1)), transparent 66%),
+                rgba(255, 255, 255, 0.025);
+        }
+
+        .breath-aura {
+            width: 250px;
+            height: 250px;
+            filter: blur(26px);
+            mix-blend-mode: normal;
+            animation: none;
+        }
+        .breath-aura.a {
+            background: radial-gradient(circle, rgb(var(--c-primary-dark) / 0.8), rgb(var(--c-primary-dark) / 0) 70%);
+            opacity: calc(0.35 + var(--b) * 0.3);
+            transform: scale(calc(0.78 + var(--b) * 0.3));
+        }
+        .breath-aura.b {
+            background: radial-gradient(circle, rgb(var(--c-secondary-dark) / 0.7), rgb(var(--c-secondary-dark) / 0) 68%);
+            opacity: calc(0.3 + var(--b) * 0.3);
+            transform: scale(calc(0.7 + var(--b) * 0.34));
+        }
+        .breath-aura.c {
+            background: radial-gradient(circle, rgb(var(--c-tertiary) / 0.38), rgb(var(--c-tertiary) / 0) 66%);
+            opacity: calc(0.25 + var(--b) * 0.3);
+            transform: scale(calc(0.64 + var(--b) * 0.38));
+        }
+
+
+        /* =====================================================================
+           Breathing guide: a pulsing light core inside a tick dial
+           ===================================================================== */
+        .breath-vessel {
+            filter: drop-shadow(0 0 calc(8px + var(--b) * 22px) rgb(var(--c-primary) / calc(0.18 + var(--b) * 0.32)));
+        }
+
+        .breath-vessel .bv-orbit {
+            fill: none;
+            stroke: rgba(255, 255, 255, 0.07);
+            stroke-width: 1;
+        }
+
+        .breath-vessel .tk {
+            stroke: rgba(255, 255, 255, 0.9);
+            stroke-width: 1.6;
+            stroke-linecap: round;
+            opacity: 0.16;
+        }
+        .breath-vessel .tk.m { stroke: rgb(var(--c-secondary)); opacity: 0.5; }
+        .breath-vessel .tk.on { stroke: rgb(var(--c-primary-light)); }
+        .breath-vessel .tk.on.m { stroke: rgb(var(--c-secondary)); }
+        .breath-vessel .tk.hd { stroke: #ffffff; opacity: 1; stroke-width: 2.4; filter: drop-shadow(0 0 4px #ffffff); }
+
+        .breath-vessel .bv-halo,
+        .breath-vessel .bv-core,
+        .breath-vessel .bv-petals {
+            transform-box: view-box;
+            transform-origin: 100px 100px;
+        }
+
+        .breath-vessel .bv-halo { transform: scale(calc(0.7 + var(--b) * 0.62)); opacity: calc(0.45 + var(--b) * 0.55); }
+
+
+
+
+        /* Petal bloom (after Apple Breathe): overlapping translucent circles open outward on the inhale.
+           Two layers turn in opposite directions and blend additively, so the centre glows where they cross. */
+        .breath-vessel .bv-pa { transform: rotate(calc(var(--b) * 60deg)); }
+        .breath-vessel .bv-pb { transform: rotate(calc(var(--b) * -100deg)); }
+
+        .breath-vessel .pt {
+            transform-box: view-box;
+            transform-origin: 100px 100px;
+            transform: rotate(var(--a)) translateY(calc(var(--b) * var(--d) * -1px));
+            mix-blend-mode: screen;
+            stroke: rgba(255, 255, 255, 0.2);
+            stroke-width: 0.7;
+        }
+        .breath-vessel .bv-pa .pt { --d: 36; }
+        .breath-vessel .bv-pb .pt { --d: 21; }
+
+        /* Edge-lit petals: transparent at the heart, brightest at the rim, so overlaps build slowly instead of washing out */
+        .breath-vessel .pt.pk { fill: url(#pgPink); }
+        .breath-vessel .pt.vi { fill: url(#pgViolet); }
+        .breath-vessel .pt.pl { fill: url(#pgLight); }
+        .breath-vessel .pt.se { fill: url(#pgSea); }
+
+        .breath-vessel .bv-core { transform: scale(calc(0.8 + var(--b) * 0.6)); opacity: calc(0.7 + var(--b) * 0.3); }
+
+        .breath-vessel .bv-pa { opacity: 0.92; }
+        .breath-vessel .bv-pb { opacity: 0.6; }
+
+
+        /* Pink only, and quieter */
+        .breath-vessel .bv-pa { opacity: 0.8; }
+        .breath-vessel .bv-pb { opacity: 0.5; }
+        .breath-vessel {
+            filter: drop-shadow(0 0 calc(6px + var(--b) * 16px) rgb(var(--c-primary) / calc(0.08 + var(--b) * 0.18)));
+        }
+        .breath-vessel .bv-halo { opacity: calc(0.25 + var(--b) * 0.35); }
+        .breath-vessel .tk.hd { stroke: rgb(var(--c-primary-light)); filter: drop-shadow(0 0 3px rgb(var(--c-primary-light))); }
+        .breath-vessel .pt { stroke: rgba(255, 190, 225, 0.16); }
+
+
+        /* ---------- Phone polish ---------- */
+        @media (max-width: 576px) {
+            /* Sticky bar: one slim row instead of a three-line block */
+            .sticky-cta-bar { flex-wrap: nowrap; gap: 0.6rem; padding: 0.55rem 0.9rem; justify-content: space-between; }
+            .sticky-cta-bar-text { width: auto; flex: 1; min-width: 0; text-align: left; font-size: 0.82rem; line-height: 1.3; }
+            .sticky-cta-more { display: none; }
+            .sticky-cta-bar .btn-primary-modern { flex: none; padding: 0.5rem 1.05rem; }
+            .sticky-bar-active .scroll-to-top { bottom: 4.4rem; }
+        }
+
+        @media (max-width: 768px) {
+            /* Yoga "optional" note: left-aligned, so the icon and text line up when it wraps */
+            .yoga-optional { display: flex; align-items: flex-start; text-align: left; border-radius: 18px; padding: 0.7rem 0.95rem; font-size: 0.84rem; line-height: 1.45; }
+            .yoga-optional i { margin-top: 0.2em; }
+
+            /* Footer: links in two columns, copyright clear of the scroll-to-top button */
+            .footer-links-list { display: grid; grid-template-columns: 1fr 1fr; gap: 0.55rem 1rem; justify-items: center; }
+            .footer-bottom { padding-bottom: 4.6rem; }
+        }
+
+
+        /* ---------- Dark / light seams: rounded edges where a dark section meets a white one ---------- */
+        :root { --mv-seam-r: clamp(26px, 3.4vw, 48px); }
+
+        .hero-section { border-radius: 0 0 var(--mv-seam-r) var(--mv-seam-r); }
+        .mv-night { border-radius: 0 0 var(--mv-seam-r) var(--mv-seam-r); }
+        .modern-footer { border-radius: var(--mv-seam-r) var(--mv-seam-r) 0 0; }
+
+        /* Hero floor: deep ink instead of the old mid-grey wash, so the glass panel and aurora carry the colour */
+        .hero-section {
+            background:
+                radial-gradient(ellipse at 50% 100%, rgb(var(--c-primary) / 0.14) 0%, transparent 50%),
+                linear-gradient(0deg, #1a1a21 0%, #101015 22%, #000000 46%, #000000 100%);
         }

@@ -32,3 +32,9 @@ Modern · Bold · Empowering. Confident and energetic. Positions the client as c
 ## Accessibility & Inclusion
 
 WCAG 2.1 AA. Sufficient contrast on all text. Keyboard-navigable modal and FAQ. Reduced-motion alternatives for AOS scroll animations. No color as the sole means of conveying information.
+
+## Craft notes (December 2026)
+
+- The site should feel award-level: a high-tech neon canvas with calm, premium interaction. Motion is purposeful and calming, never playful.
+- Interactive moments (like the breathing guide) should feel like a polished mobile wellness app, not a widget.
+- Botanical touches (lotus, plants) are welcome when subtle; Kirby's family loves plants and flowers.
