@@ -4071,3 +4071,400 @@
             .neon-on-mind, .neon-on-body { animation: none; }
             .mv-steps-list::after { transform: none !important; transition: none; }
         }
+
+
+        /* ---------- About ---------- */
+        .mv-about {
+            max-width: 1240px;
+            padding: 6rem 2rem 5.5rem;
+        }
+
+        .mv-about-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+            gap: 4.5rem;
+            align-items: center;
+        }
+
+        .mv-about-grid > * { min-width: 0; }
+
+        .about-photo {
+            position: relative;
+            margin: 0;
+        }
+
+        .about-photo-frame {
+            position: relative;
+            z-index: 1;
+            border-radius: 28px;
+        }
+
+        .about-photo-frame img {
+            display: block;
+            width: 100%;
+            height: auto;
+            aspect-ratio: 4 / 5;
+            object-fit: cover;
+            object-position: 50% 20%;
+            border-radius: 28px;
+            box-shadow: 0 30px 60px rgba(26, 26, 46, 0.18);
+        }
+
+        /* Offset neon frame + seafoam block behind the portrait; both shift on hover */
+        .about-photo::before,
+        .about-photo::after {
+            content: '';
+            position: absolute;
+            border-radius: 30px;
+            z-index: 0;
+            transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+        }
+
+        .about-photo::before {
+            inset: 18px -18px -18px 18px;
+            border: 2px solid rgb(var(--c-primary));
+            box-shadow: 0 0 18px rgb(var(--c-primary) / 0.35);
+        }
+
+        .about-photo::after {
+            inset: -14px 14px 14px -14px;
+            background: linear-gradient(135deg, rgb(var(--c-secondary) / 0.55), rgb(var(--c-secondary) / 0.12));
+        }
+
+        .about-photo:hover::before { transform: translate(6px, 6px); }
+        .about-photo:hover::after { transform: translate(-6px, -6px); }
+
+        .about-chip {
+            position: absolute;
+            z-index: 3;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            padding: 0.6rem 1rem;
+            background: #ffffff;
+            border-radius: 16px;
+            box-shadow: 0 14px 34px rgba(26, 26, 46, 0.16);
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: #1a1a2e;
+            animation: mv-bob 6s ease-in-out infinite;
+        }
+
+        .about-chip b {
+            font-size: 1.35rem;
+            line-height: 1;
+            font-weight: 800;
+            color: rgb(var(--c-primary-deep));
+        }
+
+        .about-chip .fas {
+            width: 34px;
+            height: 34px;
+            display: grid;
+            place-items: center;
+            border-radius: 10px;
+            background: rgb(var(--c-secondary) / 0.3);
+            color: rgb(var(--c-secondary-dark));
+        }
+
+        .about-chip-1 { top: 28px; right: -26px; }
+        .about-chip-2 { bottom: 42px; left: -30px; animation-delay: -3s; }
+
+        @keyframes mv-bob {
+            50% { transform: translateY(-8px); }
+        }
+
+        .mv-about .about-owner-name {
+            font-size: clamp(2.1rem, 4vw, 3.1rem);
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            line-height: 1.1;
+            margin: 0.4rem 0 0.2rem;
+        }
+
+        .mv-about .about-owner-tagline {
+            font-size: 1.3rem;
+            font-weight: 300;
+            margin: 0 0 1.15rem;
+        }
+
+        .mv-about .about-intro-text {
+            max-width: 62ch;
+            margin: 0 0 1.7rem;
+            font-size: 1.02rem;
+            line-height: 1.8;
+            color: #44445a;
+        }
+
+        /* Pull quote: the two phrases that echo the hero's Mind and Body colours get a marker */
+        .mv-quote {
+            position: relative;
+            margin: 0 0 1.9rem;
+            padding: 1.5rem 1.6rem 1.25rem;
+            border-radius: 22px;
+            background: linear-gradient(180deg, #fbfbfe, #f4f4fa);
+            border: 1px solid #ececf2;
+        }
+
+        .mv-quote-mark {
+            position: absolute;
+            top: -16px;
+            left: 24px;
+            width: 36px;
+            height: 36px;
+            display: grid;
+            place-items: center;
+            border-radius: 12px;
+            font-size: 0.85rem;
+            color: #ffffff;
+            background: linear-gradient(135deg, rgb(var(--c-button)), rgb(var(--c-tertiary)));
+            box-shadow: 0 8px 18px rgb(var(--c-primary) / 0.28);
+        }
+
+        .mv-quote blockquote {
+            margin: 0;
+        }
+
+        .mv-quote p {
+            margin: 0.4rem 0 1rem;
+            font-size: 1.22rem;
+            line-height: 1.65;
+            font-weight: 500;
+            letter-spacing: -0.005em;
+            color: #1a1a2e;
+        }
+
+        .mv-hl {
+            padding: 0 2px;
+            border-radius: 3px;
+            background-repeat: no-repeat;
+            background-size: 0% 42%;
+            background-position: 0 88%;
+            transition: background-size 1.1s cubic-bezier(0.3, 0.7, 0.2, 1);
+        }
+
+        .mv-hl-mind { background-image: linear-gradient(90deg, rgb(var(--c-primary) / 0.28), rgb(var(--c-primary) / 0.18)); }
+        .mv-hl-body { background-image: linear-gradient(90deg, rgb(var(--c-secondary) / 0.75), rgb(var(--c-secondary) / 0.5)); transition-delay: 0.55s; }
+        .mv-quote.in .mv-hl { background-size: 100% 42%; }
+
+        .mv-quote figcaption {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding-top: 0.9rem;
+            border-top: 1px dashed #dcdce8;
+        }
+
+        .mv-quote figcaption img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            object-fit: cover;
+            box-shadow: 0 0 0 2px #ffffff, 0 0 0 4px rgb(var(--c-secondary));
+        }
+
+        .mv-quote figcaption b {
+            display: block;
+            font-size: 0.92rem;
+            line-height: 1.2;
+            color: #1a1a2e;
+        }
+
+        .mv-quote figcaption span {
+            font-size: 0.78rem;
+            color: #5a5a6c;
+        }
+
+        .mv-quote-key {
+            margin-left: auto;
+            display: flex;
+            gap: 0.7rem;
+            font-size: 0.72rem;
+            font-weight: 600;
+            color: #5a5a6c;
+        }
+
+        .mv-quote-key i {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            margin-right: 5px;
+            border-radius: 3px;
+            vertical-align: -1px;
+        }
+
+        .mv-quote-key .k-mind { background: rgb(var(--c-primary) / 0.4); }
+        .mv-quote-key .k-body { background: rgb(var(--c-secondary)); }
+
+        .mv-stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0.6rem;
+            margin: 0 0 1.9rem;
+            padding: 1.1rem 0.4rem;
+            border-top: 1px solid #ececf2;
+            border-bottom: 1px solid #ececf2;
+        }
+
+        .mv-stat { text-align: center; }
+
+        .mv-stat b {
+            display: block;
+            font-size: 2rem;
+            font-weight: 800;
+            line-height: 1.1;
+            letter-spacing: -0.02em;
+            background: linear-gradient(135deg, rgb(var(--c-primary)), rgb(var(--c-primary-deep)));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .mv-stat span {
+            display: block;
+            font-size: 0.76rem;
+            line-height: 1.3;
+            font-weight: 500;
+            color: #5a5a6c;
+        }
+
+        .mv-about-cta {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.9rem 1.25rem;
+        }
+
+        .mv-about-cta .credential-badges { margin: 0; }
+
+        /* What sets Kirby apart */
+        .mv-apart { margin-top: 6rem; }
+
+        .mv-apart-head {
+            text-align: center;
+            margin-bottom: 2.25rem;
+        }
+
+        .mv-apart-head h3 {
+            margin: 0 0 0.5rem;
+            font-size: clamp(1.6rem, 3vw, 2.2rem);
+            font-weight: 800;
+            letter-spacing: -0.01em;
+            color: #1a1a2e;
+        }
+
+        .mv-apart-head p {
+            max-width: 560px;
+            margin: 0 auto;
+            color: #555566;
+        }
+
+        .mv-apart-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.25rem;
+        }
+
+        .mv-apart-card {
+            position: relative;
+            overflow: hidden;
+            padding: 1.9rem 1.75rem 1.75rem;
+            border-radius: 24px;
+            background: #ffffff;
+            border: 1px solid #ececf2;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.05);
+            transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.45s ease;
+        }
+
+        .mv-apart-card::before {
+            content: '';
+            position: absolute;
+            inset: 0 0 auto 0;
+            height: 4px;
+            background: linear-gradient(90deg, rgb(var(--c-primary)), rgb(var(--c-tertiary)), rgb(var(--c-secondary)));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.5s ease;
+        }
+
+        .mv-apart-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 22px 50px rgba(26, 26, 46, 0.12);
+        }
+
+        .mv-apart-card:hover::before { transform: scaleX(1); }
+
+        .mv-apart-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.4rem;
+        }
+
+        .mv-apart-icon {
+            width: 54px;
+            height: 54px;
+            display: grid;
+            place-items: center;
+            border-radius: 16px;
+            font-size: 1.3rem;
+            color: #ffffff;
+            background: linear-gradient(135deg, rgb(var(--c-button)), rgb(var(--c-button-deep)));
+            box-shadow: 0 10px 24px rgb(var(--c-primary) / 0.28);
+        }
+
+        .mv-apart-card:nth-child(2) .mv-apart-icon {
+            background: linear-gradient(135deg, rgb(var(--c-tertiary)), rgb(var(--c-tertiary-deep)));
+            box-shadow: 0 10px 24px rgb(var(--c-tertiary) / 0.28);
+        }
+
+        .mv-apart-card:nth-child(3) .mv-apart-icon {
+            background: linear-gradient(135deg, rgb(var(--c-secondary-mid)), rgb(var(--c-secondary-dark)));
+            box-shadow: 0 10px 24px rgb(var(--c-secondary-dark) / 0.28);
+        }
+
+        .mv-apart-num {
+            font-size: 2.6rem;
+            font-weight: 800;
+            line-height: 1;
+            letter-spacing: -0.03em;
+            color: #f1f1f6;
+        }
+
+        .mv-apart-card h4 {
+            margin: 0 0 0.5rem;
+            font-size: 1.12rem;
+            line-height: 1.35;
+            font-weight: 700;
+            color: #1a1a2e;
+        }
+
+        .mv-apart-card p {
+            margin: 0;
+            font-size: 0.93rem;
+            line-height: 1.7;
+            color: #555566;
+        }
+
+        @media (max-width: 992px) {
+            .mv-about-grid { gap: 3rem; }
+            .mv-apart-grid { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 768px) {
+            .mv-about { padding: 4rem 1.25rem; }
+            .mv-about-grid { grid-template-columns: minmax(0, 1fr); gap: 3rem; }
+            .about-photo { max-width: 300px; width: 86%; margin: 0 auto; }
+            .about-chip-1 { right: -18px; top: 16px; }
+            .about-chip-2 { left: -18px; bottom: 24px; }
+            .mv-quote { padding: 1.4rem 1.1rem 1rem; }
+            .mv-quote p { font-size: 1.06rem; }
+            .mv-quote-key { display: none; }
+            .mv-stats { grid-template-columns: repeat(2, 1fr); row-gap: 1.1rem; }
+            .mv-apart { margin-top: 4rem; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .about-chip { animation: none; }
+            .mv-hl { background-size: 100% 42%; transition: none; }
+        }
