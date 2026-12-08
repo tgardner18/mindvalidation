@@ -6878,3 +6878,83 @@
             .logo-word, .modern-nav.scrolled .logo-word { font-size: 0.72rem; letter-spacing: 0.1em; }
             .nav-menu-btn { padding: 0 0.8rem; gap: 0.45rem; }
         }
+
+        /* ================= Header: a deeper dome, with a scroll trace that runs along the curve ================= */
+        :root { --nav-dome: 40px; --nt-h: calc(var(--nav-dome) - 3px); }
+        @media (max-width: 1040px) { :root { --nav-dome: 28px; } }
+        @media (max-width: 768px) { :root { --nav-dome: 20px; } }
+        .modern-nav.scrolled { padding-bottom: calc(var(--nav-dome) * 0.5); }
+        .modern-nav.menu-open.scrolled { padding-bottom: 0; }
+
+        .nav-trace {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 3px;
+            height: var(--nt-h);
+            --p: 0;
+            --heat: 0;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+        .modern-nav.scrolled .nav-trace { opacity: 1; }
+        .modern-nav.menu-open .nav-trace { opacity: 0; }
+
+        .nav-trace svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+        .nav-trace path { fill: none; vector-effect: non-scaling-stroke; stroke-linecap: round; }
+        .nt-base path { stroke: rgba(255, 255, 255, 0.12); stroke-width: 1px; }
+        .nt-fill {
+            clip-path: inset(-6px calc((1 - var(--p)) * 100%) -6px 0);
+            filter: drop-shadow(0 0 5px rgb(var(--c-primary) / 0.75));
+        }
+        .nt-fill path { stroke: url(#ntGrad); stroke-width: 2.5px; }
+
+        /* y of the curve at progress p: h * sqrt(1 - (2p - 1)^2) */
+        .nt-head, .nt-ticks i {
+            position: absolute;
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+        }
+        .nt-head {
+            left: calc(var(--p) * 100%);
+            top: calc(var(--nt-h) * sqrt(1 - pow(2 * var(--p) - 1, 2)));
+            width: 9px;
+            height: 9px;
+            background: radial-gradient(circle, #fff 0 38%, rgb(var(--c-primary-light)) 72%);
+            box-shadow:
+                0 0 calc(7px + var(--heat) * 16px) calc(1px + var(--heat) * 4px) rgb(var(--c-primary) / calc(0.65 + var(--heat) * 0.3)),
+                0 0 calc(18px + var(--heat) * 30px) rgb(var(--c-secondary) / calc(0.25 + var(--heat) * 0.4));
+            animation: nt-breathe 2.8s ease-in-out infinite;
+        }
+        @keyframes nt-breathe { 50% { scale: 1.25; } }
+
+        .nt-ticks i {
+            left: calc(var(--t) * 100%);
+            top: calc(var(--nt-h) * sqrt(1 - pow(2 * var(--t) - 1, 2)));
+            width: 4px;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.28);
+            transition: background 0.4s ease, box-shadow 0.4s ease, scale 0.4s ease;
+        }
+        .nt-ticks i.on {
+            background: rgb(var(--c-secondary));
+            box-shadow: 0 0 8px rgb(var(--c-secondary) / 0.9);
+            scale: 1.25;
+        }
+        .nt-ticks i::after {
+            content: '';
+            position: absolute;
+            inset: -3px;
+            border-radius: 50%;
+            border: 1px solid rgb(var(--c-secondary) / 0);
+        }
+        .nt-ticks i.on::after { animation: nt-ping 0.9s cubic-bezier(0.16, 1, 0.3, 1) 1; }
+        @keyframes nt-ping {
+            from { inset: -1px; border-color: rgb(var(--c-secondary) / 0.9); }
+            to { inset: -11px; border-color: rgb(var(--c-secondary) / 0); }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .nt-head, .nt-ticks i.on::after { animation: none; }
+        }
