@@ -6198,6 +6198,7 @@
         .ticket-styles li { display: grid; gap: 0.3rem; align-content: start; }
         .ticket-styles svg { width: 64px; height: 21px; margin-bottom: 0.2rem; }
         .ticket-styles .ts-flow svg { color: rgb(var(--c-primary-light)); filter: drop-shadow(0 0 6px rgb(var(--c-primary) / 0.6)); }
+        .ticket-styles .ts-rest svg { width: 56px; height: 21px; overflow: visible; }
         .ticket-styles .ts-rest svg { color: rgb(var(--c-secondary)); filter: drop-shadow(0 0 6px rgb(var(--c-secondary) / 0.5)); }
         .ticket-styles b { font-size: 1.05rem; font-weight: 700; }
         .ticket-styles span { font-size: 0.88rem; line-height: 1.5; color: rgba(255, 255, 255, 0.78); text-wrap: pretty; }
