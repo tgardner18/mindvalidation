@@ -184,52 +184,124 @@
 
     const SCENES = {
         pines(r, o) {
-            // Snow country: white-capped mountains, snow-laden pines, a cabin with a snowy roof and a curl of smoke
+            // Snow country, drawn with depth: hazy curved mountains lit from the left, organic snow-laden pines in
+            // three planes, soft drifts with blue shadows, and a log cabin whose window spills warm light on the snow.
             const pt = (x, y) => f1(x) + ' ' + f1(y);
-            const peaks = [];
-            let mount = 'M0 ' + SCENE_H + ' L0 232', caps = '';
-            const run = [];
-            for (let x = -40; x < SCENE_W + 120; x += 70 + r() * 70) run.push(x);
-            run.forEach((x, i) => {
-                const e = edge(x), h = (70 + r() * 90) * (0.36 + 0.64 * e);
-                peaks.push([x, 238 - h]);
-                const vx = x + 36 + r() * 30;
-                peaks.push([vx, 238 - h * (0.18 + r() * 0.18)]);
-            });
-            peaks.forEach(([x, y]) => { mount += ' L' + pt(x, y); });
-            mount += ' L' + SCENE_W + ' 232 L' + SCENE_W + ' ' + SCENE_H + ' Z';
-            for (let i = 0; i < peaks.length - 2; i += 2) {
-                const P = peaks[i], Lv = i ? peaks[i - 1] : [P[0] - 60, P[1] + 80], Rv = peaks[i + 1];
-                const capH = Math.max(14, (238 - P[1]) * 0.42);
-                const tl = capH / Math.max(8, Lv[1] - P[1]), tr = capH / Math.max(8, Rv[1] - P[1]);
-                const Lx = P[0] + (Lv[0] - P[0]) * tl, Rx = P[0] + (Rv[0] - P[0]) * tr, cy = P[1] + capH;
-                caps += 'M' + pt(P[0], P[1]) + ' L' + pt(Lx, cy) + ' L' + pt(P[0] - (P[0] - Lx) * 0.35, P[1] + capH * 0.6) + ' L' + pt(P[0] - 3, cy + capH * 0.2) + ' L' + pt(P[0] + (Rx - P[0]) * 0.4, P[1] + capH * 0.62) + ' L' + pt(Rx, cy) + ' Z ';
-            }
-            const pine = (x, b, h) => {
-                const w = h * 0.36, n = 4, step = h / n;
-                let body = '', snow = '';
-                for (let i = 0; i < n; i++) {
-                    const top = b - h + i * step * 0.72, bot = top + step * 1.3, hw = w * (0.38 + 0.62 * (i + 1) / n), H = bot - top;
-                    body += 'M' + pt(x, top) + ' L' + pt(x + hw, bot) + ' L' + pt(x - hw, bot) + ' Z ';
-                    snow += 'M' + pt(x, top) + ' L' + pt(x + hw * 0.64, top + H * 0.64) + ' L' + pt(x + hw * 0.32, top + H * 0.5) + ' L' + pt(x + hw * 0.04, top + H * 0.68) + ' L' + pt(x - hw * 0.3, top + H * 0.5) + ' L' + pt(x - hw * 0.64, top + H * 0.64) + ' Z ';
-                }
-                body += 'M' + pt(x - 3, b) + ' h6 v-' + f1(h * 0.1) + ' h-6 Z';
-                return [body, snow];
+            const lerp = (a, b, t) => a + (b - a) * t;
+            // smooth rolling line through random points (quadratic midpoints), closed down to the bottom edge
+            const drift = (base, amp, step) => {
+                const pts = [];
+                const p1 = r() * 6, p2 = r() * 6;
+                for (let x = -step; x <= SCENE_W + step * 2; x += step) pts.push([x, base - amp * (0.6 * Math.sin(x / 260 + p1) + 0.4 * Math.sin(x / 120 + p2))]);
+                let d = 'M' + pt(pts[0][0], pts[0][1]);
+                for (let i = 1; i < pts.length - 1; i++) d += ' Q' + pt(pts[i][0], pts[i][1]) + ' ' + pt((pts[i][0] + pts[i + 1][0]) / 2, (pts[i][1] + pts[i + 1][1]) / 2);
+                return { d: d + ' L' + SCENE_W + ' ' + SCENE_H + ' L0 ' + SCENE_H + ' Z', y: x => base - amp * (0.6 * Math.sin(x / 260 + p1) + 0.4 * Math.sin(x / 120 + p2)) };
             };
-            let farBody = '', farSnow = '', nearBody = '', nearSnow = '';
-            for (let x = -20; x < SCENE_W + 40; x += 28 + r() * 24) { const [bd, sn] = pine(x, 238 - 14 * Math.sin(x / 140), (46 + r() * 40) * (0.5 + 0.5 * edge(x))); farBody += bd; farSnow += sn; }
-            for (let x = -10; x < SCENE_W + 40; x += 50 + r() * 70) { const e = edge(x); if (e > 0.3 || r() > 0.72) { const [bd, sn] = pine(x, 264, (92 + r() * 84) * (0.32 + 0.68 * e)); nearBody += bd; nearSnow += sn; } }
-            const cx = 1190, cy = 246;
-            const cabin = '<g class="sc-near"><path d="M' + (cx - 40) + ' ' + cy + 'v-38h80v38z"/><path d="M' + (cx - 50) + ' ' + (cy - 37) + 'L' + cx + ' ' + (cy - 70) + 'L' + (cx + 50) + ' ' + (cy - 37) + 'z"/><path d="M' + (cx + 20) + ' ' + (cy - 58) + 'v-18h11v26z"/></g>' +
-                '<path class="sc-snowfill" d="M' + (cx - 52) + ' ' + (cy - 36) + 'L' + cx + ' ' + (cy - 72) + 'L' + (cx + 52) + ' ' + (cy - 36) + 'L' + (cx + 44) + ' ' + (cy - 34) + 'q-8 4-16 0q-8 4-16 0q-8 4-16 0q-8 4-16 0q-8 4-16 0q-8 3-14 0z M' + (cx + 18) + ' ' + (cy - 76) + 'h15v4h-15z"/>' +
-                '<circle class="sc-glowhalo" cx="' + cx + '" cy="' + (cy - 20) + '" r="34"/><rect class="sc-lit sc-flicker" x="' + (cx - 12) + '" y="' + (cy - 28) + '" width="24" height="18" rx="2"/><path class="sc-mullion" d="M' + cx + ' ' + (cy - 28) + 'v18M' + (cx - 12) + ' ' + (cy - 19) + 'h24"/>' +
-                '<g class="sc-smoke"><circle cx="' + (cx + 25) + '" cy="' + (cy - 82) + '" r="5"/><circle cx="' + (cx + 25) + '" cy="' + (cy - 82) + '" r="5" style="--d:2s"/><circle cx="' + (cx + 25) + '" cy="' + (cy - 82) + '" r="5" style="--d:4s"/></g>';
-            const spark = (() => { let o2 = ''; for (let i = 0; i < 26; i++) o2 += '<circle class="sc-tw" style="--d:' + f1(r() * 6) + 's" cx="' + f1(r() * SCENE_W) + '" cy="' + f1(246 + r() * 30) + '" r="1.4"/>'; return o2; })();
-            return '<path class="sc-far" d="' + mount + '"/><path class="sc-snowfill sc-capfill" d="' + caps + '"/>' +
-                '<path class="sc-far2" d="' + farBody + '"/><path class="sc-snowfill sc-dim" d="' + farSnow + '"/>' +
-                '<path class="sc-hill" d="' + ridgePath(r, 244, 14, 20) + '"/>' + cabin +
-                '<path class="sc-near" d="' + nearBody + '"/><path class="sc-snowfill" d="' + nearSnow + '"/>' +
-                '<path class="sc-ground" d="' + ridgePath(r, 262, 10, 20) + '"/><g class="sc-lit sc-sparkle">' + spark + '</g>';
+
+            // ----- mountains: concave flanks, a shaded right side, and an irregular snow line -----
+            const quad = (A, C, B, t) => [(1 - t) * (1 - t) * A[0] + 2 * (1 - t) * t * C[0] + t * t * B[0], (1 - t) * (1 - t) * A[1] + 2 * (1 - t) * t * C[1] + t * t * B[1]];
+            const ctrl = (A, B) => [(A[0] + B[0]) / 2, Math.max(A[1], B[1]) - Math.abs(A[1] - B[1]) * 0.36];
+            const range = (baseY, hMin, hMax, gap) => {
+                const peaks = [];
+                for (let x = -60; x < SCENE_W + 140; x += gap * (0.8 + r() * 0.5)) {
+                    const e = edge(x);
+                    peaks.push({ x, y: baseY - (hMin + r() * (hMax - hMin)) * (0.34 + 0.66 * e) });
+                }
+                const vs = peaks.slice(0, -1).map((p, i) => { const n = peaks[i + 1]; return [lerp(p.x, n.x, 0.4 + r() * 0.2), baseY - (baseY - Math.max(p.y, n.y)) * (0.12 + r() * 0.12)]; });
+                let body = 'M-80 ' + SCENE_H + ' L-80 ' + baseY, caps = '', shade = '';
+                peaks.forEach((p, i) => {
+                    const P = [p.x, p.y], Lv = i ? vs[i - 1] : [p.x - 90, baseY - 8], Rv = vs[i] || [p.x + 90, baseY - 8];
+                    const cl = ctrl(Lv, P), cr = ctrl(P, Rv);
+                    body += ' Q' + pt(cl[0], cl[1]) + ' ' + pt(P[0], P[1]) + ' Q' + pt(cr[0], cr[1]) + ' ' + pt(Rv[0], Rv[1]);
+                    // snow: down each flank to the snow line, then a wavy edge across
+                    const h = baseY - P[1], capT = 0.38 + r() * 0.08;
+                    const pl = quad(Lv, cl, P, 1 - capT), pr = quad(P, cr, Rv, capT);
+                    let c = 'M' + pt(pl[0], pl[1]) + ' Q' + pt(lerp(pl[0], P[0], 0.5), lerp(pl[1], P[1], 0.5)) + ' ' + pt(P[0], P[1]) + ' Q' + pt(lerp(P[0], pr[0], 0.5), lerp(P[1], pr[1], 0.5)) + ' ' + pt(pr[0], pr[1]);
+                    const segs = 5;
+                    for (let k = 1; k <= segs; k++) {
+                        const x2 = lerp(pr[0], pl[0], k / segs), y2 = lerp(pr[1], pl[1], k / segs) + (k % 2 ? 1 : -1) * (3 + r() * (h * 0.07));
+                        const xm = lerp(pr[0], pl[0], (k - 0.5) / segs), ym = lerp(pr[1], pl[1], (k - 0.5) / segs) + (k % 2 ? 1 : -1) * h * 0.1;
+                        c += ' Q' + pt(xm, ym) + ' ' + pt(x2, y2);
+                    }
+                    caps += c + ' Z ';
+                    // shaded side: a ragged terminator down from the summit to the right foot
+                    shade += 'M' + pt(P[0], P[1]) + ' L' + pt(P[0] + 5, P[1] + h * 0.28) + ' L' + pt(P[0] - 3, P[1] + h * 0.5) + ' L' + pt(P[0] + 7, P[1] + h * 0.74) + ' L' + pt(P[0] + 1, baseY) + ' L' + pt(Rv[0], Rv[1]) + ' Q' + pt(cr[0], cr[1]) + ' ' + pt(P[0], P[1]) + ' Z ';
+                });
+                return { body: body + ' L' + (SCENE_W + 140) + ' ' + baseY + ' L' + (SCENE_W + 140) + ' ' + SCENE_H + ' Z', caps, shade };
+            };
+
+            // ----- pines: curved, drooping tiers; lumpy snow on every shelf -----
+            const pine = (x, b, h) => {
+                const n = 5, step = h / (n - 1.2), w = h * 0.34;
+                let body = '', snow = '', tips = '';
+                for (let i = 0; i < n; i++) {
+                    const apex = b - h + i * step * 0.7, H = step * 1.38, bot = apex + H;
+                    const hw = w * (0.3 + 0.7 * (i + 1) / n) * (0.9 + r() * 0.22), cxm = x + (r() - 0.5) * 2.4;
+                    body += 'M' + pt(cxm, apex) + ' Q' + pt(cxm + hw * 0.3, apex + H * 0.5) + ' ' + pt(cxm + hw, bot) + ' Q' + pt(cxm + hw * 0.55, bot - H * 0.03) + ' ' + pt(cxm, bot - H * 0.14) + ' Q' + pt(cxm - hw * 0.55, bot - H * 0.03) + ' ' + pt(cxm - hw, bot) + ' Q' + pt(cxm - hw * 0.3, apex + H * 0.5) + ' ' + pt(cxm, apex) + ' Z ';
+                    const s = 0.7 + r() * 0.1;
+                    snow += 'M' + pt(cxm, apex) + ' Q' + pt(cxm + hw * 0.22, apex + H * 0.36) + ' ' + pt(cxm + hw * 0.66, apex + H * s) + ' Q' + pt(cxm + hw * 0.5, apex + H * (s - 0.12)) + ' ' + pt(cxm + hw * 0.32, apex + H * (s + 0.04)) + ' Q' + pt(cxm + hw * 0.16, apex + H * (s - 0.1)) + ' ' + pt(cxm, apex + H * (s + 0.02)) + ' Q' + pt(cxm - hw * 0.16, apex + H * (s - 0.1)) + ' ' + pt(cxm - hw * 0.32, apex + H * (s + 0.04)) + ' Q' + pt(cxm - hw * 0.5, apex + H * (s - 0.12)) + ' ' + pt(cxm - hw * 0.66, apex + H * s) + ' Q' + pt(cxm - hw * 0.22, apex + H * 0.36) + ' ' + pt(cxm, apex) + ' Z ';
+                    if (h > 70) tips += '<ellipse cx="' + f1(cxm + hw * 0.9) + '" cy="' + f1(bot - H * 0.07) + '" rx="' + f1(hw * 0.12) + '" ry="' + f1(H * 0.05) + '"/><ellipse cx="' + f1(cxm - hw * 0.9) + '" cy="' + f1(bot - H * 0.07) + '" rx="' + f1(hw * 0.12) + '" ry="' + f1(H * 0.05) + '"/>';
+                }
+                return { body: body + 'M' + pt(x - 2.5, b + 2) + ' h5 v-' + f1(h * 0.08) + ' h-5 Z', snow, tips };
+            };
+            const forest = (rowBase, hMin, hMax, gap, edgeBoost, floorY) => {
+                let bd = '', sn = '', tp = '', sh = '';
+                for (let x = -20; x < SCENE_W + 60; x += gap * (0.7 + r() * 0.7)) {
+                    const e = edge(x);
+                    if (edgeBoost && e < 0.28 && r() > 0.3) continue;
+                    const h = (hMin + r() * (hMax - hMin)) * (edgeBoost ? 0.3 + 0.7 * e : 0.5 + 0.5 * e), b = floorY ? floorY(x) : rowBase;
+                    const p = pine(x, b, h);
+                    bd += p.body; sn += p.snow; tp += p.tips;
+                    sh += '<ellipse cx="' + f1(x + h * 0.08) + '" cy="' + f1(b + 3) + '" rx="' + f1(h * 0.36) + '" ry="' + f1(Math.max(3, h * 0.045)) + '"/>';
+                }
+                return { bd, sn, tp, sh };
+            };
+
+            const mtnFar = range(236, 96, 160, 150), mtnNear = range(244, 60, 112, 110);
+            const hill = drift(248, 14, 60), ground = drift(266, 9, 60);
+            const farF = forest(240, 44, 82, 24, false, x => hill.y(x) + 2);
+            const nearF = forest(268, 92, 176, 70, true, x => ground.y(x) + 3);
+
+            // ----- cabin -----
+            const cx = 1196, cy = hill.y(1196) + 4;
+            let logs = '';
+            for (let k = 1; k < 5; k++) logs += 'M' + (cx - 42) + ' ' + f1(cy - 42 + k * 8) + ' h84 ';
+            const roof = 'M' + (cx - 56) + ' ' + (cy - 38) + ' L' + cx + ' ' + (cy - 76) + ' L' + (cx + 56) + ' ' + (cy - 38) + ' Z';
+            const roofSnow = 'M' + (cx - 60) + ' ' + (cy - 37) + ' Q' + (cx - 28) + ' ' + (cy - 58) + ' ' + cx + ' ' + (cy - 82) + ' Q' + (cx + 28) + ' ' + (cy - 58) + ' ' + (cx + 60) + ' ' + (cy - 37) + ' q-6 7 -14 2 q-6 6 -13 0 q-7 7 -14 1 q-6 5 -12 0 q-7 6 -14 1 q-6 6 -12 0 q-5 5 -10 1 Z';
+            const cabin = '<g data-px=".05">' +
+                '<ellipse class="sc-spill" cx="' + cx + '" cy="' + (cy + 3) + '" rx="86" ry="15"/>' +
+                '<rect class="sc-wood" x="' + (cx - 42) + '" y="' + (cy - 42) + '" width="84" height="44" rx="2"/><path class="sc-logs" d="' + logs + '"/>' +
+                '<path class="sc-roof" d="' + roof + '"/><path class="sc-snowroof" d="' + roofSnow + '"/>' +
+                '<rect class="sc-wood" x="' + (cx + 20) + '" y="' + (cy - 78) + '" width="12" height="28"/><path class="sc-snowroof" d="M' + (cx + 17) + ' ' + (cy - 78) + 'q9-9 18 0q-9 3-18 0z"/>' +
+                '<rect class="sc-door" x="' + (cx + 18) + '" y="' + (cy - 26) + '" width="16" height="28" rx="2"/>' +
+                '<circle class="sc-glowhalo" cx="' + (cx - 14) + '" cy="' + (cy - 20) + '" r="34"/>' +
+                '<rect class="sc-window sc-flicker" x="' + (cx - 28) + '" y="' + (cy - 31) + '" width="26" height="21" rx="2"/><path class="sc-mullion" d="M' + (cx - 15) + ' ' + (cy - 31) + 'v21M' + (cx - 28) + ' ' + (cy - 20.5) + 'h26"/>' +
+                '<g class="sc-smoke"><circle cx="' + (cx + 26) + '" cy="' + (cy - 84) + '" r="6"/><circle cx="' + (cx + 26) + '" cy="' + (cy - 84) + '" r="6" style="--d:2s"/><circle cx="' + (cx + 26) + '" cy="' + (cy - 84) + '" r="6" style="--d:4s"/></g></g>';
+            let spark = '';
+            for (let i = 0; i < 30; i++) spark += '<circle class="sc-tw" style="--d:' + f1(r() * 6) + 's" cx="' + f1(r() * SCENE_W) + '" cy="' + f1(252 + r() * 26) + '" r="' + f1(0.8 + r() * 1.1) + '"/>';
+
+            const defs = '<defs>' +
+                '<linearGradient id="scnMtnFar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color: color-mix(in srgb, var(--sc-snow) 34%, var(--sc-far))"/><stop offset=".6" style="stop-color: var(--sc-far)"/><stop offset="1" style="stop-color: var(--sc-far); stop-opacity: .25"/></linearGradient>' +
+                '<linearGradient id="scnMtnNear" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color: color-mix(in srgb, var(--sc-snow) 22%, var(--sc-far))"/><stop offset=".65" style="stop-color: color-mix(in srgb, var(--sc-far2) 80%, var(--sc-far))"/><stop offset="1" style="stop-color: var(--sc-far2); stop-opacity: .3"/></linearGradient>' +
+                '<linearGradient id="scnCap" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color: #fff; stop-opacity: .95"/><stop offset="1" style="stop-color: var(--sc-snow); stop-opacity: .82"/></linearGradient>' +
+                '<linearGradient id="scnHaze" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color: var(--sc-glow); stop-opacity: 0"/><stop offset=".55" style="stop-color: var(--sc-glow); stop-opacity: .2"/><stop offset="1" style="stop-color: var(--sc-glow); stop-opacity: 0"/></linearGradient>' +
+                '<linearGradient id="scnPine" x1="0" y1="0" x2="1" y2="0"><stop offset="0" style="stop-color: color-mix(in srgb, var(--sc-snow) 14%, var(--sc-far2))"/><stop offset=".55" style="stop-color: var(--sc-far2)"/><stop offset="1" style="stop-color: var(--sc-near)"/></linearGradient>' +
+                '<linearGradient id="scnPineFar" x1="0" y1="0" x2="1" y2="0"><stop offset="0" style="stop-color: color-mix(in srgb, var(--sc-snow) 22%, var(--sc-far2))"/><stop offset="1" style="stop-color: color-mix(in srgb, var(--sc-snow) 8%, var(--sc-far2))"/></linearGradient>' +
+                '<linearGradient id="scnHill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color: color-mix(in srgb, var(--sc-snow) 70%, #5d7388)"/><stop offset="1" style="stop-color: color-mix(in srgb, var(--sc-snow) 22%, #0e1822)"/></linearGradient>' +
+                '<linearGradient id="scnGround" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color: color-mix(in srgb, var(--sc-snow) 90%, #8fa6ba)"/><stop offset=".45" style="stop-color: color-mix(in srgb, var(--sc-snow) 44%, #243445)"/><stop offset="1" style="stop-color: color-mix(in srgb, var(--sc-snow) 10%, #0a121a)"/></linearGradient>' +
+                '<radialGradient id="scnSpill"><stop offset="0" style="stop-color: var(--sc-light); stop-opacity: .5"/><stop offset="1" style="stop-color: var(--sc-light); stop-opacity: 0"/></radialGradient>' +
+                '<linearGradient id="scnWin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color: #fff1c4"/><stop offset="1" style="stop-color: var(--sc-light)"/></linearGradient>' +
+                '</defs>';
+
+            return defs +
+                '<g data-px=".12"><path class="sc-mtn" fill="url(#scnMtnFar)" d="' + mtnFar.body + '"/><path fill="url(#scnCap)" opacity=".8" d="' + mtnFar.caps + '"/><path class="sc-mshade" d="' + mtnFar.shade + '"/></g>' +
+                '<g data-px=".08"><path class="sc-mtn" fill="url(#scnMtnNear)" d="' + mtnNear.body + '"/><path fill="url(#scnCap)" d="' + mtnNear.caps + '"/><path class="sc-mshade" d="' + mtnNear.shade + '"/></g>' +
+                '<rect class="sc-haze" x="0" y="170" width="1600" height="100"/>' +
+                '<g data-px=".05"><path fill="url(#scnPineFar)" opacity=".9" d="' + farF.bd + '"/><path fill="url(#scnCap)" opacity=".55" d="' + farF.sn + '"/></g>' +
+                '<path fill="url(#scnHill)" d="' + hill.d + '"/>' +
+                cabin +
+                '<g data-px=".02"><g class="sc-shadow">' + nearF.sh + '</g><path fill="url(#scnPine)" d="' + nearF.bd + '"/><path fill="url(#scnCap)" d="' + nearF.sn + '"/><g class="sc-tip">' + nearF.tp + '</g></g>' +
+                '<path fill="url(#scnGround)" d="' + ground.d + '"/><path class="sc-rim" d="' + ground.d.replace(/ L1600 280 L0 280 Z$/, '') + '"/><g class="sc-lit sc-sparkle">' + spark + '</g>';
         },
 
         haunt(r, o) {
@@ -963,6 +1035,17 @@
                 // before the "how it works" panel: on phones the scene becomes a band between the buttons and that panel
                 hero.insertBefore(scene, hero.querySelector('.mv-steps') || hero.querySelector('.hero-content'));
                 root.classList.add('has-scene');
+                // Gentle depth: far layers drift down a little more than near ones as the page scrolls
+                const layers = [...scene.querySelectorAll('[data-px]')];
+                if (layers.length && !reducedMotion) {
+                    let queued = false;
+                    const move = () => {
+                        queued = false;
+                        const y = root.classList.contains('decor-hidden') ? 0 : Math.min(window.scrollY, 900);
+                        layers.forEach(g => { g.style.transform = 'translateY(' + (y * g.dataset.px).toFixed(1) + 'px)'; });
+                    };
+                    window.addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(move); } }, { passive: true });
+                }
             }
         }
 

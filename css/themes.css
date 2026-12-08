@@ -75,8 +75,8 @@
             left: 0;
             right: 0;
             /* the horizon sits at the bottom of the first screen; the ground melts into the dark hero below it */
-            top: calc(100vh - var(--sc-h) + 12px);
-            top: calc(100svh - var(--sc-h) + 12px);
+            top: calc(100vh - var(--sc-h) - 28px);
+            top: calc(100svh - var(--sc-h) - 28px);
             bottom: 0;
             z-index: 0;
             pointer-events: none;
@@ -134,13 +134,26 @@
         .theme-scene .sc-dim { opacity: 0.5; }
         .theme-scene .sc-hill { fill: color-mix(in srgb, var(--sc-snow) 20%, #0a1118); stroke: color-mix(in srgb, var(--sc-snow) 45%, transparent); stroke-width: 1; vector-effect: non-scaling-stroke; }
         .theme-scene .sc-ground { fill: color-mix(in srgb, var(--sc-snow) 34%, #0c141b); stroke: color-mix(in srgb, var(--sc-snow) 70%, transparent); stroke-width: 1.2; vector-effect: non-scaling-stroke; }
-        .theme-scene .sc-glowhalo { fill: color-mix(in srgb, var(--sc-light) 30%, transparent); filter: blur(10px); }
+        .theme-scene .sc-glowhalo { fill: color-mix(in srgb, var(--sc-light) 30%, transparent); filter: blur(12px); }
         .theme-scene .sc-mullion { stroke: var(--sc-near); stroke-width: 2; }
-        .theme-scene .sc-smoke circle { fill: color-mix(in srgb, var(--sc-snow) 55%, transparent); opacity: 0; animation: sc-smoke 6s ease-out var(--d, 0s) infinite; }
+        .theme-scene .sc-smoke circle { fill: color-mix(in srgb, var(--sc-snow) 55%, transparent); filter: blur(3px); opacity: 0; animation: sc-smoke 6s ease-out var(--d, 0s) infinite; }
         @keyframes sc-smoke { 0% { opacity: 0; transform: translate(0, 0) scale(0.6); } 15% { opacity: 0.5; } 100% { opacity: 0; transform: translate(14px, -46px) scale(2.2); } }
         .theme-scene .sc-sparkle { fill: #fff; filter: none; opacity: 0.8; }
         .decor-hidden .theme-scene .sc-smoke circle { animation: none; }
 
+        /* pines (winter scenes): painted details */
+        .theme-scene .sc-mshade { fill: #06121c; opacity: 0.28; }
+        .theme-scene .sc-haze { fill: url(#scnHaze); }
+        .theme-scene .sc-shadow ellipse { fill: #07111b; opacity: 0.32; filter: blur(2px); }
+        .theme-scene .sc-tip ellipse { fill: #fff; opacity: 0.85; }
+        .theme-scene .sc-rim { fill: none; stroke: rgba(255, 255, 255, 0.55); stroke-width: 1.2; vector-effect: non-scaling-stroke; }
+        .theme-scene .sc-wood { fill: #2a1a12; stroke: rgba(255, 190, 120, 0.18); stroke-width: 1; vector-effect: non-scaling-stroke; }
+        .theme-scene .sc-logs { fill: none; stroke: rgba(0, 0, 0, 0.45); stroke-width: 1.4; }
+        .theme-scene .sc-roof { fill: #1d1410; }
+        .theme-scene .sc-snowroof { fill: url(#scnCap); }
+        .theme-scene .sc-door { fill: #1a0f09; }
+        .theme-scene .sc-window { fill: url(#scnWin); filter: drop-shadow(0 0 6px var(--sc-light)); }
+        .theme-scene .sc-spill { fill: url(#scnSpill); }
         .theme-scene .sc-lit  { fill: var(--sc-light); filter: drop-shadow(0 0 5px var(--sc-light)); opacity: 0.85; }
         .theme-scene .sc-pumpkin ellipse { fill: #43190a; stroke: #1c0903; stroke-width: 1.4; vector-effect: non-scaling-stroke; }
         .theme-scene .sc-pumpkin { filter: drop-shadow(0 0 3px color-mix(in srgb, var(--sc-light) 28%, transparent)); }
@@ -599,3 +612,6 @@
         html[data-theme="halloween"] .aurora-blob-4 {
             background: radial-gradient(circle, #FF7A1A 0%, transparent 70%);
         }
+
+        /* the ground gradient ends in this colour at the bottom of the scene, so the drift melts into the page with no seam */
+        .theme-scene-pines::after { background: linear-gradient(color-mix(in srgb, var(--sc-snow) 10%, #0a121a), transparent 42%); }
