@@ -150,7 +150,7 @@
         .theme-scene .sc-sun { fill: var(--sc-light); filter: drop-shadow(0 0 30px var(--sc-light)); opacity: 0.85; }
         .theme-scene .sc-rays { stroke: color-mix(in srgb, var(--sc-light) 40%, transparent); }
         .theme-scene .sc-bird path { stroke: color-mix(in srgb, var(--sc-light) 70%, transparent); }
-        .theme-scene .sc-clover > g { fill: color-mix(in srgb, var(--sc-glow) 55%, #0b2415); stroke: color-mix(in srgb, var(--sc-glow) 55%, #0b2415); }
+        .theme-scene .sc-grass { fill: none; stroke: color-mix(in srgb, var(--sc-glow) 50%, #0b2415); stroke-width: 1.3; stroke-linecap: round; vector-effect: non-scaling-stroke; opacity: 0.9; }
 
         /* Small life: windows twinkle, the cabin flickers, lanterns and hearts breathe */
         .theme-scene .sc-tw { animation: sc-twinkle 4.5s ease-in-out var(--d, 0s) infinite; }

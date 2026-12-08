@@ -172,15 +172,14 @@
     // (on phones only the right-hand 600 units are visible, so the weighting is flattened and the art anchors right)
     let sceneFlat = false;
     const edge = x => sceneFlat ? 0.85 : Math.pow(Math.abs(x - SCENE_W / 2) / (SCENE_W / 2), 1.3);
-    function ridgePath(r, base, amp, step) {
+    function ridgeFn(r, base, amp, step) {
         const p1 = r() * 6, p2 = r() * 6, p3 = r() * 6;
-        let d = 'M0 ' + SCENE_H + ' L0 ' + f1(base);
-        for (let x = 0; x <= SCENE_W + step; x += step) {
-            const y = base - amp * (0.55 * Math.sin(x / 210 + p1) + 0.3 * Math.sin(x / 95 + p2) + 0.15 * Math.sin(x / 47 + p3));
-            d += ' L' + x + ' ' + f1(y);
-        }
-        return d + ' L' + SCENE_W + ' ' + SCENE_H + ' Z';
+        const y = x => base - amp * (0.55 * Math.sin(x / 210 + p1) + 0.3 * Math.sin(x / 95 + p2) + 0.15 * Math.sin(x / 47 + p3));
+        let d = 'M0 ' + SCENE_H + ' L0 ' + f1(y(0));
+        for (let x = 0; x <= SCENE_W + step; x += step) d += ' L' + x + ' ' + f1(y(x));
+        return { path: d + ' L' + SCENE_W + ' ' + SCENE_H + ' Z', y };
     }
+    const ridgePath = (r, base, amp, step) => ridgeFn(r, base, amp, step).path;
     const ridgeY = (base, amp, p) => base; // (ridges are decorative; objects stand on a nominal baseline)
 
     const SCENES = {
@@ -276,14 +275,26 @@
         },
 
         hills(r, o) {
-            const clover = (x, y, s) => '<g transform="translate(' + f1(x) + ' ' + f1(y) + ') scale(' + s + ')"><circle cx="0" cy="-5" r="4"/><circle cx="-4.4" cy="0" r="4"/><circle cx="4.4" cy="0" r="4"/><path d="M0 0q1 7 4 12" stroke-width="1.6" fill="none"/></g>';
-            let tufts = '';
-            for (let x = 30; x < SCENE_W; x += 38 + r() * 60) if (edge(x) > 0.25) tufts += clover(x, 250 + r() * 10, 0.9 + r() * 0.9);
+            // Misty emerald hills under a rainbow, with a pot of gold at the rainbow's foot. Fine grass, no clip art.
             const bands = ['#e74c3c', '#f39c12', '#f7dc6f', '#58d68d', '#5dade2', '#8e7cc3'];
             const rainbow = bands.map((c, i) => { const R = 215 - i * 9; return '<path d="M ' + (1330 - R) + ' 262 A ' + R + ' ' + R + ' 0 0 1 ' + (1330 + R) + ' 262" fill="none" stroke="' + c + '" stroke-width="8"/>'; }).join('');
-            const pot = '<g class="sc-near"><path d="M1118 262c-3-16 3-27 20-27s23 11 20 27z"/><rect x="1112" y="232" width="52" height="6" rx="3"/></g><g class="sc-lit sc-pulse"><circle cx="1128" cy="230" r="5"/><circle cx="1139" cy="227" r="5"/><circle cx="1150" cy="230" r="5"/></g>';
-            const potAt = '<g transform="translate(250 0)">' + pot + '</g>';
-            return '<g class="sc-rainbow" opacity=".16">' + rainbow + '</g><path class="sc-far" d="' + ridgePath(r, 214, 26, 20) + '"/><path class="sc-far2" d="' + ridgePath(r, 238, 20, 20) + '"/><path class="sc-near" d="' + ridgePath(r, 256, 12, 20) + '"/><g class="sc-clover">' + tufts + '</g>' + potAt;
+            const far = ridgeFn(r, 214, 26, 20), mid = ridgeFn(r, 238, 20, 20), near = ridgeFn(r, 256, 12, 20);
+            let grass = '';
+            for (let x = 14; x < SCENE_W; x += 20 + r() * 26) {
+                if (edge(x) < 0.12 && r() > 0.4) continue;
+                const y = near.y(x) + 1, n = 3 + Math.floor(r() * 3);
+                for (let i = 0; i < n; i++) {
+                    const h = 9 + r() * 14, lean = (i - (n - 1) / 2) * (3 + r() * 3) + (r() - 0.5) * 3;
+                    grass += 'M' + f1(x + i * 1.6) + ' ' + f1(y) + ' q' + f1(lean * 0.3) + ' -' + f1(h * 0.6) + ' ' + f1(lean) + ' -' + f1(h);
+                }
+            }
+            let motes = '';
+            for (let i = 0; i < 22; i++) motes += '<circle class="sc-tw" style="--d:' + f1(r() * 6) + 's" cx="' + f1(380 + r() * 1100) + '" cy="' + f1(150 + r() * 100) + '" r="' + f1(1 + r() * 1.3) + '"/>';
+            const potX = 1100;
+            const pot = '<g class="sc-near"><path d="M' + (potX - 20) + ' 262c-3-16 3-27 20-27s23 11 20 27z"/><rect x="' + (potX - 26) + '" y="232" width="52" height="6" rx="3"/></g>' +
+                '<g class="sc-lit sc-pulse"><circle cx="' + (potX - 10) + '" cy="230" r="5"/><circle cx="' + (potX + 1) + '" cy="227" r="5"/><circle cx="' + (potX + 12) + '" cy="230" r="5"/></g>' ;
+            return '<g class="sc-rainbow" opacity=".16">' + rainbow + '</g><path class="sc-far" d="' + far.path + '"/><path class="sc-far2" d="' + mid.path + '"/><g class="sc-lit sc-sparkle">' + motes + '</g>' +
+                '<path class="sc-near" d="' + near.path + '"/><path class="sc-grass" d="' + grass + '"/>' + pot;
         },
 
         sunrise(r, o) {
@@ -444,7 +455,6 @@
         },
         {
             id: 'mhmonth',
-            scene: { type: 'sunrise', glow: '#7ED957', far: '#15290f', far2: '#0f1e0a', near: '#091407', light: '#FFE58A' },
             name: 'Mental Health Awareness Month',
             priority: 5,
             // Light touch for a whole month: the green awareness ribbon, no ambient motion
