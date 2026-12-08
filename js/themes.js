@@ -277,6 +277,87 @@
                 '<circle class="sc-glowhalo" cx="' + (cx - 14) + '" cy="' + (cy - 20) + '" r="34"/>' +
                 '<rect class="sc-window sc-flicker" x="' + (cx - 28) + '" y="' + (cy - 31) + '" width="26" height="21" rx="2"/><path class="sc-mullion" d="M' + (cx - 15) + ' ' + (cy - 31) + 'v21M' + (cx - 28) + ' ' + (cy - 20.5) + 'h26"/>' +
                 '<g class="sc-smoke"><circle cx="' + (cx + 26) + '" cy="' + (cy - 84) + '" r="6"/><circle cx="' + (cx + 26) + '" cy="' + (cy - 84) + '" r="6" style="--d:2s"/><circle cx="' + (cx + 26) + '" cy="' + (cy - 84) + '" r="6" style="--d:4s"/></g></g>';
+
+            // ----- Christmas dressing (holidays only): lit cottages, string lights, wreaths, decorated trees -----
+            const xm = o.xmas || null;
+            const bc = i => xm.bulbs[i % xm.bulbs.length];
+            const bulb = (x, y, i, big) => '<circle class="sc-pulse" style="--d:' + f1((i * 0.37) % 2.6) + 's" cx="' + f1(x) + '" cy="' + f1(y) + '" r="' + (big ? 2.4 : 1.9) + '" fill="' + bc(i) + '"/>' +
+                '<circle cx="' + f1(x) + '" cy="' + f1(y) + '" r="' + (big ? 6 : 4.8) + '" fill="' + bc(i) + '" opacity=".22"/>';
+            const line = (A, B, n, sag, off) => {
+                let out = '';
+                for (let k = 0; k <= n; k++) {
+                    const t = k / n;
+                    out += bulb(lerp(A[0], B[0], t), lerp(A[1], B[1], t) + off + Math.sin(t * Math.PI) * sag * (k % 2 ? 1 : 0.6), k);
+                }
+                return out;
+            };
+            const star = (x, y, R) => {
+                let d = '';
+                for (let k = 0; k < 10; k++) {
+                    const a = -Math.PI / 2 + k * Math.PI / 5, rr = k % 2 ? R * 0.45 : R;
+                    d += (k ? 'L' : 'M') + pt(x + Math.cos(a) * rr, y + Math.sin(a) * rr);
+                }
+                return '<circle cx="' + f1(x) + '" cy="' + f1(y) + '" r="' + f1(R * 2.2) + '" fill="' + xm.gold + '" opacity=".14"/><path class="sc-pulse" d="' + d + 'Z" fill="' + xm.gold + '" stroke="#fff1c4" stroke-width=".8" stroke-linejoin="round"/>';
+            };
+            const wreath = (x, y, R) =>
+                '<circle cx="' + f1(x) + '" cy="' + f1(y) + '" r="' + f1(R) + '" fill="none" stroke="' + xm.green + '" stroke-width="' + f1(R * 0.62) + '"/>' +
+                '<circle cx="' + f1(x) + '" cy="' + f1(y) + '" r="' + f1(R) + '" fill="none" stroke="#0f4a29" stroke-width="' + f1(R * 0.18) + '" stroke-dasharray="1.4 2.2" opacity=".7"/>' +
+                '<circle cx="' + f1(x - R * 0.7) + '" cy="' + f1(y - R * 0.5) + '" r="' + f1(R * 0.2) + '" fill="' + xm.red + '"/><circle cx="' + f1(x + R * 0.6) + '" cy="' + f1(y - R * 0.6) + '" r="' + f1(R * 0.2) + '" fill="' + xm.red + '"/>' +
+                '<path d="M' + pt(x, y + R) + ' l' + f1(-R * 0.6) + ' ' + f1(R * 0.5) + ' l' + f1(R * 0.35) + ' ' + f1(-R * 0.1) + ' l' + f1(R * 0.25) + ' ' + f1(R * 0.18) + ' l' + f1(R * 0.25) + ' ' + f1(-R * 0.18) + ' l' + f1(R * 0.35) + ' ' + f1(R * 0.1) + ' z" fill="' + xm.red + '"/>' +
+                '<path d="M' + pt(x - R * 0.35, y + R * 0.78) + ' q' + f1(R * 0.35) + ' ' + f1(-R * 0.3) + ' ' + f1(R * 0.7) + ' 0 q' + f1(-R * 0.35) + ' ' + f1(R * 0.3) + ' ' + f1(-R * 0.7) + ' 0z" fill="' + xm.red + '"/>';
+            // A cottage in local coordinates (ground line at y=0), scaled; lit window, wreathed door, eave lights
+            const house = (hx, hy, sc, o2) => {
+                const roof = 'M-56 -38 L0 -76 L56 -38 Z';
+                const roofSnow = 'M-60 -37 Q-28 -58 0 -82 Q28 -58 60 -37 q-6 7 -14 2 q-6 6 -13 0 q-7 7 -14 1 q-6 5 -12 0 q-7 6 -14 1 q-6 6 -12 0 q-5 5 -10 1 Z';
+                let logs = '';
+                for (let k = 1; k < 5; k++) logs += 'M-42 ' + (-42 + k * 8) + ' h84 ';
+                const edgeL = line([-54, -38.5], [-1, -75.5], 7, 1.2, 4), edgeR = line([1, -75.5], [54, -38.5], 7, 1.2, 4);
+                let drops = '';
+                for (let k = 0; k < 11; k++) {
+                    const x = -50 + k * 10, L = k % 2 ? 7 : 11;
+                    drops += '<path d="M' + x + ' -36 v' + L + '" stroke="#16130f" stroke-width=".7" fill="none" opacity=".6"/>' + bulb(x, -36 + L, k + 3);
+                }
+                return '<g transform="translate(' + f1(hx) + ' ' + f1(hy) + ') scale(' + sc + ')">' +
+                    '<ellipse class="sc-spill" cx="0" cy="3" rx="86" ry="15"/>' +
+                    '<rect class="sc-wood" x="-42" y="-42" width="84" height="44" rx="2"/><path class="sc-logs" d="' + logs + '"/>' +
+                    '<path class="sc-roof" d="' + roof + '"/><path class="sc-snowroof" d="' + roofSnow + '"/>' +
+                    '<rect class="sc-wood" x="' + (o2.chim || 20) + '" y="-78" width="12" height="28"/><path class="sc-snowroof" d="M' + ((o2.chim || 20) - 3) + ' -78q9-9 18 0q-9 3-18 0z"/>' +
+                    '<rect class="sc-door" x="18" y="-26" width="16" height="28" rx="2"/>' + wreath(26, -15, 5.6) +
+                    '<circle class="sc-glowhalo" cx="-14" cy="-20" r="34"/>' +
+                    '<rect class="sc-window sc-flicker" x="-28" y="-31" width="26" height="21" rx="2"/><path class="sc-mullion" d="M-15 -31v21M-28 -20.5h26"/>' +
+                    '<path d="M-31 -9 q17 9 34 0" fill="none" stroke="' + xm.green + '" stroke-width="2.6" stroke-linecap="round"/>' +
+                    bulb(-22, -4.6, 1, true) + bulb(-14.5, -2.6, 2, true) + bulb(-6, -3.4, 3, true) +
+                    edgeL + edgeR + drops +
+                    (o2.smoke ? '<g class="sc-smoke"><circle cx="26" cy="-84" r="6"/><circle cx="26" cy="-84" r="6" style="--d:2s"/><circle cx="26" cy="-84" r="6" style="--d:4s"/></g>' : '') +
+                    '</g>';
+            };
+            // A fully decorated tree: garland swags, baubles, fairy lights and a glowing star
+            const xtree = (x, b, h) => {
+                const n = 5, step = h / (n - 1.2), w = h * 0.38;
+                let body = '', snow = '', swag = '', orn = '';
+                for (let i = 0; i < n; i++) {
+                    const apex = b - h + i * step * 0.7, H = step * 1.38, bot = apex + H;
+                    const hw = w * (0.3 + 0.7 * (i + 1) / n);
+                    body += 'M' + pt(x, apex) + ' Q' + pt(x + hw * 0.3, apex + H * 0.5) + ' ' + pt(x + hw, bot) + ' Q' + pt(x + hw * 0.55, bot - H * 0.03) + ' ' + pt(x, bot - H * 0.14) + ' Q' + pt(x - hw * 0.55, bot - H * 0.03) + ' ' + pt(x - hw, bot) + ' Q' + pt(x - hw * 0.3, apex + H * 0.5) + ' ' + pt(x, apex) + ' Z ';
+                    const s2 = 0.34;
+                    snow += 'M' + pt(x, apex) + ' Q' + pt(x + hw * 0.1, apex + H * 0.2) + ' ' + pt(x + hw * 0.34, apex + H * s2) + ' Q' + pt(x + hw * 0.1, apex + H * (s2 - 0.06)) + ' ' + pt(x, apex + H * (s2 + 0.04)) + ' Q' + pt(x - hw * 0.1, apex + H * (s2 - 0.06)) + ' ' + pt(x - hw * 0.34, apex + H * s2) + ' Q' + pt(x - hw * 0.1, apex + H * 0.2) + ' ' + pt(x, apex) + ' Z ';
+                    // garland: a sagging gold swag across the tier, with a bauble where it dips
+                    const gy = apex + H * 0.62, gw = hw * 0.78;
+                    swag += 'M' + pt(x - gw, gy + H * 0.1) + ' Q' + pt(x, gy + H * 0.34) + ' ' + pt(x + gw, gy + H * 0.1) + ' ';
+                    for (let k = 0; k < 3; k++) {
+                        const t = (k + 0.7) / 3.4, bx = x - gw + 2 * gw * t, by = gy + H * 0.1 + Math.sin(t * Math.PI) * H * 0.12 + H * 0.02;
+                        orn += '<circle cx="' + f1(bx) + '" cy="' + f1(by + 3) + '" r="' + f1(Math.max(2.1, h * 0.022)) + '" fill="' + bc(i * 3 + k) + '"/><circle cx="' + f1(bx - 0.7) + '" cy="' + f1(by + 2.3) + '" r=".8" fill="#fff" opacity=".7"/>';
+                    }
+                    orn += bulb(x - hw * 0.5, bot - H * 0.2, i * 2, false) + bulb(x + hw * 0.52, bot - H * 0.17, i * 2 + 1, false);
+                }
+                return '<g><g class="sc-shadow"><ellipse cx="' + f1(x + 6) + '" cy="' + f1(b + 3) + '" rx="' + f1(h * 0.4) + '" ry="5"/></g>' +
+                    '<path fill="url(#scnXtree)" d="' + body + 'M' + pt(x - 4, b + 2) + ' h8 v-' + f1(h * 0.08) + ' h-8 Z"/><path fill="url(#scnCap)" d="' + snow + '"/>' +
+                    '<path class="sc-garland" d="' + swag + '" stroke="' + xm.gold + '"/>' + orn + star(x, b - h - 2, Math.max(7, h * 0.07)) + '</g>';
+            };
+            let xtrees = '', wlights = '';
+            if (xm) {
+                xtrees = xtree(1290, ground.y(1290) + 3, 122) + xtree(396, ground.y(396) + 3, 100) + xtree(1432, ground.y(1432) + 3, 84);
+            }
             let spark = '';
             for (let i = 0; i < 30; i++) spark += '<circle class="sc-tw" style="--d:' + f1(r() * 6) + 's" cx="' + f1(r() * SCENE_W) + '" cy="' + f1(252 + r() * 26) + '" r="' + f1(0.8 + r() * 1.1) + '"/>';
 
@@ -289,9 +370,15 @@
                 '<linearGradient id="scnPineFar" x1="0" y1="0" x2="1" y2="0"><stop offset="0" style="stop-color: color-mix(in srgb, var(--sc-snow) 22%, var(--sc-far2))"/><stop offset="1" style="stop-color: color-mix(in srgb, var(--sc-snow) 8%, var(--sc-far2))"/></linearGradient>' +
                 '<linearGradient id="scnHill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color: color-mix(in srgb, var(--sc-snow) 70%, #5d7388)"/><stop offset="1" style="stop-color: color-mix(in srgb, var(--sc-snow) 22%, #0e1822)"/></linearGradient>' +
                 '<linearGradient id="scnGround" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color: color-mix(in srgb, var(--sc-snow) 90%, #8fa6ba)"/><stop offset=".45" style="stop-color: color-mix(in srgb, var(--sc-snow) 44%, #243445)"/><stop offset="1" style="stop-color: color-mix(in srgb, var(--sc-snow) 10%, #0a121a)"/></linearGradient>' +
+                '<linearGradient id="scnXtree" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2f8f55"/><stop offset=".55" stop-color="#1d6b3d"/><stop offset="1" stop-color="#0f3d24"/></linearGradient>' +
                 '<radialGradient id="scnSpill"><stop offset="0" style="stop-color: var(--sc-light); stop-opacity: .5"/><stop offset="1" style="stop-color: var(--sc-light); stop-opacity: 0"/></radialGradient>' +
                 '<linearGradient id="scnWin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color: #fff1c4"/><stop offset="1" style="stop-color: var(--sc-light)"/></linearGradient>' +
                 '</defs>';
+
+            const village = xm
+                ? '<g data-px=".06">' + house(318, hill.y(318) + 4, 0.72, { chim: -34, smoke: true }) + house(1392, hill.y(1392) + 4, 0.66, { smoke: false }) + house(470, hill.y(470) + 4, 0.5, { chim: 22 }) + '</g>'
+                : '';
+            const home = xm ? '<g data-px=".05">' + house(cx, cy, 1, { smoke: true }) + '</g>' : cabin;
 
             return defs +
                 '<g data-px=".12"><path class="sc-mtn" fill="url(#scnMtnFar)" d="' + mtnFar.body + '"/><path fill="url(#scnCap)" opacity=".8" d="' + mtnFar.caps + '"/><path class="sc-mshade" d="' + mtnFar.shade + '"/></g>' +
@@ -299,9 +386,9 @@
                 '<rect class="sc-haze" x="0" y="170" width="1600" height="100"/>' +
                 '<g data-px=".05"><path fill="url(#scnPineFar)" opacity=".9" d="' + farF.bd + '"/><path fill="url(#scnCap)" opacity=".55" d="' + farF.sn + '"/></g>' +
                 '<path fill="url(#scnHill)" d="' + hill.d + '"/>' +
-                cabin +
+                village + home +
                 '<g data-px=".02"><g class="sc-shadow">' + nearF.sh + '</g><path fill="url(#scnPine)" d="' + nearF.bd + '"/><path fill="url(#scnCap)" d="' + nearF.sn + '"/><g class="sc-tip">' + nearF.tp + '</g></g>' +
-                '<path fill="url(#scnGround)" d="' + ground.d + '"/><path class="sc-rim" d="' + ground.d.replace(/ L1600 280 L0 280 Z$/, '') + '"/><g class="sc-lit sc-sparkle">' + spark + '</g>';
+                '<path fill="url(#scnGround)" d="' + ground.d + '"/><g data-px=".02">' + xtrees + wlights + '</g><path class="sc-rim" d="' + ground.d.replace(/ L1600 280 L0 280 Z$/, '') + '"/><g class="sc-lit sc-sparkle">' + spark + '</g>';
         },
 
         haunt(r, o) {
@@ -459,7 +546,7 @@
         },
         {
             id: 'holidays',
-            scene: { type: 'pines', glow: '#F5C451', far: '#18303a', far2: '#0c2418', near: '#07140c', light: '#FFC857', snow: '#E8F2F8' },
+            scene: { type: 'pines', glow: '#F5C451', far: '#18303a', far2: '#0c2418', near: '#07140c', light: '#FFC857', snow: '#E8F2F8', xmas: { bulbs: ['#FF4B4B', '#FFC857', '#4FD08A', '#5AB8FF'], red: '#E5383B', green: '#2E9E5B', gold: '#FFC857' } },
             name: 'Winter holidays',
             priority: 10,
             skin: 'full',

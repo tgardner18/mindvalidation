@@ -122,7 +122,7 @@
             animation: scene-rise 1.8s cubic-bezier(0.16, 1, 0.3, 1) 0.2s forwards;
         }
         @keyframes scene-dawn { to { opacity: 1; } }
-        @keyframes scene-rise { to { opacity: 1; transform: none; } }
+        @keyframes scene-rise { to { opacity: var(--sc-op, 1); transform: none; } }
 
         .theme-scene .sc-far  { fill: var(--sc-far);  stroke: color-mix(in srgb, var(--sc-glow) 38%, transparent); stroke-width: 1; vector-effect: non-scaling-stroke; }
         .theme-scene .sc-far2 { fill: var(--sc-far2); }
@@ -135,6 +135,9 @@
         .theme-scene .sc-hill { fill: color-mix(in srgb, var(--sc-snow) 20%, #0a1118); stroke: color-mix(in srgb, var(--sc-snow) 45%, transparent); stroke-width: 1; vector-effect: non-scaling-stroke; }
         .theme-scene .sc-ground { fill: color-mix(in srgb, var(--sc-snow) 34%, #0c141b); stroke: color-mix(in srgb, var(--sc-snow) 70%, transparent); stroke-width: 1.2; vector-effect: non-scaling-stroke; }
         .theme-scene .sc-glowhalo { fill: color-mix(in srgb, var(--sc-light) 30%, transparent); filter: blur(12px); }
+        /* snow scenes sit back as a quiet backdrop rather than a prominent element */
+        .theme-scene-pines { --sc-op: 0.62; }
+        .theme-scene .sc-garland { fill: none; stroke-width: 1.8; stroke-linecap: round; opacity: 0.9; }
         .theme-scene .sc-mullion { stroke: var(--sc-near); stroke-width: 2; }
         .theme-scene .sc-smoke circle { fill: color-mix(in srgb, var(--sc-snow) 55%, transparent); filter: blur(3px); opacity: 0; animation: sc-smoke 6s ease-out var(--d, 0s) infinite; }
         @keyframes sc-smoke { 0% { opacity: 0; transform: translate(0, 0) scale(0.6); } 15% { opacity: 0.5; } 100% { opacity: 0; transform: translate(14px, -46px) scale(2.2); } }
@@ -578,7 +581,8 @@
         @media (prefers-reduced-motion: reduce) {
             .theme-layer,
             .theme-toggle { display: none; }
-            .theme-scene::before, .theme-scene::after, .theme-scene svg, .theme-greeting { animation: none; opacity: 1; transform: none; }
+            .theme-scene::before, .theme-scene::after, .theme-greeting { animation: none; opacity: 1; transform: none; }
+            .theme-scene svg { animation: none; opacity: var(--sc-op, 1); transform: none; }
             .theme-scene .sc-tw, .theme-scene .sc-pulse, .theme-scene .sc-flicker, .theme-scene .sc-smoke circle { animation: none; }
             /* the fairy-light curtain stays, as a still accent */
             .theme-fairy i { animation: none; }
