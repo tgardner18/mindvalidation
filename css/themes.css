@@ -220,6 +220,15 @@
             .theme-scene::after { display: none; }
         }
 
+        /* Desktop: keep the first screen tall enough that the "Getting started" card starts below the horizon,
+           so it never covers the treeline, cabin and ground */
+        @media (min-width: 769px) {
+            .has-scene .hero-section .hero-content {
+                min-height: calc(100vh - 16px);
+                min-height: calc(100svh - 16px);
+            }
+        }
+
         /* The hero cards sit on the scene, so they get a firmer glass to keep their text clear of it */
         .has-scene .hero-path {
             background: rgba(14, 12, 20, 0.8);
