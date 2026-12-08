@@ -262,6 +262,8 @@
             const farF = forest(240, 44, 82, 24, false, x => hill.y(x) + 2);
             const nearF = forest(268, 92, 176, 70, true, x => ground.y(x) + 3);
 
+            // chimney smoke: a slow, widening column of soft puffs that drifts on the breeze
+            const smokeAt = (x, y) => { let c = ''; for (let k = 0; k < 7; k++) c += '<circle cx="' + x + '" cy="' + y + '" r="' + (6 + (k % 3)) + '" style="--d:' + f1(k * 1.15) + 's"/>'; return '<g class="sc-smoke">' + c + '</g>'; };
             // ----- cabin -----
             const cx = 1196, cy = hill.y(1196) + 4;
             let logs = '';
@@ -276,7 +278,7 @@
                 '<rect class="sc-door" x="' + (cx + 18) + '" y="' + (cy - 26) + '" width="16" height="28" rx="2"/>' +
                 '<circle class="sc-glowhalo" cx="' + (cx - 14) + '" cy="' + (cy - 20) + '" r="34"/>' +
                 '<rect class="sc-window sc-flicker" x="' + (cx - 28) + '" y="' + (cy - 31) + '" width="26" height="21" rx="2"/><path class="sc-mullion" d="M' + (cx - 15) + ' ' + (cy - 31) + 'v21M' + (cx - 28) + ' ' + (cy - 20.5) + 'h26"/>' +
-                '<g class="sc-smoke"><circle cx="' + (cx + 26) + '" cy="' + (cy - 84) + '" r="6"/><circle cx="' + (cx + 26) + '" cy="' + (cy - 84) + '" r="6" style="--d:2s"/><circle cx="' + (cx + 26) + '" cy="' + (cy - 84) + '" r="6" style="--d:4s"/></g></g>';
+                smokeAt(cx + 26, cy - 84) + '</g>';
 
             // ----- Christmas dressing (holidays only): lit cottages, string lights, wreaths, decorated trees -----
             const xm = o.xmas || null;
@@ -328,7 +330,7 @@
                     '<path d="M-31 -9 q17 9 34 0" fill="none" stroke="' + xm.green + '" stroke-width="2.6" stroke-linecap="round"/>' +
                     bulb(-22, -4.6, 1, true) + bulb(-14.5, -2.6, 2, true) + bulb(-6, -3.4, 3, true) +
                     edgeL + edgeR + drops +
-                    (o2.smoke ? '<g class="sc-smoke"><circle cx="26" cy="-84" r="6"/><circle cx="26" cy="-84" r="6" style="--d:2s"/><circle cx="26" cy="-84" r="6" style="--d:4s"/></g>' : '') +
+                    (o2.smoke ? smokeAt((o2.chim || 20) + 6, -84) : '') +
                     '</g>';
             };
             // A fully decorated tree: garland swags, baubles, fairy lights and a glowing star
@@ -376,7 +378,7 @@
                 '</defs>';
 
             const village = xm
-                ? '<g data-px=".06">' + house(318, hill.y(318) + 4, 0.72, { chim: -34, smoke: true }) + house(1392, hill.y(1392) + 4, 0.66, { smoke: false }) + house(470, hill.y(470) + 4, 0.5, { chim: 22 }) + '</g>'
+                ? '<g data-px=".06">' + house(318, hill.y(318) + 4, 0.72, { chim: -34, smoke: true }) + house(1392, hill.y(1392) + 4, 0.66, { smoke: true }) + house(470, hill.y(470) + 4, 0.5, { chim: 22, smoke: true }) + '</g>'
                 : '';
             const home = xm ? '<g data-px=".05">' + house(cx, cy, 1, { smoke: true }) + '</g>' : cabin;
 
