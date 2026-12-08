@@ -288,7 +288,7 @@
             for (let k = 1; k < 5; k++) logs += 'M' + (cx - 42) + ' ' + f1(cy - 42 + k * 8) + ' h84 ';
             const roof = 'M' + (cx - 56) + ' ' + (cy - 38) + ' L' + cx + ' ' + (cy - 76) + ' L' + (cx + 56) + ' ' + (cy - 38) + ' Z';
             const roofSnow = 'M' + (cx - 60) + ' ' + (cy - 37) + ' Q' + (cx - 28) + ' ' + (cy - 58) + ' ' + cx + ' ' + (cy - 82) + ' Q' + (cx + 28) + ' ' + (cy - 58) + ' ' + (cx + 60) + ' ' + (cy - 37) + ' q-6 7 -14 2 q-6 6 -13 0 q-7 7 -14 1 q-6 5 -12 0 q-7 6 -14 1 q-6 6 -12 0 q-5 5 -10 1 Z';
-            const cabin = '<g data-px=".05">' +
+            const cabin = '<g>' +
                 '<ellipse class="sc-spill" cx="' + cx + '" cy="' + (cy + 3) + '" rx="86" ry="15"/>' +
                 '<rect class="sc-wood" x="' + (cx - 42) + '" y="' + (cy - 42) + '" width="84" height="44" rx="2"/><path class="sc-logs" d="' + logs + '"/>' +
                 '<path class="sc-roof" d="' + roof + '"/><path class="sc-snowroof" d="' + roofSnow + '"/>' +
@@ -396,19 +396,19 @@
                 '</defs>';
 
             const village = xm
-                ? '<g data-px=".06">' + house(318, hill.y(318) + 4, 0.72, { chim: -34, smoke: true }) + house(1392, hill.y(1392) + 4, 0.66, { smoke: true }) + house(470, hill.y(470) + 4, 0.5, { chim: 22, smoke: true }) + '</g>'
+                ? '<g>' + house(318, hill.y(318) + 4, 0.72, { chim: -34, smoke: true }) + house(1392, hill.y(1392) + 4, 0.66, { smoke: true }) + house(470, hill.y(470) + 4, 0.5, { chim: 22, smoke: true }) + '</g>'
                 : '';
-            const home = xm ? '<g data-px=".05">' + house(cx, cy, 1, { smoke: true }) + '</g>' : cabin;
+            const home = xm ? '<g>' + house(cx, cy, 1, { smoke: true }) + '</g>' : cabin;
 
             return defs +
-                '<g data-px=".12"><path class="sc-mtn" fill="url(#scnMtnFar)" d="' + mtnFar.body + '"/><path fill="url(#scnCap)" opacity=".8" d="' + mtnFar.caps + '"/><path class="sc-mshade" d="' + mtnFar.shade + '"/></g>' +
-                '<g data-px=".08"><path class="sc-mtn" fill="url(#scnMtnNear)" d="' + mtnNear.body + '"/><path fill="url(#scnCap)" d="' + mtnNear.caps + '"/><path class="sc-mshade" d="' + mtnNear.shade + '"/></g>' +
+                '<g><path class="sc-mtn" fill="url(#scnMtnFar)" d="' + mtnFar.body + '"/><path fill="url(#scnCap)" opacity=".8" d="' + mtnFar.caps + '"/><path class="sc-mshade" d="' + mtnFar.shade + '"/></g>' +
+                '<g><path class="sc-mtn" fill="url(#scnMtnNear)" d="' + mtnNear.body + '"/><path fill="url(#scnCap)" d="' + mtnNear.caps + '"/><path class="sc-mshade" d="' + mtnNear.shade + '"/></g>' +
                 '<rect class="sc-haze" x="0" y="170" width="1600" height="100"/>' +
-                '<g data-px=".05"><path fill="url(#scnPineFar)" opacity=".9" d="' + farF.bd + '"/><path fill="url(#scnCap)" opacity=".55" d="' + farF.sn + '"/></g>' +
+                '<g><path fill="url(#scnPineFar)" opacity=".9" d="' + farF.bd + '"/><path fill="url(#scnCap)" opacity=".55" d="' + farF.sn + '"/></g>' +
                 '<path fill="url(#scnHill)" d="' + hill.d + '"/>' +
                 village + home +
-                '<g data-px=".02"><g class="sc-shadow">' + nearF.sh + '</g><path fill="url(#scnPine)" d="' + nearF.bd + '"/><path fill="url(#scnCap)" d="' + nearF.sn + '"/><g class="sc-tip">' + nearF.tp + '</g></g>' +
-                '<path fill="url(#scnGround)" d="' + ground.d + '"/><g data-px=".02">' + xtrees + wlights + '</g><path class="sc-rim" d="' + ground.d.replace(/ L1600 280 L0 280 Z$/, '') + '"/><g class="sc-lit sc-sparkle">' + spark + '</g>';
+                '<g><g class="sc-shadow">' + nearF.sh + '</g><path fill="url(#scnPine)" d="' + nearF.bd + '"/><path fill="url(#scnCap)" d="' + nearF.sn + '"/><g class="sc-tip">' + nearF.tp + '</g></g>' +
+                '<path fill="url(#scnGround)" d="' + ground.d + '"/><g>' + xtrees + wlights + '</g><path class="sc-rim" d="' + ground.d.replace(/ L1600 280 L0 280 Z$/, '') + '"/><g class="sc-lit sc-sparkle">' + spark + '</g>';
         },
 
         haunt(r, o) {
@@ -472,20 +472,25 @@
                 lg('hnHouse', [[0, mx('var(--sc-glow)', 'var(--sc-near)', 14)], [1, 'var(--sc-near)']]) +
                 lg('hnGnd', [[0, mx('var(--sc-glow)', 'var(--sc-near)', 12)], [1, 'var(--sc-near)']]) +
                 lg('hnMist', [[0, 'var(--sc-glow)', 0], [0.55, 'var(--sc-glow)', 0.2], [1, 'var(--sc-glow)', 0]]) +
-                rg('hnMoon', [[0, '#fffbe8'], [0.7, 'var(--sc-moon)'], [1, mx('var(--sc-moon)', '#a58a4a', 70)]], ' cx=".38" cy=".35" r=".75"') +
+                rg('hnMoon', [[0, '#fffdf0'], [0.55, 'var(--sc-moon)'], [1, mx('var(--sc-moon)', '#8a7440', 62)]], ' cx=".36" cy=".32" r=".8"') +
+                rg('hnShade', [[0.55, '#000', 0], [1, '#1a1306', 0.38]], ' cx=".36" cy=".32" r=".85"') +
                 rg('hnHalo', [[0, 'var(--sc-moon)', 0.34], [0.5, 'var(--sc-moon)', 0.1], [1, 'var(--sc-moon)', 0]]) +
                 rg('hnPump', [[0, '#ffa23a'], [0.55, '#d4560c'], [1, '#6b2406']], ' cx=".38" cy=".3" r=".85"') +
                 '</defs>';
 
             return defs +
-                '<g data-px=".14"><circle style="fill:url(#hnHalo)" cx="1290" cy="96" r="170"/><circle style="fill:url(#hnMoon)" cx="1290" cy="96" r="38"/>' +
-                '<g class="sc-crater"><circle cx="1277" cy="86" r="7"/><circle cx="1303" cy="108" r="5"/><circle cx="1297" cy="80" r="3.5"/></g>' +
-                '<g class="sc-cloud"><ellipse cx="1260" cy="104" rx="120" ry="5"/><ellipse cx="1350" cy="82" rx="90" ry="4"/><ellipse cx="1180" cy="70" rx="70" ry="3.5"/></g></g>' +
-                '<g data-px=".09"><path style="fill:url(#hnFar)" d="' + far.d + '"/></g>' +
-                '<g data-px=".06"><path style="fill:url(#hnMid)" d="' + mid.d + '"/>' + house + '<path class="sc-fence" d="' + fence + '"/></g>' +
-                '<g class="sc-near-stroke" data-px=".04" fill="none" stroke-linecap="round">' + tree + '</g>' +
+                '<g><circle style="fill:url(#hnHalo)" cx="1290" cy="100" r="190"/>' +
+                '<circle cx="1290" cy="100" r="62" fill="var(--sc-moon)" opacity=".16" style="filter:blur(10px)"/>' +
+                '<circle style="fill:url(#hnMoon)" cx="1290" cy="100" r="46"/>' +
+                '<g class="sc-maria" style="filter:blur(2.4px)"><ellipse cx="1274" cy="90" rx="13" ry="9"/><ellipse cx="1302" cy="84" rx="9" ry="7"/><ellipse cx="1296" cy="112" rx="14" ry="8"/><ellipse cx="1272" cy="116" rx="7" ry="5"/><ellipse cx="1312" cy="102" rx="5" ry="4"/></g>' +
+                '<g class="sc-craters"><circle cx="1262" cy="104" r="4.5"/><circle cx="1308" cy="124" r="3.4"/><circle cx="1284" cy="72" r="3"/><circle cx="1318" cy="86" r="2.6"/></g>' +
+                '<circle style="fill:url(#hnShade)" cx="1290" cy="100" r="46"/>' +
+                '<g class="sc-mist sc-mist-b" style="filter:blur(3px)"><path class="sc-wisp" d="M1180 112q40-9 82-3q34-9 70 1q40-3 70 6q-60 6-122 4q-60 4-100-8z"/><path class="sc-wisp" style="opacity:.5" d="M1240 80q30-6 62-1q30-6 56 2q-40 6-118 -1z"/></g></g>' +
+                '<g><path style="fill:url(#hnFar)" d="' + far.d + '"/></g>' +
+                '<g><path style="fill:url(#hnMid)" d="' + mid.d + '"/>' + house + '<path class="sc-fence" d="' + fence + '"/></g>' +
+                '<g class="sc-near-stroke" fill="none" stroke-linecap="round">' + tree + '</g>' +
                 '<rect class="sc-mist" x="-120" y="226" width="1840" height="46" style="fill:url(#hnMist)"/>' +
-                '<g data-px=".02"><path style="fill:url(#hnGnd)" d="' + gnd.d + '"/><path class="sc-stones" d="' + stones + '"/>' + pumpkins + '</g>' +
+                '<g><path style="fill:url(#hnGnd)" d="' + gnd.d + '"/><path class="sc-stones" d="' + stones + '"/>' + pumpkins + '</g>' +
                 '<rect class="sc-mist sc-mist-b" x="-120" y="248" width="1840" height="34" style="fill:url(#hnMist)"/>';
         },
 
@@ -526,10 +531,10 @@
                 '</defs>';
             return defs +
                 '<ellipse style="fill:url(#skGlow)" cx="800" cy="285" rx="760" ry="90"/>' +
-                '<g data-px=".1"><path style="fill:url(#skFar)" d="' + far.d + '"/>' + city(262, 60, 150, 14, 30, 'skFar', { rim: 0.2 }) + '</g>' +
+                '<g><path style="fill:url(#skFar)" d="' + far.d + '"/>' + city(262, 60, 150, 14, 30, 'skFar', { rim: 0.2 }) + '</g>' +
                 '<rect x="0" y="150" width="1600" height="130" style="fill:url(#skHaze)"/>' +
-                '<g data-px=".06">' + city(268, 50, 128, 24, 46, 'skMid', { rim: 0.35, lit: true }) + landmark + '</g>' +
-                '<g data-px=".03">' + city(276, 46, 150, 30, 62, 'skNear', { rim: 0.5, lit: true, detail: true }) + '</g>';
+                '<g>' + city(268, 50, 128, 24, 46, 'skMid', { rim: 0.35, lit: true }) + landmark + '</g>' +
+                '<g>' + city(276, 46, 150, 30, 62, 'skNear', { rim: 0.5, lit: true, detail: true }) + '</g>';
         },
 
         hills(r, o) {
@@ -574,11 +579,11 @@
                 rg('hlGold', [[0, 'var(--sc-light)', 0.4], [1, 'var(--sc-light)', 0]]) +
                 '</defs>';
             return defs +
-                '<g class="sc-rainbow" data-px=".13" opacity=".2" style="filter:blur(1.2px)">' + rainbow + '</g>' +
-                '<g data-px=".1"><path style="fill:url(#hlFar)" d="' + far.d + '"/></g>' +
+                '<g class="sc-rainbow" opacity=".2" style="filter:blur(1.2px)">' + rainbow + '</g>' +
+                '<g><path style="fill:url(#hlFar)" d="' + far.d + '"/></g>' +
                 '<rect class="sc-mist" x="-120" y="204" width="1840" height="50" style="fill:url(#hlMist)"/>' +
-                '<g data-px=".07"><path style="fill:url(#hlMid)" d="' + mid.d + '"/>' + blobTrees(mid, 40, 1600, 62, 9, 16, 'hlTreeFar') + cottage + '</g>' +
-                '<g data-px=".04"><path style="fill:url(#hlNear)" d="' + near.d + '"/><path class="sc-rimline" style="opacity:.28" d="' + near.top + '"/>' + blobTrees(near, 20, 1600, 130, 14, 24, 'hlTree') + '</g>' +
+                '<g><path style="fill:url(#hlMid)" d="' + mid.d + '"/>' + blobTrees(mid, 40, 1600, 62, 9, 16, 'hlTreeFar') + cottage + '</g>' +
+                '<g><path style="fill:url(#hlNear)" d="' + near.d + '"/><path class="sc-rimline" style="opacity:.28" d="' + near.top + '"/>' + blobTrees(near, 20, 1600, 130, 14, 24, 'hlTree') + '</g>' +
                 '<g class="sc-lit sc-sparkle">' + motes + '</g>' + pot;
         },
 
@@ -607,12 +612,12 @@
                 rg('srSun', [[0, '#fffbe6'], [0.7, 'var(--sc-light)'], [1, mx('var(--sc-light)', '#e8a23a', 70)]]) +
                 '</defs>';
             return defs +
-                '<g data-px=".14"><circle style="fill:url(#srHalo)" cx="1290" cy="222" r="220"/><g class="sc-rays2" style="fill:url(#srRay)">' + rays + '</g><circle style="fill:url(#srSun)" cx="1290" cy="222" r="40"/></g>' +
-                '<g class="sc-bird" data-px=".12">' + bird(1170, 128, 1.1, 0) + bird(1212, 106, 0.85, 0.5) + bird(1380, 138, 0.95, 1) + bird(1120, 150, 0.7, 1.5) + '</g>' +
-                '<g data-px=".1"><path style="fill:url(#srR1)" d="' + r1.d + '"/></g>' +
+                '<g><circle style="fill:url(#srHalo)" cx="1290" cy="222" r="220"/><g class="sc-rays2" style="fill:url(#srRay)">' + rays + '</g><circle style="fill:url(#srSun)" cx="1290" cy="222" r="40"/></g>' +
+                '<g class="sc-bird">' + bird(1170, 128, 1.1, 0) + bird(1212, 106, 0.85, 0.5) + bird(1380, 138, 0.95, 1) + bird(1120, 150, 0.7, 1.5) + '</g>' +
+                '<g><path style="fill:url(#srR1)" d="' + r1.d + '"/></g>' +
                 '<rect class="sc-mist" x="-120" y="206" width="1840" height="46" style="fill:url(#srMist)"/>' +
-                '<g data-px=".06"><path style="fill:url(#srR2)" d="' + r2.d + '"/>' + lone + '</g>' +
-                '<g data-px=".03"><path style="fill:url(#srR3)" d="' + r3.d + '"/></g>' +
+                '<g><path style="fill:url(#srR2)" d="' + r2.d + '"/>' + lone + '</g>' +
+                '<g><path style="fill:url(#srR3)" d="' + r3.d + '"/></g>' +
                 '<rect x="-60" y="256" width="1720" height="30" style="fill:url(#srLake)" opacity=".85"/><g class="sc-reflect">' + refl + '</g>';
         },
 
@@ -661,10 +666,10 @@
                 lg('orMist', [[0, 'var(--sc-glow)', 0], [0.55, 'var(--sc-glow)', 0.18], [1, 'var(--sc-glow)', 0]]) +
                 '</defs>';
             return defs +
-                '<g data-px=".1"><path style="fill:url(#orFar)" d="' + far.d + '"/></g>' +
+                '<g><path style="fill:url(#orFar)" d="' + far.d + '"/></g>' +
                 '<rect class="sc-mist" x="-120" y="214" width="1840" height="46" style="fill:url(#orMist)"/>' +
-                '<g data-px=".06"><path style="fill:url(#orMid)" d="' + mid.d + '"/>' + farT + barn + '</g>' +
-                '<g data-px=".03"><path style="fill:url(#orNear)" d="' + near.d + '"/>' + nearT + '<path class="sc-fence" d="' + fence + '"/><g class="sc-hay">' + hay + '</g>' + pumps + fall + '</g>';
+                '<g><path style="fill:url(#orMid)" d="' + mid.d + '"/>' + farT + barn + '</g>' +
+                '<g><path style="fill:url(#orNear)" d="' + near.d + '"/>' + nearT + '<path class="sc-fence" d="' + fence + '"/><g class="sc-hay">' + hay + '</g>' + pumps + fall + '</g>';
         }
     };
 
@@ -713,7 +718,6 @@
                 neon: '#FF7A1A'
             },
             window: y => around(day(y, 9, 31), 4, 1), // Oct 27 – Nov 1
-            effects: [{ type: 'bats' }],
             ornament: 'pumpkin',
             cobwebs: true,
             message: {
@@ -1279,6 +1283,8 @@
         if (!reducedMotion && theme.effects) {
             theme.effects.forEach(effect => EFFECTS[effect.type](effect));
             addDecorToggle();
+        } else if (!reducedMotion && theme.scene) {
+            addDecorToggle();
         } else if (theme.effects) {
             // Reduced motion: the fairy-light curtain stays as a still, non-animated accent
             theme.effects.filter(effect => effect.type === 'fairy').forEach(effect => EFFECTS.fairy(effect));
@@ -1299,17 +1305,6 @@
                 // before the "how it works" panel: on phones the scene becomes a band between the buttons and that panel
                 hero.insertBefore(scene, hero.querySelector('.mv-steps') || hero.querySelector('.hero-content'));
                 root.classList.add('has-scene');
-                // Gentle depth: far layers drift down a little more than near ones as the page scrolls
-                const layers = [...scene.querySelectorAll('[data-px]')];
-                if (layers.length && !reducedMotion) {
-                    let queued = false;
-                    const move = () => {
-                        queued = false;
-                        const y = root.classList.contains('decor-hidden') ? 0 : Math.min(window.scrollY, 900);
-                        layers.forEach(g => { g.style.transform = 'translateY(' + (y * g.dataset.px).toFixed(1) + 'px)'; });
-                    };
-                    window.addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(move); } }, { passive: true });
-                }
             }
         }
 
@@ -1411,10 +1406,10 @@
             const read = () => { try { return localStorage.getItem(KEY) === '1'; } catch (e) { return false; } };
             const write = hidden => { try { localStorage.setItem(KEY, hidden ? '1' : '0'); } catch (e) { /* storage unavailable */ } };
 
-            const first = theme.effects[0] || {};
+            const first = (theme.effects || [])[0] || {};
             const NAMES = { snow: 'Snow', leaves: 'Leaves', confetti: 'Confetti', hearts: 'Hearts', shamrocks: 'Shamrocks' };
             const what = first.type === 'drift' ? (NAMES[first.preset] || 'Effects')
-                : ({ fireworks: 'Fireworks', bats: 'Bats', fairy: 'Lights' }[first.type] || 'Effects');
+                : ({ fireworks: 'Fireworks', bats: 'Bats', fairy: 'Lights' }[first.type] || (theme.effects ? 'Effects' : 'Scenery'));
 
             const btn = document.createElement('button');
             btn.type = 'button';
