@@ -554,9 +554,7 @@
                 '<path style="fill:url(#skGold)" d="M' + (x - 12) + ' ' + (B - 32) + 'Q' + x + ' ' + (B - 58) + ' ' + (x + 12) + ' ' + (B - 32) + 'Z"/><rect style="fill:url(#skGold)" x="' + (x - 2) + '" y="' + (B - 66) + '" width="4" height="9" rx="1"/>' +
                 '<g class="sc-lit sc-skywin">' + grid(x - 36, B - 26, 72, 26, 0.6) + '</g>';
             const landmarks = stateHouse(276) + customHouse(352) + financial(432) + hancock(1166) + prudential(1256);
-            // the Charles: a dark band with the towers' lights shimmering in it
-            let refl = '';
-            [276, 352, 420, 432, 456, 1166, 1256, 1290].forEach((x, k) => { for (let i = 0; i < 3; i++) refl += '<rect class="sc-shimmer" style="--d:' + f1(k * 0.4 + i * 0.3) + 's" x="' + (x - 7 + i * 5) + '" y="' + (273 + i * 2.6) + '" width="2" height="' + (5 - i) + '" rx="1"/>'; });
+            // the Charles: a plain dark band at the foot of the skyline
             const defs = '<defs>' +
                 lg('skFar', [[0, mx('var(--sc-glow)', 'var(--sc-far)', 34)], [1, 'var(--sc-far)', 0.35]]) +
                 lg('skMid', [[0, mx('var(--sc-glow)', 'var(--sc-far2)', 22)], [0.7, 'var(--sc-far2)'], [1, 'var(--sc-far2)', 0.5]]) +
@@ -573,7 +571,7 @@
                 '<rect x="0" y="150" width="1600" height="130" style="fill:url(#skHaze)"/>' +
                 '<g>' + city(264, 40, 100, 24, 46, 'skMid', { rim: 0.35, lit: true }) + '</g>' +
                 '<g>' + city(B, 34, 84, 30, 62, 'skNear', { rim: 0.5, lit: true, detail: true }) + landmarks + '</g>' +
-                '<rect x="-60" y="' + (B - 1) + '" width="1720" height="20" style="fill:url(#skWater)"/><g>' + refl + '</g>';
+                '<rect x="-60" y="' + (B - 1) + '" width="1720" height="20" style="fill:url(#skWater)"/>';
         },
 
         hills(r, o) {
