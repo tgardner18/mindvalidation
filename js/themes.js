@@ -738,7 +738,7 @@
         },
         {
             id: 'newyear',
-            scene: { type: 'skyline', glow: '#F2B66B', bldg: '#9BA7C0', far: '#1b2030', far2: '#131825', near: '#080a11', light: '#FFE9A8' },
+            scene: { type: 'skyline', glow: '#FC31A9', far: '#241638', far2: '#181027', near: '#0a0814', light: '#FFE9A8' },
             name: 'New Year',
             priority: 10,
             // Stays in the everyday brand colours: the pink neon sign is the charge, the teal
@@ -831,7 +831,7 @@
         },
         {
             id: 'july4',
-            scene: { type: 'skyline', glow: '#E9506F', bldg: '#A7AEBB', far: '#262830', far2: '#1a1c22', near: '#0b0c10', light: '#FFE9A8' },
+            scene: { type: 'skyline', glow: '#E8854A', bldg: '#A7AEBB', far: '#262830', far2: '#1a1c22', near: '#0b0c10', light: '#FFE9A8' },
             name: '4th of July',
             priority: 10,
             skin: 'full',
