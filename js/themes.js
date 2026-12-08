@@ -738,7 +738,7 @@
         },
         {
             id: 'newyear',
-            scene: { type: 'skyline', glow: '#FC31A9', far: '#241638', far2: '#181027', near: '#0a0814', light: '#FFE9A8' },
+            scene: { type: 'skyline', glow: '#F2B66B', bldg: '#9BA7C0', far: '#1b2030', far2: '#131825', near: '#080a11', light: '#FFE9A8' },
             name: 'New Year',
             priority: 10,
             // Stays in the everyday brand colours: the pink neon sign is the charge, the teal
