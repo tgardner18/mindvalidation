@@ -245,17 +245,30 @@
             };
             branch(260, 262, 62, Math.PI / 2 + 0.08, 6, 11);
             branch(1380, 262, 44, Math.PI / 2 - 0.1, 5, 8);
+            // Ribbed pumpkins (five overlapping lobes, a curled stem); a few are jack-o'-lanterns with a carved glowing face
+            const lobe = (cx, cy, rx, ry) => '<ellipse cx="' + f1(cx) + '" cy="' + f1(cy) + '" rx="' + f1(rx) + '" ry="' + f1(ry) + '"/>';
             let pumpkins = '', faces = '';
-            const spots = [[120, 26], [168, 20], [214, 30], [1290, 22], [1338, 30], [1450, 24], [1500, 18], [1210, 17]];
-            spots.forEach(([x, s], i) => {
-                const y = 262 - s * 0.55;
-                pumpkins += '<ellipse cx="' + x + '" cy="' + f1(y) + '" rx="' + s + '" ry="' + f1(s * 0.78) + '"/><path d="M' + (x - 2) + ' ' + f1(y - s * 0.78) + 'q2-9 8-10" stroke-width="3" fill="none"/>';
-                if (i === 2 || i === 4 || i === 6) faces += '<g class="sc-lit sc-pulse" style="--d:' + i * 0.7 + 's"><path d="M' + f1(x - s * 0.5) + ' ' + f1(y - s * 0.1) + 'l' + f1(s * 0.28) + ' -' + f1(s * 0.28) + 'l' + f1(s * 0.28) + ' ' + f1(s * 0.28) + 'z M' + f1(x + s * 0.0) + ' ' + f1(y - s * 0.1) + 'l' + f1(s * 0.28) + ' -' + f1(s * 0.28) + 'l' + f1(s * 0.28) + ' ' + f1(s * 0.28) + 'z M' + f1(x - s * 0.55) + ' ' + f1(y + s * 0.25) + 'q' + f1(s * 0.55) + ' ' + f1(s * 0.45) + ' ' + f1(s * 1.1) + ' 0q-' + f1(s * 0.55) + ' ' + f1(s * 0.12) + ' -' + f1(s * 1.1) + ' 0z"/></g>';
+            const patch = [[118, 24, 0], [166, 17, 0], [212, 30, 1], [1236, 20, 0], [1282, 34, 1], [1340, 22, 0], [1394, 28, 0], [1452, 38, 1], [1506, 20, 0]];
+            patch.forEach(([x, sz, lit], i) => {
+                const cy = 262 - sz * 0.74, tilt = (r() - 0.5) * 6;
+                let g = '<g transform="translate(' + x + ' ' + f1(cy) + ') rotate(' + f1(tilt) + ')"><g class="' + (lit ? 'sc-pumpkin sc-pumpkin-lit' : 'sc-pumpkin') + '">' +
+                    lobe(-sz * 0.74, 0, sz * 0.34, sz * 0.6) + lobe(sz * 0.74, 0, sz * 0.34, sz * 0.6) +
+                    lobe(-sz * 0.42, 0, sz * 0.5, sz * 0.74) + lobe(sz * 0.42, 0, sz * 0.5, sz * 0.74) + lobe(0, 0, sz * 0.5, sz * 0.78) + '</g>' +
+                    '<path class="sc-stem" d="M' + f1(-sz * 0.06) + ' ' + f1(-sz * 0.7) + ' q' + f1(sz * 0.02) + ' ' + f1(-sz * 0.22) + ' ' + f1(sz * 0.2) + ' ' + f1(-sz * 0.3) + '" stroke-width="' + f1(Math.max(3, sz * 0.14)) + '"/>';
+                if (i === 3) g += '<path class="sc-stem" fill="none" d="M' + f1(sz * 0.1) + ' ' + f1(-sz * 0.74) + ' q' + f1(sz * 0.5) + ' ' + f1(-sz * 0.1) + ' ' + f1(sz * 0.5) + ' ' + f1(sz * 0.3) + ' q' + f1(-sz * 0.05) + ' ' + f1(sz * 0.2) + ' ' + f1(-sz * 0.2) + ' ' + f1(sz * 0.1) + '" stroke-width="1.6"/>';
+                if (lit) {
+                    const u = sz;
+                    g += '<g class="sc-lit sc-pulse" style="--d:' + f1(i * 0.6) + 's"><path d="M' + f1(-u * 0.4) + ' ' + f1(-u * 0.04) + ' L' + f1(-u * 0.14) + ' ' + f1(-u * 0.04) + ' L' + f1(-u * 0.27) + ' ' + f1(-u * 0.34) + ' Z' +
+                        ' M' + f1(u * 0.4) + ' ' + f1(-u * 0.04) + ' L' + f1(u * 0.14) + ' ' + f1(-u * 0.04) + ' L' + f1(u * 0.27) + ' ' + f1(-u * 0.34) + ' Z' +
+                        ' M0 ' + f1(u * 0.04) + ' L' + f1(-u * 0.08) + ' ' + f1(u * 0.2) + ' L' + f1(u * 0.08) + ' ' + f1(u * 0.2) + ' Z' +
+                        ' M' + f1(-u * 0.5) + ' ' + f1(u * 0.26) + ' L' + f1(-u * 0.32) + ' ' + f1(u * 0.34) + ' L' + f1(-u * 0.2) + ' ' + f1(u * 0.27) + ' L' + f1(-u * 0.06) + ' ' + f1(u * 0.38) + ' L' + f1(u * 0.08) + ' ' + f1(u * 0.27) + ' L' + f1(u * 0.2) + ' ' + f1(u * 0.35) + ' L' + f1(u * 0.34) + ' ' + f1(u * 0.27) + ' L' + f1(u * 0.5) + ' ' + f1(u * 0.27) + ' L' + f1(u * 0.42) + ' ' + f1(u * 0.5) + ' L' + f1(u * 0.2) + ' ' + f1(u * 0.56) + ' L' + f1(-u * 0.04) + ' ' + f1(u * 0.5) + ' L' + f1(-u * 0.24) + ' ' + f1(u * 0.56) + ' L' + f1(-u * 0.42) + ' ' + f1(u * 0.5) + ' Z"/></g>';
+                }
+                pumpkins += g + '</g>';
             });
             const moon = '<g class="sc-moon"><circle cx="1290" cy="92" r="34"/><g class="sc-crater"><circle cx="1278" cy="84" r="7"/><circle cx="1302" cy="104" r="5"/><circle cx="1294" cy="78" r="3.5"/></g></g>';
             return moon + '<path class="sc-far" d="' + ridgePath(r, 226, 20, 20) + '"/>' +
                 '<g class="sc-near-stroke" fill="none" stroke-linecap="round">' + tree + '</g>' +
-                '<path class="sc-near" d="' + ridgePath(r, 258, 9, 20) + '"/><g class="sc-pumpkin">' + pumpkins + '</g>' + faces;
+                '<path class="sc-near" d="' + ridgePath(r, 258, 9, 20) + '"/>' + pumpkins;
         },
 
         skyline(r, o) {

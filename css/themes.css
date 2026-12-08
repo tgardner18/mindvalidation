@@ -142,8 +142,11 @@
         .decor-hidden .theme-scene .sc-smoke circle { animation: none; }
 
         .theme-scene .sc-lit  { fill: var(--sc-light); filter: drop-shadow(0 0 5px var(--sc-light)); opacity: 0.85; }
-        .theme-scene .sc-pumpkin ellipse { fill: #3a1606; stroke: color-mix(in srgb, var(--sc-light) 35%, transparent); stroke-width: 1; }
-        .theme-scene .sc-pumpkin path { stroke: #1b0b04; }
+        .theme-scene .sc-pumpkin ellipse { fill: #43190a; stroke: #1c0903; stroke-width: 1.4; vector-effect: non-scaling-stroke; }
+        .theme-scene .sc-pumpkin { filter: drop-shadow(0 0 3px color-mix(in srgb, var(--sc-light) 28%, transparent)); }
+        .theme-scene .sc-pumpkin-lit ellipse { fill: #86380f; }
+        .theme-scene .sc-pumpkin-lit { filter: drop-shadow(0 0 14px color-mix(in srgb, var(--sc-light) 55%, transparent)); }
+        .theme-scene .sc-stem { fill: none; stroke: #2a2410; stroke-linecap: round; }
         .theme-scene .sc-moon > circle { fill: var(--sc-moon); }
         .theme-scene .sc-moon { filter: drop-shadow(0 0 18px color-mix(in srgb, var(--sc-moon) 60%, transparent)); opacity: 0.88; }
         .theme-scene .sc-crater circle { fill: rgba(70, 50, 20, 0.16); }
