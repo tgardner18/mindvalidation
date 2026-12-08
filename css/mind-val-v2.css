@@ -6941,3 +6941,24 @@
         @media (prefers-reduced-motion: reduce) {
             .modern-nav::before { transition: none; }
         }
+
+
+        /* Ticket lotus: the petals slowly open and close, inner ring first, like a breath */
+        .ticket-lotus-art { overflow: visible; }
+        .ticket-lotus-art .pt {
+            transform-box: fill-box;
+            transform-origin: 50% 100%;
+            animation: lotus-open 5.2s cubic-bezier(0.45, 0, 0.35, 1) infinite alternate;
+        }
+        .ticket-lotus-art .pt-front { --amp: 6deg;  --grow: 1.06; animation-delay: 0s; }
+        .ticket-lotus-art .pt-mid   { --amp: 9deg;  --grow: 1.05; animation-delay: 0.35s; }
+        .ticket-lotus-art .pt-back  { --amp: 13deg; --grow: 1.04; animation-delay: 0.7s; }
+        @keyframes lotus-open {
+            from { rotate: calc(var(--s) * var(--amp) * -1); scale: 0.97; }
+            to   { rotate: calc(var(--s) * var(--amp)); scale: var(--grow); }
+        }
+        .ticket-lotus-art .lotus-glow { animation: lotus-glow 5.2s ease-in-out infinite alternate; }
+        @keyframes lotus-glow { from { opacity: 0.4; } to { opacity: 1; } }
+        @media (prefers-reduced-motion: reduce) {
+            .ticket-lotus-art .pt, .ticket-lotus-art .lotus-glow { animation: none; }
+        }
