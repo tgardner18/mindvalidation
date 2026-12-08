@@ -143,8 +143,7 @@
         @keyframes sc-mist { from { transform: translateX(-46px); } to { transform: translateX(46px); } }
         .theme-scene .sc-cloud ellipse { fill: var(--sc-far); opacity: 0.5; filter: blur(2.5px); }
         .theme-scene .sc-maria ellipse { fill: #8a7440; opacity: 0.42; }
-        .theme-scene .sc-craters circle { fill: none; stroke: #7a6532; stroke-opacity: 0.35; stroke-width: 1.2; }
-        .theme-scene .sc-wisp { fill: var(--sc-far); opacity: 0.3; }
+        .theme-scene .sc-wisp { fill: var(--sc-far); opacity: 0.2; }
         .theme-scene .sc-fence { fill: none; stroke: var(--sc-near); stroke-width: 1.4; stroke-linejoin: round; }
         .theme-scene .sc-stones { fill: color-mix(in srgb, var(--sc-glow) 14%, var(--sc-near)); }
         .theme-scene .sc-pumpkin ellipse { fill: url(#hnPump); }

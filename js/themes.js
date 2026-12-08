@@ -474,18 +474,17 @@
                 lg('hnMist', [[0, 'var(--sc-glow)', 0], [0.55, 'var(--sc-glow)', 0.2], [1, 'var(--sc-glow)', 0]]) +
                 rg('hnMoon', [[0, '#fffdf0'], [0.55, 'var(--sc-moon)'], [1, mx('var(--sc-moon)', '#8a7440', 62)]], ' cx=".36" cy=".32" r=".8"') +
                 rg('hnShade', [[0.55, '#000', 0], [1, '#1a1306', 0.38]], ' cx=".36" cy=".32" r=".85"') +
-                rg('hnHalo', [[0, 'var(--sc-moon)', 0.34], [0.5, 'var(--sc-moon)', 0.1], [1, 'var(--sc-moon)', 0]]) +
+                rg('hnHalo', [[0, 'var(--sc-moon)', 0.5], [0.45, 'var(--sc-moon)', 0.16], [1, 'var(--sc-moon)', 0]]) +
                 rg('hnPump', [[0, '#ffa23a'], [0.55, '#d4560c'], [1, '#6b2406']], ' cx=".38" cy=".3" r=".85"') +
                 '</defs>';
 
             return defs +
                 '<g><circle style="fill:url(#hnHalo)" cx="1290" cy="100" r="190"/>' +
-                '<circle cx="1290" cy="100" r="62" fill="var(--sc-moon)" opacity=".16" style="filter:blur(10px)"/>' +
+                '<circle cx="1290" cy="100" r="74" fill="var(--sc-moon)" opacity=".3" style="filter:blur(14px)"/>' +
                 '<circle style="fill:url(#hnMoon)" cx="1290" cy="100" r="46"/>' +
                 '<g class="sc-maria" style="filter:blur(2.4px)"><ellipse cx="1274" cy="90" rx="13" ry="9"/><ellipse cx="1302" cy="84" rx="9" ry="7"/><ellipse cx="1296" cy="112" rx="14" ry="8"/><ellipse cx="1272" cy="116" rx="7" ry="5"/><ellipse cx="1312" cy="102" rx="5" ry="4"/></g>' +
-                '<g class="sc-craters"><circle cx="1262" cy="104" r="4.5"/><circle cx="1308" cy="124" r="3.4"/><circle cx="1284" cy="72" r="3"/><circle cx="1318" cy="86" r="2.6"/></g>' +
                 '<circle style="fill:url(#hnShade)" cx="1290" cy="100" r="46"/>' +
-                '<g class="sc-mist sc-mist-b" style="filter:blur(3px)"><path class="sc-wisp" d="M1180 112q40-9 82-3q34-9 70 1q40-3 70 6q-60 6-122 4q-60 4-100-8z"/><path class="sc-wisp" style="opacity:.5" d="M1240 80q30-6 62-1q30-6 56 2q-40 6-118 -1z"/></g></g>' +
+                '<g class="sc-mist sc-mist-b" style="filter:blur(9px)"><ellipse class="sc-wisp" cx="1292" cy="112" rx="110" ry="9"/><ellipse class="sc-wisp" style="opacity:.6" cx="1300" cy="84" rx="84" ry="6"/></g></g>' +
                 '<g><path style="fill:url(#hnFar)" d="' + far.d + '"/></g>' +
                 '<g><path style="fill:url(#hnMid)" d="' + mid.d + '"/>' + house + '<path class="sc-fence" d="' + fence + '"/></g>' +
                 '<g class="sc-near-stroke" fill="none" stroke-linecap="round">' + tree + '</g>' +
