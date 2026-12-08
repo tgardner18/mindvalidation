@@ -6879,20 +6879,48 @@
             .nav-menu-btn { padding: 0 0.8rem; gap: 0.45rem; }
         }
 
-        /* ================= Header: a deeper dome, with a scroll trace that runs along the curve ================= */
-        :root { --nav-dome: 40px; --nt-h: calc(var(--nav-dome) - 3px); }
-        @media (max-width: 1040px) { :root { --nav-dome: 28px; } }
-        @media (max-width: 768px) { :root { --nav-dome: 20px; } }
-        .modern-nav.scrolled { padding-bottom: calc(var(--nav-dome) * 0.5); }
-        .modern-nav.menu-open.scrolled { padding-bottom: 0; }
+        /* ================= Header: a wave edge (the same language as the section dividers) with a scroll trace that rides it ================= */
+        :root { --nav-wave: 40px; }
+        @media (max-width: 1040px) { :root { --nav-wave: 32px; } }
+        @media (max-width: 768px) { :root { --nav-wave: 26px; } }
+
+        .modern-nav.scrolled {
+            border-radius: 0;
+            overflow: visible;
+            padding-bottom: 0;
+            border-bottom: 0;
+            background: transparent;
+            backdrop-filter: none;
+            -webkit-backdrop-filter: none;
+            box-shadow: none;
+            filter: drop-shadow(0 14px 16px rgb(8 6 16 / 0.34)) drop-shadow(0 6px 12px rgb(var(--c-primary-dark) / 0.28));
+        }
+        .modern-nav::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            right: 0;
+            top: 0;
+            bottom: calc(var(--nav-wave) * -1);
+            z-index: -1;
+            background: rgb(14 12 20);
+            opacity: 0;
+            transition: opacity 0.35s ease;
+            -webkit-mask: linear-gradient(#000, #000) top / 100% calc(100% - var(--nav-wave) + 1px) no-repeat, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0H1000V46C930 96 850 96 770 56C690 16 610 16 530 56C450 96 370 96 290 56C210 16 120 16 60 40C35 51 15 54 0 52Z'/%3E%3C/svg%3E") bottom / 100% var(--nav-wave) no-repeat;
+            mask: linear-gradient(#000, #000) top / 100% calc(100% - var(--nav-wave) + 1px) no-repeat, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0H1000V46C930 96 850 96 770 56C690 16 610 16 530 56C450 96 370 96 290 56C210 16 120 16 60 40C35 51 15 54 0 52Z'/%3E%3C/svg%3E") bottom / 100% var(--nav-wave) no-repeat;
+        }
+        .modern-nav.scrolled::before { opacity: 1; }
+        .modern-nav.menu-open::before { opacity: 0; }
+        .modern-nav.menu-open.scrolled { filter: none; }
 
         .nav-trace {
             position: absolute;
             left: 0;
             right: 0;
-            bottom: 3px;
-            height: var(--nt-h);
+            top: 100%;
+            height: var(--nav-wave);
             --p: 0;
+            --hy: 0.5;
             --heat: 0;
             pointer-events: none;
             opacity: 0;
@@ -6902,15 +6930,14 @@
         .modern-nav.menu-open .nav-trace { opacity: 0; }
 
         .nav-trace svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-        .nav-trace path { fill: none; vector-effect: non-scaling-stroke; stroke-linecap: round; }
-        .nt-base path { stroke: rgba(255, 255, 255, 0.12); stroke-width: 1px; }
+        .nav-trace path { fill: none; vector-effect: non-scaling-stroke; stroke-linecap: round; stroke-linejoin: round; }
+        .nt-base path { stroke: rgba(255, 255, 255, 0.13); stroke-width: 1px; }
         .nt-fill {
-            clip-path: inset(-6px calc((1 - var(--p)) * 100%) -6px 0);
-            filter: drop-shadow(0 0 5px rgb(var(--c-primary) / 0.75));
+            clip-path: inset(-8px calc((1 - var(--p)) * 100%) -8px 0);
+            filter: drop-shadow(0 0 5px rgb(var(--c-primary) / 0.8));
         }
         .nt-fill path { stroke: url(#ntGrad); stroke-width: 2.5px; }
 
-        /* y of the curve at progress p: h * sqrt(1 - (2p - 1)^2) */
         .nt-head, .nt-ticks i {
             position: absolute;
             border-radius: 50%;
@@ -6918,7 +6945,7 @@
         }
         .nt-head {
             left: calc(var(--p) * 100%);
-            top: calc(var(--nt-h) * sqrt(1 - pow(2 * var(--p) - 1, 2)));
+            top: calc(var(--hy) * var(--nav-wave));
             width: 9px;
             height: 9px;
             background: radial-gradient(circle, #fff 0 38%, rgb(var(--c-primary-light)) 72%);
@@ -6931,10 +6958,10 @@
 
         .nt-ticks i {
             left: calc(var(--t) * 100%);
-            top: calc(var(--nt-h) * sqrt(1 - pow(2 * var(--t) - 1, 2)));
+            top: calc(var(--ty) * var(--nav-wave));
             width: 4px;
             height: 4px;
-            background: rgba(255, 255, 255, 0.28);
+            background: rgba(255, 255, 255, 0.3);
             transition: background 0.4s ease, box-shadow 0.4s ease, scale 0.4s ease;
         }
         .nt-ticks i.on {
@@ -6954,7 +6981,7 @@
             from { inset: -1px; border-color: rgb(var(--c-secondary) / 0.9); }
             to { inset: -11px; border-color: rgb(var(--c-secondary) / 0); }
         }
-
         @media (prefers-reduced-motion: reduce) {
             .nt-head, .nt-ticks i.on::after { animation: none; }
+            .modern-nav::before { transition: none; }
         }
