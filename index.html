@@ -407,8 +407,6 @@
                 <defs><linearGradient id="ntGrad" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1000" y2="0"><stop offset="0" style="stop-color: rgb(var(--c-primary))"/><stop offset=".55" style="stop-color: rgb(var(--c-primary-light))"/><stop offset="1" style="stop-color: rgb(var(--c-secondary))"/></linearGradient></defs>
                 <path d="M0 52C15 54 35 51 60 40C120 16 210 16 290 56C370 96 450 96 530 56C610 16 690 16 770 56C850 96 930 96 1000 46"/>
             </svg>
-            <span class="nt-ticks"></span>
-            <i class="nt-head"></i>
         </span>
     </nav>
 
@@ -1351,42 +1349,15 @@
                 marker.style.width = (a.offsetWidth - 24) + 'px';
             }
 
-            // Scroll trace along the curved edge: one tick per section, a head that flares with scroll speed
-            const ticks = [];
-            // Sample the wave edge once, so the head and ticks can ride it (y as a 0..1 fraction of the wave depth)
-            const edge = progress.querySelector('.nt-base path');
-            const samples = [];
-            const total = edge.getTotalLength();
-            for (let i = 0; i <= 400; i++) { const pt = edge.getPointAtLength(total * i / 400); samples.push([pt.x / 1000, pt.y]); }
-            const waveY = x => {
-                let lo = 0, hi = samples.length - 1;
-                while (hi - lo > 1) { const mid = (lo + hi) >> 1; if (samples[mid][0] < x) lo = mid; else hi = mid; }
-                const a = samples[lo], b = samples[hi], k = b[0] === a[0] ? 0 : (x - a[0]) / (b[0] - a[0]);
-                return (a[1] + (b[1] - a[1]) * k) / 100;
-            };
-            let heat = 0, heatRaf = 0;
-            function cool() {
-                heat *= 0.9;
+            // Scroll trace: a glowing line that eases along the wave edge (smoothed, flares a little with scroll speed)
+            let target = 0, shown = 0, heat = 0, traceRaf = 0;
+            function glide() {
+                shown += (target - shown) * (reduce ? 1 : 0.12);
+                heat *= 0.92;
+                if (Math.abs(target - shown) < 0.0004) shown = target;
+                progress.style.setProperty('--p', shown.toFixed(4));
                 progress.style.setProperty('--heat', heat.toFixed(3));
-                heatRaf = heat > 0.01 ? requestAnimationFrame(cool) : 0;
-            }
-            function buildTicks() {
-                const host = progress.querySelector('.nt-ticks');
-                host.textContent = '';
-                ticks.length = 0;
-                const max = document.documentElement.scrollHeight - window.innerHeight;
-                if (max <= 0) return;
-                ['about', 'services', 'yoga', 'certifications', 'faq', 'location'].forEach(id => {
-                    const sec = document.getElementById(id);
-                    if (!sec) return;
-                    const top = sec.getBoundingClientRect().top + window.scrollY;
-                    const at = Math.min(0.985, Math.max(0.015, top / max));
-                    const el = document.createElement('i');
-                    el.style.setProperty('--t', at.toFixed(4));
-                    el.style.setProperty('--ty', waveY(at).toFixed(4));
-                    host.appendChild(el);
-                    ticks.push({ el, at });
-                });
+                traceRaf = (shown !== target || heat > 0.01) ? requestAnimationFrame(glide) : 0;
             }
 
             function onScroll() {
@@ -1395,13 +1366,9 @@
 
                 // Reading progress
                 const max = document.documentElement.scrollHeight - window.innerHeight;
-                const pr = max > 0 ? Math.min(1, y / max) : 0;
-                progress.style.setProperty('--p', pr.toFixed(4));
-                progress.style.setProperty('--hy', waveY(pr).toFixed(4));
-                ticks.forEach(t => t.el.classList.toggle('on', pr >= t.at - 0.002));
-                // Scroll speed makes the head flare, then it settles back
-                heat = Math.min(1, heat + Math.abs(y - lastY) / 90);
-                if (!heatRaf && !reduce) heatRaf = requestAnimationFrame(cool);
+                target = max > 0 ? Math.min(1, y / max) : 0;
+                heat = Math.min(1, heat + Math.abs(y - lastY) / 120);
+                if (!traceRaf) traceRaf = requestAnimationFrame(glide);
 
                 // The bar always stays in view, on phones too
                 nav.classList.remove('nav-hidden');
@@ -1421,10 +1388,8 @@
                 }
             }
             window.addEventListener('scroll', onScroll, { passive: true });
-            window.addEventListener('resize', () => { if (!isNarrow()) setMenu(false); placeMarker(); buildTicks(); onScroll(); });
-            window.addEventListener('load', () => { buildTicks(); onScroll(); });
-            buildTicks();
-            if (document.fonts) document.fonts.ready.then(placeMarker);
+            window.addEventListener('resize', () => { if (!isNarrow()) setMenu(false); placeMarker(); onScroll(); });
+                        if (document.fonts) document.fonts.ready.then(placeMarker);
             onScroll();
         })();
 

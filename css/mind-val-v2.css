@@ -6920,7 +6920,6 @@
             top: 100%;
             height: var(--nav-wave);
             --p: 0;
-            --hy: 0.5;
             --heat: 0;
             pointer-events: none;
             opacity: 0;
@@ -6933,55 +6932,12 @@
         .nav-trace path { fill: none; vector-effect: non-scaling-stroke; stroke-linecap: round; stroke-linejoin: round; }
         .nt-base path { stroke: rgba(255, 255, 255, 0.13); stroke-width: 1px; }
         .nt-fill {
-            clip-path: inset(-8px calc((1 - var(--p)) * 100%) -8px 0);
-            filter: drop-shadow(0 0 5px rgb(var(--c-primary) / 0.8));
+            -webkit-mask-image: linear-gradient(90deg, #000 calc(var(--p) * (100% + 56px) - 56px), transparent calc(var(--p) * (100% + 56px)));
+            mask-image: linear-gradient(90deg, #000 calc(var(--p) * (100% + 56px) - 56px), transparent calc(var(--p) * (100% + 56px)));
+            filter: drop-shadow(0 0 calc(5px + var(--heat) * 7px) rgb(var(--c-primary) / calc(0.75 + var(--heat) * 0.25))) drop-shadow(0 0 14px rgb(var(--c-secondary) / calc(0.22 + var(--heat) * 0.3)));
         }
-        .nt-fill path { stroke: url(#ntGrad); stroke-width: 2.5px; }
+        .nt-fill path { stroke: url(#ntGrad); stroke-width: 3.5px; }
 
-        .nt-head, .nt-ticks i {
-            position: absolute;
-            border-radius: 50%;
-            transform: translate(-50%, -50%);
-        }
-        .nt-head {
-            left: calc(var(--p) * 100%);
-            top: calc(var(--hy) * var(--nav-wave));
-            width: 9px;
-            height: 9px;
-            background: radial-gradient(circle, #fff 0 38%, rgb(var(--c-primary-light)) 72%);
-            box-shadow:
-                0 0 calc(7px + var(--heat) * 16px) calc(1px + var(--heat) * 4px) rgb(var(--c-primary) / calc(0.65 + var(--heat) * 0.3)),
-                0 0 calc(18px + var(--heat) * 30px) rgb(var(--c-secondary) / calc(0.25 + var(--heat) * 0.4));
-            animation: nt-breathe 2.8s ease-in-out infinite;
-        }
-        @keyframes nt-breathe { 50% { scale: 1.25; } }
-
-        .nt-ticks i {
-            left: calc(var(--t) * 100%);
-            top: calc(var(--ty) * var(--nav-wave));
-            width: 4px;
-            height: 4px;
-            background: rgba(255, 255, 255, 0.3);
-            transition: background 0.4s ease, box-shadow 0.4s ease, scale 0.4s ease;
-        }
-        .nt-ticks i.on {
-            background: rgb(var(--c-secondary));
-            box-shadow: 0 0 8px rgb(var(--c-secondary) / 0.9);
-            scale: 1.25;
-        }
-        .nt-ticks i::after {
-            content: '';
-            position: absolute;
-            inset: -3px;
-            border-radius: 50%;
-            border: 1px solid rgb(var(--c-secondary) / 0);
-        }
-        .nt-ticks i.on::after { animation: nt-ping 0.9s cubic-bezier(0.16, 1, 0.3, 1) 1; }
-        @keyframes nt-ping {
-            from { inset: -1px; border-color: rgb(var(--c-secondary) / 0.9); }
-            to { inset: -11px; border-color: rgb(var(--c-secondary) / 0); }
-        }
         @media (prefers-reduced-motion: reduce) {
-            .nt-head, .nt-ticks i.on::after { animation: none; }
             .modern-nav::before { transition: none; }
         }
