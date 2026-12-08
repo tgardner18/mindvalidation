@@ -236,7 +236,7 @@
             backdrop-filter: blur(8px);
         }
 
-        .has-scene .btn-secondary-modern { background: rgba(14, 12, 20, 0.72); }
+        .has-scene .hero-section .btn-secondary-modern { background: rgba(14, 12, 20, 0.72); }
 
         /* Neon greeting (the old text sign's words) above the message card */
         .theme-greeting {
