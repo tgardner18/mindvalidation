@@ -556,10 +556,10 @@
             const landmarks = stateHouse(276) + customHouse(352) + financial(432) + hancock(1166) + prudential(1256);
             // the Charles: a plain dark band at the foot of the skyline
             const defs = '<defs>' +
-                lg('skFar', [[0, mx('var(--sc-glow)', 'var(--sc-far)', 34)], [1, 'var(--sc-far)', 0.35]]) +
-                lg('skMid', [[0, mx('var(--sc-glow)', 'var(--sc-far2)', 22)], [0.7, 'var(--sc-far2)'], [1, 'var(--sc-far2)', 0.5]]) +
-                lg('skNear', [[0, mx('var(--sc-glow)', 'var(--sc-near)', 12)], [0.5, 'var(--sc-near)'], [1, 'var(--sc-near)']]) +
-                lg('skGlass', [[0, mx('var(--sc-glow)', 'var(--sc-near)', 44)], [0.6, mx('var(--sc-glow)', 'var(--sc-near)', 14)], [1, 'var(--sc-near)']]) +
+                lg('skFar', [[0, mx('var(--sc-bldg, var(--sc-glow))', 'var(--sc-far)', 34)], [1, 'var(--sc-far)', 0.35]]) +
+                lg('skMid', [[0, mx('var(--sc-bldg, var(--sc-glow))', 'var(--sc-far2)', 22)], [0.7, 'var(--sc-far2)'], [1, 'var(--sc-far2)', 0.5]]) +
+                lg('skNear', [[0, mx('var(--sc-bldg, var(--sc-glow))', 'var(--sc-near)', 12)], [0.5, 'var(--sc-near)'], [1, 'var(--sc-near)']]) +
+                lg('skGlass', [[0, mx('var(--sc-bldg, var(--sc-glow))', 'var(--sc-near)', 44)], [0.6, mx('var(--sc-bldg, var(--sc-glow))', 'var(--sc-near)', 14)], [1, 'var(--sc-near)']]) +
                 lg('skGold', [[0, '#f6d77a'], [1, '#a8761c']]) +
                 lg('skWater', [[0, 'var(--sc-glow)', 0.16], [1, 'var(--sc-near)', 0.95]]) +
                 lg('skHaze', [[0, 'var(--sc-glow)', 0], [0.6, 'var(--sc-glow)', 0.22], [1, 'var(--sc-glow)', 0.05]]) +
@@ -831,7 +831,7 @@
         },
         {
             id: 'july4',
-            scene: { type: 'skyline', glow: '#E9506F', far: '#2a1424', far2: '#1b0f1d', near: '#0a0710', light: '#FFE9A8' },
+            scene: { type: 'skyline', glow: '#E9506F', bldg: '#A7AEBB', far: '#262830', far2: '#1a1c22', near: '#0b0c10', light: '#FFE9A8' },
             name: '4th of July',
             priority: 10,
             skin: 'full',
@@ -1283,7 +1283,7 @@
                 const scene = document.createElement('div');
                 scene.className = 'theme-scene theme-scene-' + theme.scene.type;
                 scene.setAttribute('aria-hidden', 'true');
-                [['glow', '--sc-glow'], ['far', '--sc-far'], ['far2', '--sc-far2'], ['near', '--sc-near'], ['light', '--sc-light'], ['moon', '--sc-moon'], ['snow', '--sc-snow']]
+                [['glow', '--sc-glow'], ['far', '--sc-far'], ['far2', '--sc-far2'], ['near', '--sc-near'], ['light', '--sc-light'], ['moon', '--sc-moon'], ['snow', '--sc-snow'], ['bldg', '--sc-bldg']]
                     .forEach(([key, prop]) => { if (theme.scene[key]) scene.style.setProperty(prop, theme.scene[key]); });
                 if (!theme.scene.far2) scene.style.setProperty('--sc-far2', theme.scene.far);
                 scene.innerHTML = art;
