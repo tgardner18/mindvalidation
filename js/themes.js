@@ -519,22 +519,61 @@
                     (opt.lit ? '<g class="sc-lit sc-skywin">' + win + '</g>' : '') + (det ? '<g class="sc-near-stroke sc-det" fill="none">' + det + '</g>' : '');
             };
             const far = softRidge(r, 252, 6, 40);
-            const L = 1180, LH = 188;
-            const landmark = '<path style="fill:url(#skMid)" d="M' + (L - 9) + ' 266V' + (266 - LH * 0.55) + 'L' + (L - 3) + ' ' + (266 - LH * 0.78) + 'L' + L + ' ' + (266 - LH) + 'L' + (L + 3) + ' ' + (266 - LH * 0.78) + 'L' + (L + 9) + ' ' + (266 - LH * 0.55) + 'V266Z"/>' +
-                '<ellipse style="fill:url(#skMid)" cx="' + L + '" cy="' + (266 - LH * 0.6) + '" rx="15" ry="6"/><circle class="sc-pulse sc-beacon" cx="' + L + '" cy="' + (266 - LH - 2) + '" r="2.6"/>';
+            // Boston: Hancock and Prudential on the right, the Financial District, Custom House and the State House
+            // dome on the left (the middle stays calm behind the hero cards), with the Charles River in front.
+            const B = 270, glowDot = (x, y, rr) => '<circle class="sc-lit" cx="' + f1(x) + '" cy="' + f1(y) + '" r="' + rr + '"/>';
+            const grid = (x, y, w, h, d) => {
+                let out = '';
+                for (let wy = y + 7; wy < y + h - 6; wy += 9) for (let wx = x + 4; wx < x + w - 5; wx += 7) if (r() < d) out += '<rect ' + (r() > 0.9 ? 'class="sc-tw" style="--d:' + f1(r() * 6) + 's" ' : '') + 'x="' + f1(wx) + '" y="' + f1(wy) + '" width="3.2" height="4.4"/>';
+                return out;
+            };
+            const hancock = x => {
+                const h = 172, t = B - h;
+                return '<path style="fill:url(#skGlass)" d="M' + (x - 21) + ' ' + B + 'V' + (t + 13) + 'L' + (x + 21) + ' ' + t + 'V' + B + 'Z"/>' +
+                    '<path style="fill:var(--sc-glow);opacity:.13" d="M' + (x + 3) + ' ' + B + 'V' + (t + 7) + 'L' + (x + 21) + ' ' + t + 'V' + B + 'Z"/>' +
+                    '<path class="sc-rimline" style="opacity:.7" d="M' + (x - 21) + ' ' + B + 'V' + (t + 13) + 'L' + (x + 21) + ' ' + t + '"/>' +
+                    '<path d="M' + x + ' ' + B + 'V' + (t + 6) + '" stroke="var(--sc-near)" stroke-width="1.2" opacity=".55"/>' +
+                    '<g class="sc-lit sc-skywin">' + grid(x - 21, t + 14, 42, h - 14, 0.18) + '</g>';
+            };
+            const prudential = x => {
+                const d = 'M' + (x - 15) + ' ' + B + 'V' + (B - 112) + 'H' + (x - 12) + 'V' + (B - 130) + 'H' + (x - 8) + 'V' + (B - 146) + 'H' + (x + 8) + 'V' + (B - 130) + 'H' + (x + 12) + 'V' + (B - 112) + 'H' + (x + 15) + 'V' + B + 'Z';
+                return '<path style="fill:url(#skNear)" d="' + d + '"/><path class="sc-rimline" style="opacity:.6" d="M' + (x - 15) + ' ' + B + 'V' + (B - 112) + 'H' + (x - 12) + 'V' + (B - 130) + 'H' + (x - 8) + 'V' + (B - 146) + 'H' + (x + 8) + '"/>' +
+                    '<path d="M' + x + ' ' + (B - 146) + 'v-34" stroke="var(--sc-near)" stroke-width="1.3"/><circle class="sc-pulse sc-beacon" cx="' + x + '" cy="' + (B - 181) + '" r="2.3"/>' +
+                    '<g class="sc-lit sc-skywin">' + grid(x - 15, B - 112, 30, 112, 0.5) + '</g>';
+            };
+            const financial = x => {
+                const one = 'M' + (x - 16) + ' ' + B + 'V' + (B - 112) + 'H' + (x - 12) + 'V' + (B - 126) + 'H' + (x - 5) + 'L' + x + ' ' + (B - 140) + 'L' + (x + 5) + ' ' + (B - 126) + 'H' + (x + 12) + 'V' + (B - 112) + 'H' + (x + 16) + 'V' + B + 'Z';
+                const fed = 'M' + (x + 22) + ' ' + B + 'V' + (B - 98) + 'L' + (x + 50) + ' ' + (B - 108) + 'V' + B + 'Z';
+                const third = 'M' + (x - 46) + ' ' + B + 'V' + (B - 70) + 'H' + (x - 22) + 'V' + B + 'Z';
+                return '<path style="fill:url(#skNear)" d="' + one + fed + third + '"/><path class="sc-rimline" style="opacity:.55" d="M' + (x - 16) + ' ' + B + 'V' + (B - 112) + 'H' + (x - 12) + 'V' + (B - 126) + 'H' + (x - 5) + 'L' + x + ' ' + (B - 140) + '"/>' +
+                    '<g class="sc-lit sc-skywin">' + grid(x - 16, B - 112, 32, 112, 0.5) + grid(x + 22, B - 100, 28, 100, 0.5) + grid(x - 46, B - 70, 24, 70, 0.5) + '</g>';
+            };
+            const customHouse = x => '<path style="fill:url(#skNear)" d="M' + (x - 28) + ' ' + B + 'V' + (B - 22) + 'H' + (x - 8) + 'V' + (B - 72) + 'L' + x + ' ' + (B - 90) + 'L' + (x + 8) + ' ' + (B - 72) + 'V' + (B - 22) + 'H' + (x + 28) + 'V' + B + 'Z"/>' +
+                '<circle class="sc-glowhalo" cx="' + x + '" cy="' + (B - 58) + '" r="12"/>' + glowDot(x, B - 58, 4.4) + '<g class="sc-lit sc-skywin">' + grid(x - 28, B - 22, 56, 22, 0.55) + '</g>';
+            const stateHouse = x => '<path style="fill:url(#skNear)" d="M' + (x - 36) + ' ' + B + 'V' + (B - 26) + 'H' + (x - 12) + 'V' + (B - 32) + 'Q' + x + ' ' + (B - 58) + ' ' + (x + 12) + ' ' + (B - 32) + 'V' + (B - 26) + 'H' + (x + 36) + 'V' + B + 'Z"/>' +
+                '<path style="fill:url(#skGold)" d="M' + (x - 12) + ' ' + (B - 32) + 'Q' + x + ' ' + (B - 58) + ' ' + (x + 12) + ' ' + (B - 32) + 'Z"/><rect style="fill:url(#skGold)" x="' + (x - 2) + '" y="' + (B - 66) + '" width="4" height="9" rx="1"/>' +
+                '<g class="sc-lit sc-skywin">' + grid(x - 36, B - 26, 72, 26, 0.6) + '</g>';
+            const landmarks = stateHouse(276) + customHouse(352) + financial(432) + hancock(1166) + prudential(1256);
+            // the Charles: a dark band with the towers' lights shimmering in it
+            let refl = '';
+            [276, 352, 420, 432, 456, 1166, 1256, 1290].forEach((x, k) => { for (let i = 0; i < 3; i++) refl += '<rect class="sc-shimmer" style="--d:' + f1(k * 0.4 + i * 0.3) + 's" x="' + (x - 7 + i * 5) + '" y="' + (273 + i * 2.6) + '" width="2" height="' + (5 - i) + '" rx="1"/>'; });
             const defs = '<defs>' +
                 lg('skFar', [[0, mx('var(--sc-glow)', 'var(--sc-far)', 34)], [1, 'var(--sc-far)', 0.35]]) +
                 lg('skMid', [[0, mx('var(--sc-glow)', 'var(--sc-far2)', 22)], [0.7, 'var(--sc-far2)'], [1, 'var(--sc-far2)', 0.5]]) +
                 lg('skNear', [[0, mx('var(--sc-glow)', 'var(--sc-near)', 12)], [0.5, 'var(--sc-near)'], [1, 'var(--sc-near)']]) +
+                lg('skGlass', [[0, mx('var(--sc-glow)', 'var(--sc-near)', 44)], [0.6, mx('var(--sc-glow)', 'var(--sc-near)', 14)], [1, 'var(--sc-near)']]) +
+                lg('skGold', [[0, '#f6d77a'], [1, '#a8761c']]) +
+                lg('skWater', [[0, 'var(--sc-glow)', 0.16], [1, 'var(--sc-near)', 0.95]]) +
                 lg('skHaze', [[0, 'var(--sc-glow)', 0], [0.6, 'var(--sc-glow)', 0.22], [1, 'var(--sc-glow)', 0.05]]) +
                 rg('skGlow', [[0, 'var(--sc-glow)', 0.38], [1, 'var(--sc-glow)', 0]]) +
                 '</defs>';
             return defs +
                 '<ellipse style="fill:url(#skGlow)" cx="800" cy="285" rx="760" ry="90"/>' +
-                '<g><path style="fill:url(#skFar)" d="' + far.d + '"/>' + city(262, 60, 150, 14, 30, 'skFar', { rim: 0.2 }) + '</g>' +
+                '<g><path style="fill:url(#skFar)" d="' + far.d + '"/>' + city(258, 50, 118, 14, 30, 'skFar', { rim: 0.2 }) + '</g>' +
                 '<rect x="0" y="150" width="1600" height="130" style="fill:url(#skHaze)"/>' +
-                '<g>' + city(268, 50, 128, 24, 46, 'skMid', { rim: 0.35, lit: true }) + landmark + '</g>' +
-                '<g>' + city(276, 46, 150, 30, 62, 'skNear', { rim: 0.5, lit: true, detail: true }) + '</g>';
+                '<g>' + city(264, 40, 100, 24, 46, 'skMid', { rim: 0.35, lit: true }) + '</g>' +
+                '<g>' + city(B, 34, 84, 30, 62, 'skNear', { rim: 0.5, lit: true, detail: true }) + landmarks + '</g>' +
+                '<rect x="-60" y="' + (B - 1) + '" width="1720" height="20" style="fill:url(#skWater)"/><g>' + refl + '</g>';
         },
 
         hills(r, o) {
