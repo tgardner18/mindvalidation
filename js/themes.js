@@ -333,7 +333,6 @@
     const THEMES = [
         {
             id: 'fall',
-            scene: { type: 'orchard', glow: '#E8871E', far: '#2b1607', far2: '#1c0e05', near: '#0d0703', light: '#FFB347' },
             name: 'Fall (seasonal)',
             priority: 1,
             accent: '#E8871E',
