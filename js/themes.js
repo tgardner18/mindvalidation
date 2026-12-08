@@ -182,6 +182,24 @@
     const ridgePath = (r, base, amp, step) => ridgeFn(r, base, amp, step).path;
     const ridgeY = (base, amp, p) => base; // (ridges are decorative; objects stand on a nominal baseline)
 
+    // smooth rolling ridge: a closed path (down to the bottom edge) and the ridge height at x
+    function softRidge(r, base, amp, step) {
+        const p1 = r() * 6, p2 = r() * 6, p3 = r() * 6;
+        const y = x => base - amp * (0.55 * Math.sin(x / 210 + p1) + 0.3 * Math.sin(x / 95 + p2) + 0.15 * Math.sin(x / 47 + p3));
+        const xs = [];
+        for (let x = -step; x <= SCENE_W + 2 * step; x += step) xs.push(x);
+        let d = 'M' + f1(xs[0]) + ' ' + f1(y(xs[0]));
+        for (let i = 1; i < xs.length - 1; i++) d += ' Q' + f1(xs[i]) + ' ' + f1(y(xs[i])) + ' ' + f1((xs[i] + xs[i + 1]) / 2) + ' ' + f1((y(xs[i]) + y(xs[i + 1])) / 2);
+        return { d: d + ' L' + (SCENE_W + 2 * step) + ' ' + SCENE_H + ' L' + (-step) + ' ' + SCENE_H + ' Z', y };
+    }
+    // gradient helpers: stops are [offset, colour, opacity?]; mx() blends two colours with color-mix
+    const stopsOf = st => st.map(s => '<stop offset="' + s[0] + '" style="stop-color:' + s[1] + (s[2] != null ? ';stop-opacity:' + s[2] : '') + '"/>').join('');
+    const lg = (id, st, dir) => '<linearGradient id="' + id + '" x1="0" y1="0" x2="' + (dir === 'h' ? 1 : 0) + '" y2="' + (dir === 'h' ? 0 : 1) + '">' + stopsOf(st) + '</linearGradient>';
+    const rg = (id, st, extra) => '<radialGradient id="' + id + '"' + (extra || '') + '>' + stopsOf(st) + '</radialGradient>';
+    const mx = (a, b, pct) => 'color-mix(in srgb, ' + a + ' ' + pct + '%, ' + b + ')';
+    // chimney smoke: a slow, widening column of soft puffs that drifts on the breeze
+    const smokeAt = (x, y) => { let c = ''; for (let k = 0; k < 7; k++) c += '<circle cx="' + x + '" cy="' + y + '" r="' + (6 + (k % 3)) + '" style="--d:' + f1(k * 1.15) + 's"/>'; return '<g class="sc-smoke">' + c + '</g>'; };
+
     const SCENES = {
         pines(r, o) {
             // Snow country, drawn with depth: hazy curved mountains lit from the left, organic snow-laden pines in
@@ -394,6 +412,8 @@
         },
 
         haunt(r, o) {
+            // A hazy moonlit hill with a gabled old house, gnarled trees, drifting mist, a graveyard and glowing pumpkins
+            const far = softRidge(r, 222, 24, 40), mid = softRidge(r, 247, 12, 40), gnd = softRidge(r, 265, 6, 40);
             let tree = '';
             const branch = (x, y, len, ang, depth, wd) => {
                 const x2 = x + Math.cos(ang) * len, y2 = y - Math.sin(ang) * len;
@@ -404,19 +424,38 @@
                     if (r() > 0.55) branch(x2, y2, len * 0.5, ang + (r() - 0.5) * 0.4, depth - 1, wd * 0.55);
                 }
             };
-            branch(260, 262, 62, Math.PI / 2 + 0.08, 6, 11);
-            branch(1380, 262, 44, Math.PI / 2 - 0.1, 5, 8);
-            // Ribbed pumpkins (five overlapping lobes, a curled stem); a few are jack-o'-lanterns with a carved glowing face
+            branch(250, 264, 62, Math.PI / 2 + 0.08, 6, 11);
+            branch(1395, 264, 44, Math.PI / 2 - 0.1, 5, 8);
+
+            // the house, in local coordinates (ground at y=0)
+            const arch = (x, y, w, h) => 'M' + f1(x) + ' ' + f1(y) + 'v' + f1(-(h - w / 2)) + 'a' + f1(w / 2) + ' ' + f1(w / 2) + ' 0 0 1 ' + f1(w) + ' 0v' + f1(h - w / 2) + 'z';
+            const houseWins = [[-40, -14, 7, 18], [-26, -14, 7, 18], [-4, -66, 7, 20], [-4, -28, 8, 20], [18, -14, 7, 18], [32, -14, 7, 18], [39, -56, 5, 12]];
+            let wins = '';
+            houseWins.forEach(([x, y, w, h], i) => { wins += '<path ' + (i % 3 === 1 ? 'class="sc-tw" style="--d:' + (i * 1.3) + 's" ' : '') + 'd="' + arch(x, y, w, h) + '"/>'; });
+            const houseX = 360, houseY = mid.y(360) + 4;
+            const house = '<g transform="translate(' + houseX + ' ' + f1(houseY) + ') scale(1.05)">' +
+                '<path style="fill:url(#hnHouse)" d="M-52 0V-44L-33-64L-14-44V-90L0-120L14-90V-44L33-60L52-44V0Z M36-58V-80L41-96L46-80V-58Z M-40-60h6v-16h-6z"/>' +
+                '<g class="sc-lit" style="filter:drop-shadow(0 0 6px var(--sc-light))">' + wins + '<path d="' + arch(-4, 0, 8, 18) + '" opacity=".8"/></g></g>';
+            let fence = '';
+            for (let x = houseX - 90; x <= houseX + 90; x += 9) { if (Math.abs(x - houseX) < 12) continue; const y = mid.y(x) + 3; fence += 'M' + x + ' ' + f1(y) + 'v-22l-2 -4l2 -3l2 3l-2 4z'; }
+            fence += 'M' + (houseX - 90) + ' ' + f1(mid.y(houseX - 90) - 14) + 'L' + (houseX + 90) + ' ' + f1(mid.y(houseX + 90) - 14);
+
+            let stones = '';
+            [[148, 15], [190, 20], [236, 13], [1210, 14], [1262, 19]].forEach(([x, h], i) => {
+                const y = gnd.y(x) + 4, w = 9 + (i % 2) * 3, tilt = (i - 2) * 2.4;
+                stones += '<path transform="rotate(' + tilt + ' ' + x + ' ' + f1(y) + ')" d="M' + (x - w) + ' ' + f1(y) + 'v-' + h + 'a' + w + ' ' + w + ' 0 0 1 ' + (w * 2) + ' 0v' + h + 'z"/>';
+            });
+
+            // ribbed pumpkins (five overlapping lobes, a curled stem); a few are jack-o'-lanterns with a carved glowing face
             const lobe = (cx, cy, rx, ry) => '<ellipse cx="' + f1(cx) + '" cy="' + f1(cy) + '" rx="' + f1(rx) + '" ry="' + f1(ry) + '"/>';
-            let pumpkins = '', faces = '';
+            let pumpkins = '';
             const patch = [[118, 24, 0], [166, 17, 0], [212, 30, 1], [1236, 20, 0], [1282, 34, 1], [1340, 22, 0], [1394, 28, 0], [1452, 38, 1], [1506, 20, 0]];
             patch.forEach(([x, sz, lit], i) => {
-                const cy = 262 - sz * 0.74, tilt = (r() - 0.5) * 6;
+                const cy = 264 - sz * 0.74, tilt = (r() - 0.5) * 6;
                 let g = '<g transform="translate(' + x + ' ' + f1(cy) + ') rotate(' + f1(tilt) + ')"><g class="' + (lit ? 'sc-pumpkin sc-pumpkin-lit' : 'sc-pumpkin') + '">' +
                     lobe(-sz * 0.74, 0, sz * 0.34, sz * 0.6) + lobe(sz * 0.74, 0, sz * 0.34, sz * 0.6) +
                     lobe(-sz * 0.42, 0, sz * 0.5, sz * 0.74) + lobe(sz * 0.42, 0, sz * 0.5, sz * 0.74) + lobe(0, 0, sz * 0.5, sz * 0.78) + '</g>' +
                     '<path class="sc-stem" d="M' + f1(-sz * 0.06) + ' ' + f1(-sz * 0.7) + ' q' + f1(sz * 0.02) + ' ' + f1(-sz * 0.22) + ' ' + f1(sz * 0.2) + ' ' + f1(-sz * 0.3) + '" stroke-width="' + f1(Math.max(3, sz * 0.14)) + '"/>';
-                if (i === 3) g += '<path class="sc-stem" fill="none" d="M' + f1(sz * 0.1) + ' ' + f1(-sz * 0.74) + ' q' + f1(sz * 0.5) + ' ' + f1(-sz * 0.1) + ' ' + f1(sz * 0.5) + ' ' + f1(sz * 0.3) + ' q' + f1(-sz * 0.05) + ' ' + f1(sz * 0.2) + ' ' + f1(-sz * 0.2) + ' ' + f1(sz * 0.1) + '" stroke-width="1.6"/>';
                 if (lit) {
                     const u = sz;
                     g += '<g class="sc-lit sc-pulse" style="--d:' + f1(i * 0.6) + 's"><path d="M' + f1(-u * 0.4) + ' ' + f1(-u * 0.04) + ' L' + f1(-u * 0.14) + ' ' + f1(-u * 0.04) + ' L' + f1(-u * 0.27) + ' ' + f1(-u * 0.34) + ' Z' +
@@ -426,33 +465,87 @@
                 }
                 pumpkins += g + '</g>';
             });
-            const moon = '<g class="sc-moon"><circle cx="1290" cy="92" r="34"/><g class="sc-crater"><circle cx="1278" cy="84" r="7"/><circle cx="1302" cy="104" r="5"/><circle cx="1294" cy="78" r="3.5"/></g></g>';
-            return moon + '<path class="sc-far" d="' + ridgePath(r, 226, 20, 20) + '"/>' +
-                '<g class="sc-near-stroke" fill="none" stroke-linecap="round">' + tree + '</g>' +
-                '<path class="sc-near" d="' + ridgePath(r, 258, 9, 20) + '"/>' + pumpkins;
+
+            const defs = '<defs>' +
+                lg('hnFar', [[0, mx('var(--sc-moon)', 'var(--sc-far)', 24)], [0.6, 'var(--sc-far)'], [1, 'var(--sc-far)', 0.3]]) +
+                lg('hnMid', [[0, mx('var(--sc-glow)', 'var(--sc-far)', 16)], [1, 'var(--sc-near)']]) +
+                lg('hnHouse', [[0, mx('var(--sc-glow)', 'var(--sc-near)', 14)], [1, 'var(--sc-near)']]) +
+                lg('hnGnd', [[0, mx('var(--sc-glow)', 'var(--sc-near)', 12)], [1, 'var(--sc-near)']]) +
+                lg('hnMist', [[0, 'var(--sc-glow)', 0], [0.55, 'var(--sc-glow)', 0.2], [1, 'var(--sc-glow)', 0]]) +
+                rg('hnMoon', [[0, '#fffbe8'], [0.7, 'var(--sc-moon)'], [1, mx('var(--sc-moon)', '#a58a4a', 70)]], ' cx=".38" cy=".35" r=".75"') +
+                rg('hnHalo', [[0, 'var(--sc-moon)', 0.34], [0.5, 'var(--sc-moon)', 0.1], [1, 'var(--sc-moon)', 0]]) +
+                rg('hnPump', [[0, '#ffa23a'], [0.55, '#d4560c'], [1, '#6b2406']], ' cx=".38" cy=".3" r=".85"') +
+                '</defs>';
+
+            return defs +
+                '<g data-px=".14"><circle style="fill:url(#hnHalo)" cx="1290" cy="96" r="170"/><circle style="fill:url(#hnMoon)" cx="1290" cy="96" r="38"/>' +
+                '<g class="sc-crater"><circle cx="1277" cy="86" r="7"/><circle cx="1303" cy="108" r="5"/><circle cx="1297" cy="80" r="3.5"/></g>' +
+                '<g class="sc-cloud"><ellipse cx="1260" cy="104" rx="120" ry="5"/><ellipse cx="1350" cy="82" rx="90" ry="4"/><ellipse cx="1180" cy="70" rx="70" ry="3.5"/></g></g>' +
+                '<g data-px=".09"><path style="fill:url(#hnFar)" d="' + far.d + '"/></g>' +
+                '<g data-px=".06"><path style="fill:url(#hnMid)" d="' + mid.d + '"/>' + house + '<path class="sc-fence" d="' + fence + '"/></g>' +
+                '<g class="sc-near-stroke" data-px=".04" fill="none" stroke-linecap="round">' + tree + '</g>' +
+                '<rect class="sc-mist" x="-120" y="226" width="1840" height="46" style="fill:url(#hnMist)"/>' +
+                '<g data-px=".02"><path style="fill:url(#hnGnd)" d="' + gnd.d + '"/><path class="sc-stones" d="' + stones + '"/>' + pumpkins + '</g>' +
+                '<rect class="sc-mist sc-mist-b" x="-120" y="248" width="1840" height="34" style="fill:url(#hnMist)"/>';
         },
 
         skyline(r, o) {
-            const layer = (cls, base, minH, maxH, wMin, wMax, lit) => {
-                let bld = '', win = '';
+            // Three planes of city, hazier with distance: rim-lit towers, stepped crowns, blinking beacons and a landmark spire
+            const city = (base, minH, maxH, wMin, wMax, grad, opt) => {
+                let bld = '', rim = '', win = '', det = '';
                 for (let x = -10; x < SCENE_W; ) {
                     const w = wMin + r() * (wMax - wMin), e = edge(x + w / 2), h = (minH + r() * (maxH - minH)) * (0.34 + 0.66 * e);
                     bld += 'M' + f1(x) + ' ' + base + 'v-' + f1(h) + 'h' + f1(w) + 'v' + f1(h) + 'z ';
-                    if (r() > 0.78) bld += 'M' + f1(x + w / 2 - 1) + ' ' + f1(base - h) + 'v-' + f1(14 + r() * 22) + 'h2v' + 20 + 'z ';
-                    if (lit) for (let wy = base - h + 9; wy < base - 8; wy += 11) for (let wx = x + 6; wx < x + w - 8; wx += 9)
-                        if (r() > 0.55) win += '<rect ' + (r() > 0.86 ? 'class="sc-tw" style="--d:' + f1(r() * 6) + 's" ' : '') + 'x="' + f1(wx) + '" y="' + f1(wy) + '" width="4" height="5"/>';
+                    rim += 'M' + f1(x + 0.6) + ' ' + base + 'v-' + f1(h) + 'h' + f1(w - 0.6) + ' ';
+                    let top = h;
+                    if (r() > 0.55) { const cw = w * (0.5 + r() * 0.2), ch = 8 + r() * 20; bld += 'M' + f1(x + (w - cw) / 2) + ' ' + f1(base - h) + 'v-' + f1(ch) + 'h' + f1(cw) + 'v' + f1(ch) + 'z '; top += ch; }
+                    if (opt.detail && r() > 0.66) {
+                        const ax = x + w * (0.3 + r() * 0.4), al = 14 + r() * 24;
+                        det += '<path d="M' + f1(ax) + ' ' + f1(base - top) + 'v-' + f1(al) + '" stroke-width="1.3"/><circle class="sc-pulse sc-beacon" style="--d:' + f1(r() * 3) + 's" cx="' + f1(ax) + '" cy="' + f1(base - top - al) + '" r="2.1"/>';
+                    } else if (opt.detail && r() > 0.8) {
+                        const tx = x + w * 0.5;
+                        det += '<path d="M' + f1(tx - 7) + ' ' + f1(base - top) + 'v-9h14v9z M' + f1(tx - 6) + ' ' + f1(base - top - 9) + 'l6 -7l6 7z"/>';
+                    }
+                    if (opt.lit) for (let wy = base - h + 9; wy < base - 8; wy += 11) for (let wx = x + 6; wx < x + w - 8; wx += 9)
+                        if (r() > 0.5) win += '<rect ' + (r() > 0.88 ? 'class="sc-tw" style="--d:' + f1(r() * 6) + 's" ' : '') + (r() > 0.9 ? 'fill="var(--sc-glow)" ' : '') + 'x="' + f1(wx) + '" y="' + f1(wy) + '" width="4" height="5"/>';
                     x += w + 2 + r() * 5;
                 }
-                return '<path class="' + cls + '" d="' + bld + '"/>' + (lit ? '<g class="sc-lit">' + win + '</g>' : '');
+                return '<path style="fill:url(#' + grad + ')" d="' + bld + '"/>' + (opt.rim ? '<path class="sc-rimline" style="opacity:' + opt.rim + '" d="' + rim + '"/>' : '') +
+                    (opt.lit ? '<g class="sc-lit sc-skywin">' + win + '</g>' : '') + (det ? '<g class="sc-near-stroke sc-det" fill="none">' + det + '</g>' : '');
             };
-            return '<path class="sc-far" d="' + ridgePath(r, 250, 8, 24) + '"/>' + layer('sc-far2', 262, 40, 110, 26, 52, false) + layer('sc-near', 272, 44, 150, 30, 62, true);
+            const far = softRidge(r, 252, 6, 40);
+            const L = 1180, LH = 188;
+            const landmark = '<path style="fill:url(#skMid)" d="M' + (L - 9) + ' 266V' + (266 - LH * 0.55) + 'L' + (L - 3) + ' ' + (266 - LH * 0.78) + 'L' + L + ' ' + (266 - LH) + 'L' + (L + 3) + ' ' + (266 - LH * 0.78) + 'L' + (L + 9) + ' ' + (266 - LH * 0.55) + 'V266Z"/>' +
+                '<ellipse style="fill:url(#skMid)" cx="' + L + '" cy="' + (266 - LH * 0.6) + '" rx="15" ry="6"/><circle class="sc-pulse sc-beacon" cx="' + L + '" cy="' + (266 - LH - 2) + '" r="2.6"/>';
+            const defs = '<defs>' +
+                lg('skFar', [[0, mx('var(--sc-glow)', 'var(--sc-far)', 34)], [1, 'var(--sc-far)', 0.35]]) +
+                lg('skMid', [[0, mx('var(--sc-glow)', 'var(--sc-far2)', 22)], [0.7, 'var(--sc-far2)'], [1, 'var(--sc-far2)', 0.5]]) +
+                lg('skNear', [[0, mx('var(--sc-glow)', 'var(--sc-near)', 12)], [0.5, 'var(--sc-near)'], [1, 'var(--sc-near)']]) +
+                lg('skHaze', [[0, 'var(--sc-glow)', 0], [0.6, 'var(--sc-glow)', 0.22], [1, 'var(--sc-glow)', 0.05]]) +
+                rg('skGlow', [[0, 'var(--sc-glow)', 0.38], [1, 'var(--sc-glow)', 0]]) +
+                '</defs>';
+            return defs +
+                '<ellipse style="fill:url(#skGlow)" cx="800" cy="285" rx="760" ry="90"/>' +
+                '<g data-px=".1"><path style="fill:url(#skFar)" d="' + far.d + '"/>' + city(262, 60, 150, 14, 30, 'skFar', { rim: 0.2 }) + '</g>' +
+                '<rect x="0" y="150" width="1600" height="130" style="fill:url(#skHaze)"/>' +
+                '<g data-px=".06">' + city(268, 50, 128, 24, 46, 'skMid', { rim: 0.35, lit: true }) + landmark + '</g>' +
+                '<g data-px=".03">' + city(276, 46, 150, 30, 62, 'skNear', { rim: 0.5, lit: true, detail: true }) + '</g>';
         },
 
         hills(r, o) {
-            // Misty emerald hills under a rainbow, with a pot of gold at the rainbow's foot. Fine grass, no clip art.
+            // Misty emerald hills under a soft rainbow, round hedgerow trees, a thatched cottage and a pot of gold
             const bands = ['#e74c3c', '#f39c12', '#f7dc6f', '#58d68d', '#5dade2', '#8e7cc3'];
-            const rainbow = bands.map((c, i) => { const R = 215 - i * 9; return '<path d="M ' + (1330 - R) + ' 262 A ' + R + ' ' + R + ' 0 0 1 ' + (1330 + R) + ' 262" fill="none" stroke="' + c + '" stroke-width="8"/>'; }).join('');
-            const far = ridgeFn(r, 214, 26, 20), mid = ridgeFn(r, 238, 20, 20), near = ridgeFn(r, 256, 12, 20);
+            const rainbow = bands.map((c, i) => { const R = 228 - i * 9; return '<path d="M ' + (1330 - R) + ' 268 A ' + R + ' ' + R + ' 0 0 1 ' + (1330 + R) + ' 268" fill="none" stroke="' + c + '" stroke-width="8.5"/>'; }).join('');
+            const far = softRidge(r, 214, 26, 40), mid = softRidge(r, 238, 20, 40), near = softRidge(r, 258, 12, 40);
+            const blobTrees = (ridge, from, to, gap, sMin, sMax, grad) => {
+                let t = '';
+                for (let x = from; x < to; x += gap * (0.7 + r() * 0.8)) {
+                    if (edge(x) < 0.1 && r() > 0.5) continue;
+                    const s = sMin + r() * (sMax - sMin), y = ridge.y(x) + 2;
+                    t += '<circle cx="' + f1(x) + '" cy="' + f1(y - s * 0.8) + '" r="' + f1(s) + '"/><circle cx="' + f1(x - s * 0.55) + '" cy="' + f1(y - s * 0.45) + '" r="' + f1(s * 0.68) + '"/><circle cx="' + f1(x + s * 0.6) + '" cy="' + f1(y - s * 0.5) + '" r="' + f1(s * 0.7) + '"/><rect x="' + f1(x - 1.2) + '" y="' + f1(y - s * 0.4) + '" width="2.4" height="' + f1(s * 0.5) + '"/>';
+                }
+                return '<g style="fill:url(#' + grad + ')">' + t + '</g>';
+            };
             let grass = '';
             for (let x = 14; x < SCENE_W; x += 20 + r() * 26) {
                 if (edge(x) < 0.12 && r() > 0.4) continue;
@@ -463,33 +556,125 @@
                 }
             }
             let motes = '';
-            for (let i = 0; i < 22; i++) motes += '<circle class="sc-tw" style="--d:' + f1(r() * 6) + 's" cx="' + f1(380 + r() * 1100) + '" cy="' + f1(150 + r() * 100) + '" r="' + f1(1 + r() * 1.3) + '"/>';
+            for (let i = 0; i < 26; i++) motes += '<circle class="sc-tw" style="--d:' + f1(r() * 6) + 's" cx="' + f1(300 + r() * 1100) + '" cy="' + f1(150 + r() * 110) + '" r="' + f1(1 + r() * 1.3) + '"/>';
+
+            // thatched cottage on the middle hill
+            const cx = 400, cy = mid.y(400) + 3;
+            const cottage = '<g transform="translate(' + cx + ' ' + f1(cy) + ')">' +
+                '<ellipse class="sc-spill" cx="0" cy="3" rx="60" ry="10"/>' +
+                '<path style="fill:url(#hlWall)" d="M-30 0V-26H30V0Z"/><path style="fill:url(#hlThatch)" d="M-38 -22Q-30 -30 -14 -42Q0 -52 14 -42Q30 -30 38 -22Q22 -27 0 -27Q-22 -27 -38 -22Z M-36 -22Q-34 -17 -28 -16L-30 -23Z"/>' +
+                '<rect style="fill:#3a2616" x="14" y="-56" width="9" height="20"/>' +
+                '<path style="fill:#2b1a0e" d="M8 0V-14a5 5 0 0 1 10 0V0Z"/><circle class="sc-glowhalo" cx="-14" cy="-13" r="22"/>' +
+                '<rect class="sc-window sc-flicker" x="-23" y="-19" width="14" height="12" rx="2"/><path class="sc-mullion" d="M-16 -19v12M-23 -13h14"/>' +
+                smokeAt(18, -60) + '</g>';
             const potX = 1100;
-            const pot = '<g class="sc-near"><path d="M' + (potX - 20) + ' 262c-3-16 3-27 20-27s23 11 20 27z"/><rect x="' + (potX - 26) + '" y="232" width="52" height="6" rx="3"/></g>' +
-                '<g class="sc-lit sc-pulse"><circle cx="' + (potX - 10) + '" cy="230" r="5"/><circle cx="' + (potX + 1) + '" cy="227" r="5"/><circle cx="' + (potX + 12) + '" cy="230" r="5"/></g>' ;
-            return '<g class="sc-rainbow" opacity=".16">' + rainbow + '</g><path class="sc-far" d="' + far.path + '"/><path class="sc-far2" d="' + mid.path + '"/><g class="sc-lit sc-sparkle">' + motes + '</g>' +
-                '<path class="sc-near" d="' + near.path + '"/><path class="sc-grass" d="' + grass + '"/>' + pot;
+            const pot = '<g class="sc-near"><path d="M' + (potX - 20) + ' 264c-3-16 3-27 20-27s23 11 20 27z"/><rect x="' + (potX - 26) + '" y="234" width="52" height="6" rx="3"/></g>' +
+                '<circle cx="' + potX + '" cy="228" r="46" style="fill:url(#hlGold)"/>' +
+                '<g class="sc-lit sc-pulse"><circle cx="' + (potX - 10) + '" cy="231" r="5"/><circle cx="' + (potX + 1) + '" cy="227" r="5"/><circle cx="' + (potX + 12) + '" cy="231" r="5"/></g>';
+            const defs = '<defs>' +
+                lg('scnWin', [[0, '#fff1c4'], [1, 'var(--sc-light)']]) + rg('scnSpill', [[0, 'var(--sc-light)', 0.5], [1, 'var(--sc-light)', 0]]) +
+                lg('hlFar', [[0, mx('var(--sc-glow)', 'var(--sc-far)', 26)], [0.65, 'var(--sc-far)'], [1, 'var(--sc-far)', 0.3]]) +
+                lg('hlMid', [[0, mx('var(--sc-glow)', 'var(--sc-far2)', 20)], [1, 'var(--sc-far2)']]) +
+                lg('hlNear', [[0, mx('var(--sc-glow)', 'var(--sc-near)', 22)], [1, 'var(--sc-near)']]) +
+                lg('hlTree', [[0, mx('var(--sc-glow)', 'var(--sc-far2)', 22)], [1, 'var(--sc-near)']], 'h') +
+                lg('hlTreeFar', [[0, mx('var(--sc-glow)', 'var(--sc-far)', 22)], [1, 'var(--sc-far2)']], 'h') +
+                lg('hlWall', [[0, '#cdb892'], [1, '#6e5a40']]) + lg('hlThatch', [[0, '#9a7a45'], [1, '#4f3a1c']]) +
+                lg('hlMist', [[0, 'var(--sc-glow)', 0], [0.55, 'var(--sc-glow)', 0.2], [1, 'var(--sc-glow)', 0]]) +
+                rg('hlGold', [[0, 'var(--sc-light)', 0.4], [1, 'var(--sc-light)', 0]]) +
+                '</defs>';
+            return defs +
+                '<g class="sc-rainbow" data-px=".13" opacity=".2" style="filter:blur(1.2px)">' + rainbow + '</g>' +
+                '<g data-px=".1"><path style="fill:url(#hlFar)" d="' + far.d + '"/></g>' +
+                '<rect class="sc-mist" x="-120" y="204" width="1840" height="50" style="fill:url(#hlMist)"/>' +
+                '<g data-px=".07"><path style="fill:url(#hlMid)" d="' + mid.d + '"/>' + blobTrees(mid, 40, 1600, 62, 9, 16, 'hlTreeFar') + cottage + '</g>' +
+                '<g data-px=".04"><path style="fill:url(#hlNear)" d="' + near.d + '"/>' + blobTrees(near, 20, 1600, 130, 14, 24, 'hlTree') + '</g>' +
+                '<g class="sc-lit sc-sparkle">' + motes + '</g>' +
+                '<path class="sc-grass" d="' + grass + '"/>' + pot;
         },
 
         sunrise(r, o) {
+            // First light over layered, misty ridges and a still lake with the sun's reflection
             let rays = '';
-            for (let i = 0; i < 15; i++) { const a = Math.PI + (i + 0.5) * Math.PI / 15; rays += '<path d="M' + f1(1290 + Math.cos(a) * 52) + ' ' + f1(244 + Math.sin(a) * 52) + 'L' + f1(1290 + Math.cos(a) * 120) + ' ' + f1(244 + Math.sin(a) * 120) + '"/>'; }
-            const bird = (x, y, s) => '<path transform="translate(' + x + ' ' + y + ') scale(' + s + ')" d="M-9 0q4.5-7 9 0q4.5-7 9 0" fill="none" stroke-width="1.6"/>';
-            return '<g class="sc-rays" stroke-linecap="round" fill="none" stroke-width="2">' + rays + '</g><circle class="sc-sun" cx="1290" cy="244" r="40"/>' +
-                '<g class="sc-bird">' + bird(1170, 130, 1.1) + bird(1212, 108, 0.85) + bird(1380, 140, 0.95) + '</g>' +
-                '<path class="sc-far" d="' + ridgePath(r, 226, 24, 20) + '"/><path class="sc-far2" d="' + ridgePath(r, 244, 18, 20) + '"/><path class="sc-near" d="' + ridgePath(r, 260, 10, 20) + '"/>';
+            for (let i = 0; i < 12; i++) {
+                const a = Math.PI + (0.12 + i * 0.075 * Math.PI), a2 = a + 0.028, R = 280;
+                rays += '<path d="M1290 222L' + f1(1290 + Math.cos(a) * R) + ' ' + f1(222 + Math.sin(a) * R) + 'L' + f1(1290 + Math.cos(a2) * R) + ' ' + f1(222 + Math.sin(a2) * R) + 'Z"/>';
+            }
+            const r1 = softRidge(r, 214, 30, 40), r2 = softRidge(r, 232, 22, 40), r3 = softRidge(r, 248, 14, 40);
+            // lake: the sun's reflection as a column of shrinking, shimmering bars
+            let refl = '';
+            for (let i = 0; i < 7; i++) refl += '<rect class="sc-shimmer" style="--d:' + f1(i * 0.5) + 's" x="' + f1(1290 - (46 - i * 5)) + '" y="' + (258 + i * 3.4) + '" width="' + (92 - i * 10) + '" height="1.6" rx=".8"/>';
+            const bird = (x, y, s, d) => '<path class="sc-flap" style="--d:' + d + 's" transform="translate(' + x + ' ' + y + ') scale(' + s + ')" d="M-9 0q4.5-7 9 0q4.5-7 9 0" fill="none" stroke-width="1.5"/>';
+            const lone = '<g style="fill:url(#srTree)"><path d="M' + 520 + ' ' + f1(r2.y(520) + 2) + 'v-30"/><path stroke="none" d="M512 ' + f1(r2.y(520) - 26) + 'q8 -22 16 0q8 2 -3 10q10 8 -4 12h-10q-14 -4 -3 -12q-11 -8 4 -10z"/></g>';
+            const defs = '<defs>' +
+                lg('srR1', [[0, mx('var(--sc-glow)', 'var(--sc-far)', 40)], [0.7, 'var(--sc-far)'], [1, 'var(--sc-far)', 0.3]]) +
+                lg('srR2', [[0, mx('var(--sc-glow)', 'var(--sc-far2)', 30)], [1, 'var(--sc-far2)']]) +
+                lg('srR3', [[0, mx('var(--sc-glow)', 'var(--sc-near)', 22)], [1, 'var(--sc-near)']]) +
+                lg('srLake', [[0, mx('var(--sc-light)', 'var(--sc-far2)', 16)], [1, 'var(--sc-near)']]) +
+                lg('srTree', [[0, 'var(--sc-far2)'], [1, 'var(--sc-near)']]) +
+                lg('srRay', [[0, 'var(--sc-light)', 0.2], [1, 'var(--sc-light)', 0]]) +
+                lg('srMist', [[0, 'var(--sc-light)', 0], [0.55, 'var(--sc-light)', 0.2], [1, 'var(--sc-light)', 0]]) +
+                rg('srHalo', [[0, 'var(--sc-light)', 0.5], [0.4, 'var(--sc-light)', 0.16], [1, 'var(--sc-light)', 0]]) +
+                rg('srSun', [[0, '#fffbe6'], [0.7, 'var(--sc-light)'], [1, mx('var(--sc-light)', '#e8a23a', 70)]]) +
+                '</defs>';
+            return defs +
+                '<g data-px=".14"><circle style="fill:url(#srHalo)" cx="1290" cy="222" r="220"/><g class="sc-rays2" style="fill:url(#srRay)">' + rays + '</g><circle style="fill:url(#srSun)" cx="1290" cy="222" r="40"/></g>' +
+                '<g class="sc-bird" data-px=".12">' + bird(1170, 128, 1.1, 0) + bird(1212, 106, 0.85, 0.5) + bird(1380, 138, 0.95, 1) + bird(1120, 150, 0.7, 1.5) + '</g>' +
+                '<g data-px=".1"><path style="fill:url(#srR1)" d="' + r1.d + '"/></g>' +
+                '<rect class="sc-mist" x="-120" y="206" width="1840" height="46" style="fill:url(#srMist)"/>' +
+                '<g data-px=".06"><path style="fill:url(#srR2)" d="' + r2.d + '"/>' + lone + '</g>' +
+                '<g data-px=".03"><path style="fill:url(#srR3)" d="' + r3.d + '"/></g>' +
+                '<rect x="-60" y="256" width="1720" height="30" style="fill:url(#srLake)" opacity=".85"/><g class="sc-reflect">' + refl + '</g>';
         },
 
         orchard(r, o) {
-            let trees = '', pumpkins = '', leaves = '';
-            for (let x = 40; x < SCENE_W; x += 80 + r() * 90) {
-                const e = edge(x); if (e < 0.25 && r() > 0.3) continue;
-                const s = (34 + r() * 34) * (0.45 + 0.55 * e), th = 30 + s * 0.9, b = 262;
-                trees += '<path d="M' + f1(x - 3) + ' ' + b + 'v-' + f1(th) + 'h6v' + f1(th) + 'z"/><circle cx="' + f1(x) + '" cy="' + f1(b - th - s * 0.6) + '" r="' + f1(s) + '"/><circle cx="' + f1(x - s * 0.7) + '" cy="' + f1(b - th - s * 0.1) + '" r="' + f1(s * 0.66) + '"/><circle cx="' + f1(x + s * 0.7) + '" cy="' + f1(b - th - s * 0.15) + '" r="' + f1(s * 0.7) + '"/>';
-                if (r() > 0.45) leaves += '<g class="sc-lit sc-pulse" style="--d:' + f1(r() * 5) + 's"><circle cx="' + f1(x + (r() - 0.5) * s) + '" cy="' + f1(b - th - s * 0.5 + (r() - 0.5) * s) + '" r="3"/></g>';
+            // A hazy autumn orchard: painted maple and apple canopies, a red barn with a lit loft, haybales and pumpkins
+            const far = softRidge(r, 222, 24, 40), mid = softRidge(r, 244, 16, 40), near = softRidge(r, 262, 8, 40);
+            const cols = ['orA', 'orB', 'orC', 'orD'];
+            const tree = (x, b, s, grad) => {
+                const th = 26 + s * 0.8;
+                const ccy = b - th - s * 0.5;
+                return '<path style="fill:#2a170a" d="M' + f1(x - 3) + ' ' + f1(b) + 'q1.5 -' + f1(th * 0.5) + ' 0 -' + f1(th) + 'h6q-1.5 ' + f1(th * 0.5) + ' 0 ' + f1(th) + 'z"/>' +
+                    '<g style="fill:url(#' + grad + ')"><circle cx="' + f1(x) + '" cy="' + f1(ccy) + '" r="' + f1(s) + '"/><circle cx="' + f1(x - s * 0.72) + '" cy="' + f1(ccy + s * 0.38) + '" r="' + f1(s * 0.68) + '"/><circle cx="' + f1(x + s * 0.74) + '" cy="' + f1(ccy + s * 0.34) + '" r="' + f1(s * 0.7) + '"/><circle cx="' + f1(x - s * 0.1) + '" cy="' + f1(ccy - s * 0.55) + '" r="' + f1(s * 0.6) + '"/></g>' +
+                    '<circle cx="' + f1(x - s * 0.3) + '" cy="' + f1(ccy - s * 0.3) + '" r="' + f1(s * 0.42) + '" fill="#ffd27a" opacity=".13"/>';
+            };
+            let farT = '', nearT = '', fall = '';
+            for (let x = 30; x < SCENE_W; x += 70 + r() * 70) { if (edge(x) < 0.2 && r() > 0.3) continue; farT += tree(x, mid.y(x) + 2, (20 + r() * 14) * (0.5 + 0.5 * edge(x)), cols[Math.floor(r() * 4)]); }
+            for (let x = 60; x < SCENE_W; x += 100 + r() * 110) {
+                const e = edge(x); if (e < 0.3 && r() > 0.25) continue;
+                if (x > 1130 && x < 1330) continue; // the barn's yard
+                nearT += tree(x, near.y(x) + 3, (30 + r() * 22) * (0.5 + 0.5 * e), cols[Math.floor(r() * 4)]);
+                if (r() > 0.4) fall += '<g class="sc-lit sc-pulse" style="--d:' + f1(r() * 5) + 's"><circle cx="' + f1(x + (r() - 0.5) * 50) + '" cy="' + f1(near.y(x) + 4 + r() * 8) + '" r="2"/></g>';
             }
-            for (let x = 110; x < SCENE_W; x += 150 + r() * 120) if (edge(x) > 0.3) pumpkins += '<ellipse cx="' + f1(x) + '" cy="254" rx="' + f1(11 + r() * 6) + '" ry="9"/>';
-            return '<path class="sc-far" d="' + ridgePath(r, 224, 24, 20) + '"/><path class="sc-far2" d="' + ridgePath(r, 242, 18, 20) + '"/><g class="sc-far2">' + trees + '</g><path class="sc-near" d="' + ridgePath(r, 258, 10, 20) + '"/><g class="sc-near">' + pumpkins + '</g>' + leaves;
+            // the barn
+            const bx = 1230, by = mid.y(1230) + 4;
+            const barn = '<g transform="translate(' + bx + ' ' + f1(by) + ')">' +
+                '<ellipse class="sc-spill" cx="0" cy="3" rx="80" ry="12"/>' +
+                '<path style="fill:url(#orBarn)" d="M-40 0V-34L-30 -50Q0 -66 30 -50L40 -34V0Z"/>' +
+                '<path style="fill:#2a120a" d="M-44 -34L-32 -54Q0 -70 32 -54L44 -34L40 -34L30 -50Q0 -64 -30 -50L-40 -34Z"/>' +
+                '<rect style="fill:#e8dcc4" x="-11" y="-26" width="22" height="26" rx="1"/><path d="M-11 -26L11 0M11 -26L-11 0M-11 -26h22v26h-22z" stroke="#7b2a18" stroke-width="2" fill="none"/>' +
+                '<circle class="sc-glowhalo" cx="0" cy="-42" r="16"/><rect class="sc-window sc-flicker" x="-5" y="-47" width="10" height="9" rx="1.5"/>' +
+                '<path style="fill:url(#orBarn)" d="M52 0V-58h14V0Z"/><path style="fill:#2a120a" d="M50 -58Q59 -72 68 -58Z"/></g>';
+            let hay = '', fence = '';
+            [[1160, 0], [1185, 0], [1172, -13]].forEach(([x, up]) => { hay += '<rect x="' + x + '" y="' + f1(near.y(x) - 11 + up) + '" width="22" height="12" rx="3"/>'; });
+            for (let x = 1100; x <= 1360; x += 26) { const y = near.y(x) + 2; fence += 'M' + x + ' ' + f1(y) + 'v-17'; }
+            fence += 'M1100 ' + f1(near.y(1100) - 12) + 'L1360 ' + f1(near.y(1360) - 12) + 'M1100 ' + f1(near.y(1100) - 6) + 'L1360 ' + f1(near.y(1360) - 6);
+            let pumps = '';
+            for (let x = 110; x < SCENE_W; x += 150 + r() * 120) if (edge(x) > 0.3) pumps += '<ellipse style="fill:url(#orPump)" cx="' + f1(x) + '" cy="' + f1(near.y(x) + 2) + '" rx="' + f1(11 + r() * 6) + '" ry="9"/>';
+            const defs = '<defs>' +
+                lg('scnWin', [[0, '#fff1c4'], [1, 'var(--sc-light)']]) + rg('scnSpill', [[0, 'var(--sc-light)', 0.5], [1, 'var(--sc-light)', 0]]) +
+                lg('orFar', [[0, mx('var(--sc-light)', 'var(--sc-far)', 22)], [0.65, 'var(--sc-far)'], [1, 'var(--sc-far)', 0.3]]) +
+                lg('orMid', [[0, mx('var(--sc-glow)', 'var(--sc-far2)', 20)], [1, 'var(--sc-far2)']]) +
+                lg('orNear', [[0, mx('var(--sc-glow)', 'var(--sc-near)', 20)], [1, 'var(--sc-near)']]) +
+                rg('orA', [[0, '#f0a43a'], [1, '#a8501a']], ' cx=".4" cy=".35" r=".8"') + rg('orB', [[0, '#d8662a'], [1, '#7e2c12']], ' cx=".4" cy=".35" r=".8"') +
+                rg('orC', [[0, '#f3c653'], [1, '#b1731c']], ' cx=".4" cy=".35" r=".8"') + rg('orD', [[0, '#b84a24'], [1, '#5e1f10']], ' cx=".4" cy=".35" r=".8"') +
+                lg('orBarn', [[0, '#a8321f'], [1, '#4e150c']]) + rg('orPump', [[0, '#ffa23a'], [1, '#8a3a08']], ' cx=".4" cy=".3" r=".85"') +
+                lg('orMist', [[0, 'var(--sc-glow)', 0], [0.55, 'var(--sc-glow)', 0.18], [1, 'var(--sc-glow)', 0]]) +
+                '</defs>';
+            return defs +
+                '<g data-px=".1"><path style="fill:url(#orFar)" d="' + far.d + '"/></g>' +
+                '<rect class="sc-mist" x="-120" y="214" width="1840" height="46" style="fill:url(#orMist)"/>' +
+                '<g data-px=".06"><path style="fill:url(#orMid)" d="' + mid.d + '"/>' + farT + barn + '</g>' +
+                '<g data-px=".03"><path style="fill:url(#orNear)" d="' + near.d + '"/>' + nearT + '<path class="sc-fence" d="' + fence + '"/><g class="sc-hay">' + hay + '</g>' + pumps + fall + '</g>';
         }
     };
 
