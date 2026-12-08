@@ -7,7 +7,7 @@
  *   accent    colour for the ornament, message, favicon and toggle when there's no palette
  *   effects   ambient animation (drifting leaves/snow/etc., bats in the hero)
  *   scene     a silhouette horizon behind the hero ({ type, glow, far, far2, near, light, moon, snow }); types: pines,
- *             haunt, skyline, hills, sunrise, orchard. Procedural and seeded; decorative only
+ *             haunt, skyline, hills, sunrise. Procedural and seeded; decorative only
  *   ornament  line-art icon (stroke-only SVG paths, 24×24 grid) used in the message card and the favicon
  *   ornamentText  a short neon greeting above the message card (fn of the active date → line or lines)
  *   signColor colour of the message card and greeting (defaults to the theme accent)
@@ -619,57 +619,6 @@
                 '<g><path style="fill:url(#srR2)" d="' + r2.d + '"/>' + lone + '</g>' +
                 '<g><path style="fill:url(#srR3)" d="' + r3.d + '"/></g>' +
                 '<rect x="-60" y="256" width="1720" height="30" style="fill:url(#srLake)" opacity=".85"/><g class="sc-reflect">' + refl + '</g>';
-        },
-
-        orchard(r, o) {
-            // A hazy autumn orchard: painted maple and apple canopies, a red barn with a lit loft, haybales and pumpkins
-            const far = softRidge(r, 222, 24, 40), mid = softRidge(r, 244, 16, 40), near = softRidge(r, 262, 8, 40);
-            const cols = ['orA', 'orB', 'orC', 'orD'];
-            const tree = (x, b, s, grad) => {
-                const th = 26 + s * 0.8;
-                const ccy = b - th - s * 0.5;
-                return '<path style="fill:#2a170a" d="M' + f1(x - 3) + ' ' + f1(b) + 'q1.5 -' + f1(th * 0.5) + ' 0 -' + f1(th) + 'h6q-1.5 ' + f1(th * 0.5) + ' 0 ' + f1(th) + 'z"/>' +
-                    '<g style="fill:url(#' + grad + ')"><circle cx="' + f1(x) + '" cy="' + f1(ccy) + '" r="' + f1(s) + '"/><circle cx="' + f1(x - s * 0.72) + '" cy="' + f1(ccy + s * 0.38) + '" r="' + f1(s * 0.68) + '"/><circle cx="' + f1(x + s * 0.74) + '" cy="' + f1(ccy + s * 0.34) + '" r="' + f1(s * 0.7) + '"/><circle cx="' + f1(x - s * 0.1) + '" cy="' + f1(ccy - s * 0.55) + '" r="' + f1(s * 0.6) + '"/></g>' +
-                    '<circle cx="' + f1(x - s * 0.3) + '" cy="' + f1(ccy - s * 0.3) + '" r="' + f1(s * 0.42) + '" fill="#ffd27a" opacity=".13"/>';
-            };
-            let farT = '', nearT = '', fall = '';
-            for (let x = 30; x < SCENE_W; x += 70 + r() * 70) { if (edge(x) < 0.2 && r() > 0.3) continue; farT += tree(x, mid.y(x) + 2, (20 + r() * 14) * (0.5 + 0.5 * edge(x)), cols[Math.floor(r() * 4)]); }
-            for (let x = 60; x < SCENE_W; x += 100 + r() * 110) {
-                const e = edge(x); if (e < 0.3 && r() > 0.25) continue;
-                if (x > 1130 && x < 1330) continue; // the barn's yard
-                nearT += tree(x, near.y(x) + 3, (30 + r() * 22) * (0.5 + 0.5 * e), cols[Math.floor(r() * 4)]);
-                if (r() > 0.4) fall += '<g class="sc-lit sc-pulse" style="--d:' + f1(r() * 5) + 's"><circle cx="' + f1(x + (r() - 0.5) * 50) + '" cy="' + f1(near.y(x) + 4 + r() * 8) + '" r="2"/></g>';
-            }
-            // the barn
-            const bx = 1230, by = mid.y(1230) + 4;
-            const barn = '<g transform="translate(' + bx + ' ' + f1(by) + ')">' +
-                '<ellipse class="sc-spill" cx="0" cy="3" rx="80" ry="12"/>' +
-                '<path style="fill:url(#orBarn)" d="M-40 0V-34L-30 -50Q0 -66 30 -50L40 -34V0Z"/>' +
-                '<path style="fill:#2a120a" d="M-44 -34L-32 -54Q0 -70 32 -54L44 -34L40 -34L30 -50Q0 -64 -30 -50L-40 -34Z"/>' +
-                '<rect style="fill:#e8dcc4" x="-11" y="-26" width="22" height="26" rx="1"/><path d="M-11 -26L11 0M11 -26L-11 0M-11 -26h22v26h-22z" stroke="#7b2a18" stroke-width="2" fill="none"/>' +
-                '<circle class="sc-glowhalo" cx="0" cy="-42" r="16"/><rect class="sc-window sc-flicker" x="-5" y="-47" width="10" height="9" rx="1.5"/>' +
-                '<path style="fill:url(#orBarn)" d="M52 0V-58h14V0Z"/><path style="fill:#2a120a" d="M50 -58Q59 -72 68 -58Z"/></g>';
-            let hay = '', fence = '';
-            [[1160, 0], [1185, 0], [1172, -13]].forEach(([x, up]) => { hay += '<rect x="' + x + '" y="' + f1(near.y(x) - 11 + up) + '" width="22" height="12" rx="3"/>'; });
-            for (let x = 1100; x <= 1360; x += 26) { const y = near.y(x) + 2; fence += 'M' + x + ' ' + f1(y) + 'v-17'; }
-            fence += 'M1100 ' + f1(near.y(1100) - 12) + 'L1360 ' + f1(near.y(1360) - 12) + 'M1100 ' + f1(near.y(1100) - 6) + 'L1360 ' + f1(near.y(1360) - 6);
-            let pumps = '';
-            for (let x = 110; x < SCENE_W; x += 150 + r() * 120) if (edge(x) > 0.3) pumps += '<ellipse style="fill:url(#orPump)" cx="' + f1(x) + '" cy="' + f1(near.y(x) + 2) + '" rx="' + f1(11 + r() * 6) + '" ry="9"/>';
-            const defs = '<defs>' +
-                lg('scnWin', [[0, '#fff1c4'], [1, 'var(--sc-light)']]) + rg('scnSpill', [[0, 'var(--sc-light)', 0.5], [1, 'var(--sc-light)', 0]]) +
-                lg('orFar', [[0, mx('var(--sc-light)', 'var(--sc-far)', 22)], [0.65, 'var(--sc-far)'], [1, 'var(--sc-far)', 0.3]]) +
-                lg('orMid', [[0, mx('var(--sc-glow)', 'var(--sc-far2)', 20)], [1, 'var(--sc-far2)']]) +
-                lg('orNear', [[0, mx('var(--sc-glow)', 'var(--sc-near)', 20)], [1, 'var(--sc-near)']]) +
-                rg('orA', [[0, '#f0a43a'], [1, '#a8501a']], ' cx=".4" cy=".35" r=".8"') + rg('orB', [[0, '#d8662a'], [1, '#7e2c12']], ' cx=".4" cy=".35" r=".8"') +
-                rg('orC', [[0, '#f3c653'], [1, '#b1731c']], ' cx=".4" cy=".35" r=".8"') + rg('orD', [[0, '#b84a24'], [1, '#5e1f10']], ' cx=".4" cy=".35" r=".8"') +
-                lg('orBarn', [[0, '#a8321f'], [1, '#4e150c']]) + rg('orPump', [[0, '#ffa23a'], [1, '#8a3a08']], ' cx=".4" cy=".3" r=".85"') +
-                lg('orMist', [[0, 'var(--sc-glow)', 0], [0.55, 'var(--sc-glow)', 0.18], [1, 'var(--sc-glow)', 0]]) +
-                '</defs>';
-            return defs +
-                '<g><path style="fill:url(#orFar)" d="' + far.d + '"/></g>' +
-                '<rect class="sc-mist" x="-120" y="214" width="1840" height="46" style="fill:url(#orMist)"/>' +
-                '<g><path style="fill:url(#orMid)" d="' + mid.d + '"/>' + farT + barn + '</g>' +
-                '<g><path style="fill:url(#orNear)" d="' + near.d + '"/>' + nearT + '<path class="sc-fence" d="' + fence + '"/><g class="sc-hay">' + hay + '</g>' + pumps + fall + '</g>';
         }
     };
 
@@ -884,7 +833,6 @@
         },
         {
             id: 'thanksgiving',
-            scene: { type: 'orchard', glow: '#E8871E', far: '#2b1607', far2: '#1c0e05', near: '#0d0703', light: '#FFB347' },
             name: 'Thanksgiving',
             priority: 10,
             accent: '#E8871E',
