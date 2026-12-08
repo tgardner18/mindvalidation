@@ -271,7 +271,7 @@
     function effectsOf(t) {
         const out = [];
         (t.effects || []).forEach(e => out.push(e.type === 'drift' ? e.preset : e.type));
-        if (t.ornament || t.ornamentText) out.push('sign');
+        if (t.scene) out.push('scene: ' + t.scene.type); if (t.ornamentText) out.push('greeting');
         if (t.snowman) out.push('snowman'); if (t.cobwebs) out.push('cobwebs');
         return out;
     }

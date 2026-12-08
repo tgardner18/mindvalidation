@@ -6,11 +6,11 @@
  *             (full skin = every role; accent skin = just primary/neon). Must pass checkContrast().
  *   accent    colour for the ornament, message, favicon and toggle when there's no palette
  *   effects   ambient animation (drifting leaves/snow/etc., bats in the hero)
- *   ornament  a neon sign hanging from the header on two wires (stroke-only SVG paths, 24×24 grid). It is
- *             positioned absolutely, so it never moves the hero headline
- *   ornamentText  a neon text sign in the ornament's place instead (fn of the active date → line or lines);
- *             with an ornament too, the text sits small above the ornament's artwork on one sign
- *   signColor colour of the hanging sign and the message card (defaults to the theme accent)
+ *   scene     a silhouette horizon behind the hero ({ type, glow, far, far2, near, light, moon, snow }); types: pines,
+ *             haunt, skyline, hills, sunrise, orchard. Procedural and seeded; decorative only
+ *   ornament  line-art icon (stroke-only SVG paths, 24×24 grid) used in the message card and the favicon
+ *   ornamentText  a short neon greeting above the message card (fn of the active date → line or lines)
+ *   signColor colour of the message card and greeting (defaults to the theme accent)
  *   icon      favicon artwork when it differs from the ornament
  *   message   one line of seasonal copy under the hero lede (above the fold). Set approved: false to keep a
  *             draft out of the live site until it has been signed off
@@ -153,11 +153,176 @@
             '<path d="M6 6l1.8 1.8M16.2 16.2L18 18M18 6l-1.8 1.8M7.8 16.2L6 18"/>'
     };
 
+    // ---------- Hero scenes: a quiet silhouette horizon that stands behind the hero content ----------
+    // Procedural and seeded, so a theme always draws the same landscape. 1600x280 viewBox, anchored to the
+    // bottom-centre; the middle stays low so the headline area is never crowded. Colours come from theme.scene.
+    const SCENE_W = 1600, SCENE_H = 280;
+    function seeded(seed) {
+        let a = seed >>> 0;
+        return () => {
+            a = (a + 0x6D2B79F5) >>> 0;
+            let t = a;
+            t = Math.imul(t ^ (t >>> 15), t | 1);
+            t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+            return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
+    }
+    const f1 = n => Math.round(n * 10) / 10;
+    // weight: 0 in the middle of the page, 1 at the edges (keeps the centre calm)
+    // (on phones only the right-hand 600 units are visible, so the weighting is flattened and the art anchors right)
+    let sceneFlat = false;
+    const edge = x => sceneFlat ? 0.85 : Math.pow(Math.abs(x - SCENE_W / 2) / (SCENE_W / 2), 1.3);
+    function ridgePath(r, base, amp, step) {
+        const p1 = r() * 6, p2 = r() * 6, p3 = r() * 6;
+        let d = 'M0 ' + SCENE_H + ' L0 ' + f1(base);
+        for (let x = 0; x <= SCENE_W + step; x += step) {
+            const y = base - amp * (0.55 * Math.sin(x / 210 + p1) + 0.3 * Math.sin(x / 95 + p2) + 0.15 * Math.sin(x / 47 + p3));
+            d += ' L' + x + ' ' + f1(y);
+        }
+        return d + ' L' + SCENE_W + ' ' + SCENE_H + ' Z';
+    }
+    const ridgeY = (base, amp, p) => base; // (ridges are decorative; objects stand on a nominal baseline)
+
+    const SCENES = {
+        pines(r, o) {
+            // Snow country: white-capped mountains, snow-laden pines, a cabin with a snowy roof and a curl of smoke
+            const pt = (x, y) => f1(x) + ' ' + f1(y);
+            const peaks = [];
+            let mount = 'M0 ' + SCENE_H + ' L0 232', caps = '';
+            const run = [];
+            for (let x = -40; x < SCENE_W + 120; x += 70 + r() * 70) run.push(x);
+            run.forEach((x, i) => {
+                const e = edge(x), h = (70 + r() * 90) * (0.36 + 0.64 * e);
+                peaks.push([x, 238 - h]);
+                const vx = x + 36 + r() * 30;
+                peaks.push([vx, 238 - h * (0.18 + r() * 0.18)]);
+            });
+            peaks.forEach(([x, y]) => { mount += ' L' + pt(x, y); });
+            mount += ' L' + SCENE_W + ' 232 L' + SCENE_W + ' ' + SCENE_H + ' Z';
+            for (let i = 0; i < peaks.length - 2; i += 2) {
+                const P = peaks[i], Lv = i ? peaks[i - 1] : [P[0] - 60, P[1] + 80], Rv = peaks[i + 1];
+                const capH = Math.max(14, (238 - P[1]) * 0.42);
+                const tl = capH / Math.max(8, Lv[1] - P[1]), tr = capH / Math.max(8, Rv[1] - P[1]);
+                const Lx = P[0] + (Lv[0] - P[0]) * tl, Rx = P[0] + (Rv[0] - P[0]) * tr, cy = P[1] + capH;
+                caps += 'M' + pt(P[0], P[1]) + ' L' + pt(Lx, cy) + ' L' + pt(P[0] - (P[0] - Lx) * 0.35, P[1] + capH * 0.6) + ' L' + pt(P[0] - 3, cy + capH * 0.2) + ' L' + pt(P[0] + (Rx - P[0]) * 0.4, P[1] + capH * 0.62) + ' L' + pt(Rx, cy) + ' Z ';
+            }
+            const pine = (x, b, h) => {
+                const w = h * 0.36, n = 4, step = h / n;
+                let body = '', snow = '';
+                for (let i = 0; i < n; i++) {
+                    const top = b - h + i * step * 0.72, bot = top + step * 1.3, hw = w * (0.38 + 0.62 * (i + 1) / n), H = bot - top;
+                    body += 'M' + pt(x, top) + ' L' + pt(x + hw, bot) + ' L' + pt(x - hw, bot) + ' Z ';
+                    snow += 'M' + pt(x, top) + ' L' + pt(x + hw * 0.64, top + H * 0.64) + ' L' + pt(x + hw * 0.32, top + H * 0.5) + ' L' + pt(x + hw * 0.04, top + H * 0.68) + ' L' + pt(x - hw * 0.3, top + H * 0.5) + ' L' + pt(x - hw * 0.64, top + H * 0.64) + ' Z ';
+                }
+                body += 'M' + pt(x - 3, b) + ' h6 v-' + f1(h * 0.1) + ' h-6 Z';
+                return [body, snow];
+            };
+            let farBody = '', farSnow = '', nearBody = '', nearSnow = '';
+            for (let x = -20; x < SCENE_W + 40; x += 28 + r() * 24) { const [bd, sn] = pine(x, 238 - 14 * Math.sin(x / 140), (46 + r() * 40) * (0.5 + 0.5 * edge(x))); farBody += bd; farSnow += sn; }
+            for (let x = -10; x < SCENE_W + 40; x += 50 + r() * 70) { const e = edge(x); if (e > 0.3 || r() > 0.72) { const [bd, sn] = pine(x, 264, (92 + r() * 84) * (0.32 + 0.68 * e)); nearBody += bd; nearSnow += sn; } }
+            const cx = 1190, cy = 246;
+            const cabin = '<g class="sc-near"><path d="M' + (cx - 40) + ' ' + cy + 'v-38h80v38z"/><path d="M' + (cx - 50) + ' ' + (cy - 37) + 'L' + cx + ' ' + (cy - 70) + 'L' + (cx + 50) + ' ' + (cy - 37) + 'z"/><path d="M' + (cx + 20) + ' ' + (cy - 58) + 'v-18h11v26z"/></g>' +
+                '<path class="sc-snowfill" d="M' + (cx - 52) + ' ' + (cy - 36) + 'L' + cx + ' ' + (cy - 72) + 'L' + (cx + 52) + ' ' + (cy - 36) + 'L' + (cx + 44) + ' ' + (cy - 34) + 'q-8 4-16 0q-8 4-16 0q-8 4-16 0q-8 4-16 0q-8 4-16 0q-8 3-14 0z M' + (cx + 18) + ' ' + (cy - 76) + 'h15v4h-15z"/>' +
+                '<circle class="sc-glowhalo" cx="' + cx + '" cy="' + (cy - 20) + '" r="34"/><rect class="sc-lit sc-flicker" x="' + (cx - 12) + '" y="' + (cy - 28) + '" width="24" height="18" rx="2"/><path class="sc-mullion" d="M' + cx + ' ' + (cy - 28) + 'v18M' + (cx - 12) + ' ' + (cy - 19) + 'h24"/>' +
+                '<g class="sc-smoke"><circle cx="' + (cx + 25) + '" cy="' + (cy - 82) + '" r="5"/><circle cx="' + (cx + 25) + '" cy="' + (cy - 82) + '" r="5" style="--d:2s"/><circle cx="' + (cx + 25) + '" cy="' + (cy - 82) + '" r="5" style="--d:4s"/></g>';
+            const spark = (() => { let o2 = ''; for (let i = 0; i < 26; i++) o2 += '<circle class="sc-tw" style="--d:' + f1(r() * 6) + 's" cx="' + f1(r() * SCENE_W) + '" cy="' + f1(246 + r() * 30) + '" r="1.4"/>'; return o2; })();
+            return '<path class="sc-far" d="' + mount + '"/><path class="sc-snowfill sc-capfill" d="' + caps + '"/>' +
+                '<path class="sc-far2" d="' + farBody + '"/><path class="sc-snowfill sc-dim" d="' + farSnow + '"/>' +
+                '<path class="sc-hill" d="' + ridgePath(r, 244, 14, 20) + '"/>' + cabin +
+                '<path class="sc-near" d="' + nearBody + '"/><path class="sc-snowfill" d="' + nearSnow + '"/>' +
+                '<path class="sc-ground" d="' + ridgePath(r, 262, 10, 20) + '"/><g class="sc-lit sc-sparkle">' + spark + '</g>';
+        },
+
+        haunt(r, o) {
+            let tree = '';
+            const branch = (x, y, len, ang, depth, wd) => {
+                const x2 = x + Math.cos(ang) * len, y2 = y - Math.sin(ang) * len;
+                tree += '<path d="M' + f1(x) + ' ' + f1(y) + ' L' + f1(x2) + ' ' + f1(y2) + '" stroke-width="' + f1(wd) + '"/>';
+                if (depth > 0) {
+                    branch(x2, y2, len * (0.7 + r() * 0.12), ang + 0.5 + r() * 0.4, depth - 1, wd * 0.68);
+                    branch(x2, y2, len * (0.66 + r() * 0.12), ang - 0.5 - r() * 0.4, depth - 1, wd * 0.68);
+                    if (r() > 0.55) branch(x2, y2, len * 0.5, ang + (r() - 0.5) * 0.4, depth - 1, wd * 0.55);
+                }
+            };
+            branch(260, 262, 62, Math.PI / 2 + 0.08, 6, 11);
+            branch(1380, 262, 44, Math.PI / 2 - 0.1, 5, 8);
+            let pumpkins = '', faces = '';
+            const spots = [[120, 26], [168, 20], [214, 30], [1290, 22], [1338, 30], [1450, 24], [1500, 18], [1210, 17]];
+            spots.forEach(([x, s], i) => {
+                const y = 262 - s * 0.55;
+                pumpkins += '<ellipse cx="' + x + '" cy="' + f1(y) + '" rx="' + s + '" ry="' + f1(s * 0.78) + '"/><path d="M' + (x - 2) + ' ' + f1(y - s * 0.78) + 'q2-9 8-10" stroke-width="3" fill="none"/>';
+                if (i === 2 || i === 4 || i === 6) faces += '<g class="sc-lit sc-pulse" style="--d:' + i * 0.7 + 's"><path d="M' + f1(x - s * 0.5) + ' ' + f1(y - s * 0.1) + 'l' + f1(s * 0.28) + ' -' + f1(s * 0.28) + 'l' + f1(s * 0.28) + ' ' + f1(s * 0.28) + 'z M' + f1(x + s * 0.0) + ' ' + f1(y - s * 0.1) + 'l' + f1(s * 0.28) + ' -' + f1(s * 0.28) + 'l' + f1(s * 0.28) + ' ' + f1(s * 0.28) + 'z M' + f1(x - s * 0.55) + ' ' + f1(y + s * 0.25) + 'q' + f1(s * 0.55) + ' ' + f1(s * 0.45) + ' ' + f1(s * 1.1) + ' 0q-' + f1(s * 0.55) + ' ' + f1(s * 0.12) + ' -' + f1(s * 1.1) + ' 0z"/></g>';
+            });
+            const moon = '<g class="sc-moon"><circle cx="1290" cy="92" r="34"/><g class="sc-crater"><circle cx="1278" cy="84" r="7"/><circle cx="1302" cy="104" r="5"/><circle cx="1294" cy="78" r="3.5"/></g></g>';
+            return moon + '<path class="sc-far" d="' + ridgePath(r, 226, 20, 20) + '"/>' +
+                '<g class="sc-near-stroke" fill="none" stroke-linecap="round">' + tree + '</g>' +
+                '<path class="sc-near" d="' + ridgePath(r, 258, 9, 20) + '"/><g class="sc-pumpkin">' + pumpkins + '</g>' + faces;
+        },
+
+        skyline(r, o) {
+            const layer = (cls, base, minH, maxH, wMin, wMax, lit) => {
+                let bld = '', win = '';
+                for (let x = -10; x < SCENE_W; ) {
+                    const w = wMin + r() * (wMax - wMin), e = edge(x + w / 2), h = (minH + r() * (maxH - minH)) * (0.34 + 0.66 * e);
+                    bld += 'M' + f1(x) + ' ' + base + 'v-' + f1(h) + 'h' + f1(w) + 'v' + f1(h) + 'z ';
+                    if (r() > 0.78) bld += 'M' + f1(x + w / 2 - 1) + ' ' + f1(base - h) + 'v-' + f1(14 + r() * 22) + 'h2v' + 20 + 'z ';
+                    if (lit) for (let wy = base - h + 9; wy < base - 8; wy += 11) for (let wx = x + 6; wx < x + w - 8; wx += 9)
+                        if (r() > 0.55) win += '<rect ' + (r() > 0.86 ? 'class="sc-tw" style="--d:' + f1(r() * 6) + 's" ' : '') + 'x="' + f1(wx) + '" y="' + f1(wy) + '" width="4" height="5"/>';
+                    x += w + 2 + r() * 5;
+                }
+                return '<path class="' + cls + '" d="' + bld + '"/>' + (lit ? '<g class="sc-lit">' + win + '</g>' : '');
+            };
+            return '<path class="sc-far" d="' + ridgePath(r, 250, 8, 24) + '"/>' + layer('sc-far2', 262, 40, 110, 26, 52, false) + layer('sc-near', 272, 44, 150, 30, 62, true);
+        },
+
+        hills(r, o) {
+            const clover = (x, y, s) => '<g transform="translate(' + f1(x) + ' ' + f1(y) + ') scale(' + s + ')"><circle cx="0" cy="-5" r="4"/><circle cx="-4.4" cy="0" r="4"/><circle cx="4.4" cy="0" r="4"/><path d="M0 0q1 7 4 12" stroke-width="1.6" fill="none"/></g>';
+            let tufts = '';
+            for (let x = 30; x < SCENE_W; x += 38 + r() * 60) if (edge(x) > 0.25) tufts += clover(x, 250 + r() * 10, 0.9 + r() * 0.9);
+            const bands = ['#e74c3c', '#f39c12', '#f7dc6f', '#58d68d', '#5dade2', '#8e7cc3'];
+            const rainbow = bands.map((c, i) => { const R = 215 - i * 9; return '<path d="M ' + (1330 - R) + ' 262 A ' + R + ' ' + R + ' 0 0 1 ' + (1330 + R) + ' 262" fill="none" stroke="' + c + '" stroke-width="8"/>'; }).join('');
+            const pot = '<g class="sc-near"><path d="M1118 262c-3-16 3-27 20-27s23 11 20 27z"/><rect x="1112" y="232" width="52" height="6" rx="3"/></g><g class="sc-lit sc-pulse"><circle cx="1128" cy="230" r="5"/><circle cx="1139" cy="227" r="5"/><circle cx="1150" cy="230" r="5"/></g>';
+            const potAt = '<g transform="translate(250 0)">' + pot + '</g>';
+            return '<g class="sc-rainbow" opacity=".16">' + rainbow + '</g><path class="sc-far" d="' + ridgePath(r, 214, 26, 20) + '"/><path class="sc-far2" d="' + ridgePath(r, 238, 20, 20) + '"/><path class="sc-near" d="' + ridgePath(r, 256, 12, 20) + '"/><g class="sc-clover">' + tufts + '</g>' + potAt;
+        },
+
+        sunrise(r, o) {
+            let rays = '';
+            for (let i = 0; i < 15; i++) { const a = Math.PI + (i + 0.5) * Math.PI / 15; rays += '<path d="M' + f1(1290 + Math.cos(a) * 52) + ' ' + f1(244 + Math.sin(a) * 52) + 'L' + f1(1290 + Math.cos(a) * 120) + ' ' + f1(244 + Math.sin(a) * 120) + '"/>'; }
+            const bird = (x, y, s) => '<path transform="translate(' + x + ' ' + y + ') scale(' + s + ')" d="M-9 0q4.5-7 9 0q4.5-7 9 0" fill="none" stroke-width="1.6"/>';
+            return '<g class="sc-rays" stroke-linecap="round" fill="none" stroke-width="2">' + rays + '</g><circle class="sc-sun" cx="1290" cy="244" r="40"/>' +
+                '<g class="sc-bird">' + bird(1170, 130, 1.1) + bird(1212, 108, 0.85) + bird(1380, 140, 0.95) + '</g>' +
+                '<path class="sc-far" d="' + ridgePath(r, 226, 24, 20) + '"/><path class="sc-far2" d="' + ridgePath(r, 244, 18, 20) + '"/><path class="sc-near" d="' + ridgePath(r, 260, 10, 20) + '"/>';
+        },
+
+        orchard(r, o) {
+            let trees = '', pumpkins = '', leaves = '';
+            for (let x = 40; x < SCENE_W; x += 80 + r() * 90) {
+                const e = edge(x); if (e < 0.25 && r() > 0.3) continue;
+                const s = (34 + r() * 34) * (0.45 + 0.55 * e), th = 30 + s * 0.9, b = 262;
+                trees += '<path d="M' + f1(x - 3) + ' ' + b + 'v-' + f1(th) + 'h6v' + f1(th) + 'z"/><circle cx="' + f1(x) + '" cy="' + f1(b - th - s * 0.6) + '" r="' + f1(s) + '"/><circle cx="' + f1(x - s * 0.7) + '" cy="' + f1(b - th - s * 0.1) + '" r="' + f1(s * 0.66) + '"/><circle cx="' + f1(x + s * 0.7) + '" cy="' + f1(b - th - s * 0.15) + '" r="' + f1(s * 0.7) + '"/>';
+                if (r() > 0.45) leaves += '<g class="sc-lit sc-pulse" style="--d:' + f1(r() * 5) + 's"><circle cx="' + f1(x + (r() - 0.5) * s) + '" cy="' + f1(b - th - s * 0.5 + (r() - 0.5) * s) + '" r="3"/></g>';
+            }
+            for (let x = 110; x < SCENE_W; x += 150 + r() * 120) if (edge(x) > 0.3) pumpkins += '<ellipse cx="' + f1(x) + '" cy="254" rx="' + f1(11 + r() * 6) + '" ry="9"/>';
+            return '<path class="sc-far" d="' + ridgePath(r, 224, 24, 20) + '"/><path class="sc-far2" d="' + ridgePath(r, 242, 18, 20) + '"/><g class="sc-far2">' + trees + '</g><path class="sc-near" d="' + ridgePath(r, 258, 10, 20) + '"/><g class="sc-near">' + pumpkins + '</g>' + leaves;
+        }
+    };
+
+    function buildScene(spec, id) {
+        const draw = SCENES[spec.type];
+        if (!draw) return null;
+        let seed = 7;
+        for (const ch of id) seed = (seed * 31 + ch.charCodeAt(0)) >>> 0;
+        sceneFlat = window.innerWidth < 768;
+        return '<svg viewBox="0 0 ' + SCENE_W + ' ' + SCENE_H + '" preserveAspectRatio="' + (sceneFlat ? 'xMaxYMax' : 'xMidYMax') + ' slice" focusable="false">' + draw(seeded(seed), spec) + '</svg>';
+    }
+
     // ---------- Theme registry ----------
     // window(year) returns [start, end] (inclusive) for the occurrence that starts in `year`.
     const THEMES = [
         {
             id: 'fall',
+            scene: { type: 'orchard', glow: '#E8871E', far: '#2b1607', far2: '#1c0e05', near: '#0d0703', light: '#FFB347' },
             name: 'Fall (seasonal)',
             priority: 1,
             accent: '#E8871E',
@@ -166,6 +331,7 @@
         },
         {
             id: 'winter',
+            scene: { type: 'pines', glow: '#9ADCF0', far: '#16303a', far2: '#0d2420', near: '#07140f', light: '#FFD27A', snow: '#E4F1F8' },
             name: 'Winter (seasonal)',
             priority: 1,
             accent: '#A0DED1',
@@ -174,6 +340,7 @@
         },
         {
             id: 'halloween',
+            scene: { type: 'haunt', glow: '#FF7A1A', far: '#2a140a', near: '#090507', light: '#FF8A2A', moon: '#F6E7B8' },
             name: 'Halloween',
             priority: 10,
             skin: 'full',
@@ -197,6 +364,7 @@
         },
         {
             id: 'holidays',
+            scene: { type: 'pines', glow: '#F5C451', far: '#18303a', far2: '#0c2418', near: '#07140c', light: '#FFC857', snow: '#E8F2F8' },
             name: 'Winter holidays',
             priority: 10,
             skin: 'full',
@@ -221,6 +389,7 @@
         },
         {
             id: 'newyear',
+            scene: { type: 'skyline', glow: '#FC31A9', far: '#241638', far2: '#181027', near: '#0a0814', light: '#FFE9A8' },
             name: 'New Year',
             priority: 10,
             // Stays in the everyday brand colours: the pink neon sign is the charge, the teal
@@ -252,6 +421,7 @@
         },
         {
             id: 'stpatricks',
+            scene: { type: 'hills', glow: '#58D68D', far: '#10301c', far2: '#0b2415', near: '#06150c', light: '#FFD769' },
             name: "St. Patrick's Day",
             priority: 10,
             skin: 'full',
@@ -274,6 +444,7 @@
         },
         {
             id: 'mhmonth',
+            scene: { type: 'sunrise', glow: '#7ED957', far: '#15290f', far2: '#0f1e0a', near: '#091407', light: '#FFE58A' },
             name: 'Mental Health Awareness Month',
             priority: 5,
             // Light touch for a whole month: the green awareness ribbon, no ambient motion
@@ -312,6 +483,7 @@
         },
         {
             id: 'july4',
+            scene: { type: 'skyline', glow: '#E9506F', far: '#2a1424', far2: '#1b0f1d', near: '#0a0710', light: '#FFE9A8' },
             name: '4th of July',
             priority: 10,
             skin: 'full',
@@ -336,6 +508,7 @@
         },
         {
             id: 'wmhd',
+            scene: { type: 'sunrise', glow: '#7ED957', far: '#15290f', far2: '#0f1e0a', near: '#091407', light: '#FFE58A' },
             name: 'World Mental Health Day',
             priority: 10,
             accent: '#7ED957',
@@ -349,6 +522,7 @@
         },
         {
             id: 'thanksgiving',
+            scene: { type: 'orchard', glow: '#E8871E', far: '#2b1607', far2: '#1c0e05', near: '#0d0703', light: '#FFB347' },
             name: 'Thanksgiving',
             priority: 10,
             accent: '#E8871E',
@@ -752,38 +926,22 @@
             theme.effects.filter(effect => effect.type === 'fairy').forEach(effect => EFFECTS.fairy(effect));
         }
 
-        // ---------- Hero sign: a neon plate hanging from the header on two wires ----------
-        // Absolutely positioned inside the hero, so it never moves the headline.
-        if (hero && (theme.ornament || theme.ornamentText)) {
-            const pos = document.createElement('div');
-            pos.className = 'theme-sign-pos';
-            pos.setAttribute('aria-hidden', 'true');
-            const sign = document.createElement('div');
-            sign.className = 'theme-sign';
-            sign.innerHTML = '<span class="wire wire-l"></span><span class="wire wire-r"></span>';
-            const plate = document.createElement('div');
-            plate.className = 'sign-plate';
-            const withIcon = Boolean(theme.ornament);
-            if (theme.ornamentText) {
-                const lines = [].concat(theme.ornamentText(today));
-                lines.forEach((line, n) => {
-                    const span = document.createElement('span');
-                    // the last line is the sign's headline unless artwork follows it
-                    span.className = 'sign-line' + (withIcon || n < lines.length - 1 ? ' sign-line-small' : '');
-                    span.textContent = line;
-                    plate.appendChild(span);
-                });
+        // ---------- Hero scene: a silhouette horizon behind the hero content ----------
+        // Absolutely positioned and non-interactive, so it never moves the headline. Decorative only.
+        if (hero && theme.scene) {
+            const art = buildScene(theme.scene, theme.id);
+            if (art) {
+                const scene = document.createElement('div');
+                scene.className = 'theme-scene theme-scene-' + theme.scene.type;
+                scene.setAttribute('aria-hidden', 'true');
+                [['glow', '--sc-glow'], ['far', '--sc-far'], ['far2', '--sc-far2'], ['near', '--sc-near'], ['light', '--sc-light'], ['moon', '--sc-moon'], ['snow', '--sc-snow']]
+                    .forEach(([key, prop]) => { if (theme.scene[key]) scene.style.setProperty(prop, theme.scene[key]); });
+                if (!theme.scene.far2) scene.style.setProperty('--sc-far2', theme.scene.far);
+                scene.innerHTML = art;
+                // before the "how it works" panel: on phones the scene becomes a band between the buttons and that panel
+                hero.insertBefore(scene, hero.querySelector('.mv-steps') || hero.querySelector('.hero-content'));
+                root.classList.add('has-scene');
             }
-            if (withIcon) {
-                const icon = document.createElement('span');
-                icon.className = 'sign-icon';
-                icon.innerHTML = '<svg viewBox="0 0 24 24">' + ORNAMENTS[theme.ornament] + '</svg>';
-                plate.appendChild(icon);
-            }
-            sign.appendChild(plate);
-            pos.appendChild(sign);
-            hero.appendChild(pos);
-            root.classList.add('has-sign');
         }
 
         // ---------- Message: one line under the hero lede (above the fold) ----------
@@ -819,6 +977,15 @@
                 note.appendChild(text);
                 lede.insertAdjacentElement('afterend', note);
             }
+        }
+
+        // ---------- Greeting: a short neon line (the old text sign's words) above the message ----------
+        if (theme.ornamentText) {
+            const greet = document.createElement('p');
+            greet.className = 'theme-greeting';
+            greet.textContent = [].concat(theme.ornamentText(today)).join(' ');
+            const anchor = document.querySelector('.theme-message') || document.querySelector('.hero-lede');
+            if (anchor) anchor.insertAdjacentElement(anchor.classList.contains('theme-message') ? 'beforebegin' : 'afterend', greet);
         }
 
         // ---------- Footer cobwebs ----------

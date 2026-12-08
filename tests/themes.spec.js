@@ -27,22 +27,18 @@ test('date preview picks the dated theme', async ({ page }) => {
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'halloween');
 });
 
-test('every theme loads without errors; its sign stays clear of the nav and the headline; its message is above the fold', async ({ page }) => {
+test('every theme loads without errors; its scene is decorative; its message is above the fold', async ({ page }) => {
     for (const id of await themeIds(page)) {
         const errors = [];
         page.on('pageerror', e => errors.push(e.message));
         await open(page, `/index.html?theme=${id}`);
         await expect(page.locator('html'), id).toHaveAttribute('data-theme', id);
 
-        const sign = page.locator('.sign-plate');
-        if (await sign.count()) {
-            const nav = await page.locator('.modern-nav').boundingBox();
-            const words = await page.locator('.hero-words').boundingBox();
-            const box = await sign.boundingBox();
-            expect(box.y, `${id}: sign tucked under the nav`).toBeGreaterThanOrEqual(nav.y + nav.height - 1);
-            expect(box.x + box.width, `${id}: sign off-screen`).toBeLessThanOrEqual(page.viewportSize().width);
-            const overlap = !(box.x + box.width <= words.x || box.x >= words.x + words.width || box.y + box.height <= words.y || box.y >= words.y + words.height);
-            expect(overlap, `${id}: sign overlaps the MIND & BODY headline`).toBe(false);
+        // the scene is decorative: it never takes pointer events and stays behind the hero content
+        const scene = page.locator('.theme-scene');
+        if (await scene.count()) {
+            expect(await scene.evaluate(el => getComputedStyle(el).pointerEvents), `${id}: scene must not take clicks`).toBe('none');
+            expect(await scene.getAttribute('aria-hidden'), `${id}: scene hidden from assistive tech`).toBe('true');
         }
         const message = page.locator('.theme-message');
         if (await message.count()) {

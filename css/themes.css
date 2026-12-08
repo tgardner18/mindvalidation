@@ -64,109 +64,140 @@
             to   { transform: translateX(var(--sway)) rotate(var(--rot-end)) rotateX(var(--flip)); }
         }
 
-        /* ---------- Shared: hanging neon sign ---------- */
-        /* The header height, so signs and the fairy-light curtain start right under it */
+        /* The header height, so the fairy-light curtain starts right under it */
         :root { --mv-nav-h: 99px; }
+        @media (max-width: 768px) { :root { --mv-nav-h: 75px; } }
 
-        .theme-sign-pos {
+        /* ---------- Shared: hero scene (a silhouette horizon behind the content) ---------- */
+        .theme-scene {
+            --sc-h: clamp(190px, 30vw, 360px);
             position: absolute;
-            z-index: 4;
-            top: var(--mv-nav-h);
-            left: 87.5%;
-            transform: translateX(-50%);
+            left: 0;
+            right: 0;
+            /* the horizon sits at the bottom of the first screen; the ground melts into the dark hero below it */
+            top: calc(100vh - var(--sc-h) + 12px);
+            top: calc(100svh - var(--sc-h) + 12px);
+            bottom: 0;
+            z-index: 0;
             pointer-events: none;
+            --sc-glow: var(--theme-accent);
+            --sc-far: #14121a;
+            --sc-far2: #0f0d14;
+            --sc-near: #07060a;
+            --sc-light: #ffd27a;
+            --sc-moon: #f6e7b8;
+            --sc-snow: #e6f1f7;
         }
-
-        .theme-sign {
-            position: relative;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            transform-origin: 50% 0;
-            animation: theme-sway 7s ease-in-out infinite;
-        }
-
-        @keyframes theme-sway {
-            0%, 100% { transform: rotate(-1.6deg); }
-            50%      { transform: rotate(1.6deg); }
-        }
-
-        .theme-sign .wire {
-            position: absolute;
-            top: 0;
-            width: 1.5px;
-            height: 36px;
-            background: linear-gradient(rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.6));
-        }
-
-        .theme-sign .wire::before {
+        .theme-scene::before {
             content: '';
             position: absolute;
+            left: 0;
+            right: 0;
             top: 0;
-            left: -2px;
-            width: 5.5px;
-            height: 3px;
-            border-radius: 2px;
-            background: rgba(255, 255, 255, 0.5);
+            height: var(--sc-h);
+            background: radial-gradient(ellipse 62% 78% at 50% 100%, color-mix(in srgb, var(--sc-glow) 30%, transparent), transparent 72%);
+            opacity: 0;
+            animation: scene-dawn 2.6s ease-out 0.3s forwards;
+        }
+        .theme-scene::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            right: 0;
+            top: calc(var(--sc-h) - 2px);
+            bottom: 0;
+            background: linear-gradient(var(--sc-near), transparent 70%);
+            opacity: 0;
+            animation: scene-dawn 2.6s ease-out 0.3s forwards;
+        }
+        .theme-scene svg {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: var(--sc-h);
+            overflow: visible;
+            opacity: 0;
+            transform: translateY(14px);
+            animation: scene-rise 1.8s cubic-bezier(0.16, 1, 0.3, 1) 0.2s forwards;
+        }
+        @keyframes scene-dawn { to { opacity: 1; } }
+        @keyframes scene-rise { to { opacity: 1; transform: none; } }
+
+        .theme-scene .sc-far  { fill: var(--sc-far);  stroke: color-mix(in srgb, var(--sc-glow) 38%, transparent); stroke-width: 1; vector-effect: non-scaling-stroke; }
+        .theme-scene .sc-far2 { fill: var(--sc-far2); }
+        .theme-scene .sc-near { fill: var(--sc-near); }
+        .theme-scene .sc-near-stroke path { stroke: var(--sc-near); }
+        /* Snow scenes: capped peaks, laden pines, a frosted hill and ground, smoke from the cabin chimney */
+        .theme-scene .sc-snowfill { fill: var(--sc-snow); opacity: 0.92; }
+        .theme-scene .sc-capfill { opacity: 0.7; }
+        .theme-scene .sc-dim { opacity: 0.5; }
+        .theme-scene .sc-hill { fill: color-mix(in srgb, var(--sc-snow) 20%, #0a1118); stroke: color-mix(in srgb, var(--sc-snow) 45%, transparent); stroke-width: 1; vector-effect: non-scaling-stroke; }
+        .theme-scene .sc-ground { fill: color-mix(in srgb, var(--sc-snow) 34%, #0c141b); stroke: color-mix(in srgb, var(--sc-snow) 70%, transparent); stroke-width: 1.2; vector-effect: non-scaling-stroke; }
+        .theme-scene .sc-glowhalo { fill: color-mix(in srgb, var(--sc-light) 30%, transparent); filter: blur(10px); }
+        .theme-scene .sc-mullion { stroke: var(--sc-near); stroke-width: 2; }
+        .theme-scene .sc-smoke circle { fill: color-mix(in srgb, var(--sc-snow) 55%, transparent); opacity: 0; animation: sc-smoke 6s ease-out var(--d, 0s) infinite; }
+        @keyframes sc-smoke { 0% { opacity: 0; transform: translate(0, 0) scale(0.6); } 15% { opacity: 0.5; } 100% { opacity: 0; transform: translate(14px, -46px) scale(2.2); } }
+        .theme-scene .sc-sparkle { fill: #fff; filter: none; opacity: 0.8; }
+        .decor-hidden .theme-scene .sc-smoke circle { animation: none; }
+
+        .theme-scene .sc-lit  { fill: var(--sc-light); filter: drop-shadow(0 0 5px var(--sc-light)); opacity: 0.85; }
+        .theme-scene .sc-pumpkin ellipse { fill: #3a1606; stroke: color-mix(in srgb, var(--sc-light) 35%, transparent); stroke-width: 1; }
+        .theme-scene .sc-pumpkin path { stroke: #1b0b04; }
+        .theme-scene .sc-moon > circle { fill: var(--sc-moon); }
+        .theme-scene .sc-moon { filter: drop-shadow(0 0 18px color-mix(in srgb, var(--sc-moon) 60%, transparent)); opacity: 0.88; }
+        .theme-scene .sc-crater circle { fill: rgba(70, 50, 20, 0.16); }
+        .theme-scene .sc-sun { fill: var(--sc-light); filter: drop-shadow(0 0 30px var(--sc-light)); opacity: 0.85; }
+        .theme-scene .sc-rays { stroke: color-mix(in srgb, var(--sc-light) 40%, transparent); }
+        .theme-scene .sc-bird path { stroke: color-mix(in srgb, var(--sc-light) 70%, transparent); }
+        .theme-scene .sc-clover > g { fill: color-mix(in srgb, var(--sc-glow) 55%, #0b2415); stroke: color-mix(in srgb, var(--sc-glow) 55%, #0b2415); }
+
+        /* Small life: windows twinkle, the cabin flickers, lanterns and hearts breathe */
+        .theme-scene .sc-tw { animation: sc-twinkle 4.5s ease-in-out var(--d, 0s) infinite; }
+        .theme-scene .sc-pulse { animation: sc-breathe 4.2s ease-in-out var(--d, 0s) infinite; }
+        .theme-scene .sc-flicker { animation: sc-flicker 5.5s steps(1, end) infinite; }
+        @keyframes sc-twinkle { 0%, 100% { opacity: 1; } 50% { opacity: 0.15; } }
+        @keyframes sc-breathe { 0%, 100% { opacity: 0.65; } 50% { opacity: 1; } }
+        @keyframes sc-flicker { 0%, 100% { opacity: 1; } 12% { opacity: 0.7; } 18% { opacity: 1; } 55% { opacity: 0.85; } 60% { opacity: 1; } }
+
+        .decor-hidden .theme-scene .sc-tw,
+        .decor-hidden .theme-scene .sc-pulse,
+        .decor-hidden .theme-scene .sc-flicker { animation: none; }
+
+        @media (max-width: 768px) {
+            /* phones: the first screen is full, so the scene is a band between the buttons and the steps panel */
+            .theme-scene {
+                --sc-h: clamp(150px, 46vw, 230px);
+                position: relative;
+                top: auto;
+                bottom: auto;
+                height: var(--sc-h);
+                margin: -4.5rem -2rem 0.5rem;
+            }
+            .theme-scene::before { height: 100%; }
+            .theme-scene::after { display: none; }
         }
 
-        .theme-sign .wire-l { left: 22%; }
-        .theme-sign .wire-r { right: 22%; }
+        /* The hero cards sit on the scene, so they get a firmer glass to keep their text clear of it */
+        .has-scene .hero-path {
+            background: rgba(14, 12, 20, 0.8);
+            -webkit-backdrop-filter: blur(8px);
+            backdrop-filter: blur(8px);
+        }
 
-        .sign-plate {
-            margin-top: 36px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 4px;
-            min-width: 84px;
-            padding: 10px 16px;
-            border-radius: 16px;
-            border: 1.5px solid color-mix(in srgb, var(--sign-color) 70%, transparent);
-            background: rgba(10, 10, 14, 0.62);
-            box-shadow:
-                0 0 14px color-mix(in srgb, var(--sign-color) 40%, transparent),
-                inset 0 0 14px color-mix(in srgb, var(--sign-color) 22%, transparent);
+        .has-scene .btn-secondary-modern { background: rgba(14, 12, 20, 0.72); }
+
+        /* Neon greeting (the old text sign's words) above the message card */
+        .theme-greeting {
+            margin: 1.1rem auto 0.45rem;
+            font-family: 'Tilt Neon', sans-serif;
+            font-size: clamp(1.15rem, 2.4vw, 1.6rem);
+            text-transform: uppercase;
+            letter-spacing: 0.14em;
+            color: #fff;
+            text-shadow: 0 0 4px #fff, 0 0 10px var(--sign-color), 0 0 22px var(--sign-color);
             animation: ornament-ignite 2.4s ease-out 0.8s both;
         }
-
-        .sign-icon {
-            display: block;
-            width: 54px;
-            height: 54px;
-            color: #fff;
-            filter:
-                drop-shadow(0 0 2px var(--sign-color))
-                drop-shadow(0 0 8px var(--sign-color))
-                drop-shadow(0 0 18px var(--sign-color));
-        }
-
-        .sign-icon svg {
-            display: block;
-            width: 100%;
-            height: 100%;
-            fill: none;
-            stroke: currentColor;
-            stroke-width: 1.5;
-            stroke-linecap: round;
-            stroke-linejoin: round;
-        }
-
-        /* Text lines: Tilt Neon with its full glow stack, never bare */
-        .sign-line {
-            font-family: 'Tilt Neon', sans-serif;
-            text-transform: uppercase;
-            letter-spacing: 0.08em;
-            line-height: 1.05;
-            white-space: nowrap;
-            color: #fff;
-            font-size: 1.5rem;
-            text-shadow: 0 0 4px #fff, 0 0 10px var(--sign-color), 0 0 22px var(--sign-color);
-        }
-
-        .sign-line-small { font-size: 0.78rem; }
-
-        /* Lights up once like a neon tube, then holds steady */
         @keyframes ornament-ignite {
             0%       { opacity: 0; }
             10%      { opacity: 0.8; }
@@ -174,21 +205,6 @@
             22%      { opacity: 0.9; }
             26%      { opacity: 0.4; }
             40%, 100% { opacity: 1; }
-        }
-
-        /* Phones: a smaller plate, and the hero's content starts below it so it never overlaps the text */
-        @media (max-width: 768px) {
-            :root { --mv-nav-h: 75px; }
-
-            /* anchor to the right edge so a wide text sign ("Happy Thanksgiving") can never run off-screen */
-            .theme-sign-pos { left: auto; right: 12px; transform: none; }
-
-            .sign-plate { min-width: 64px; padding: 8px 12px; }
-            .sign-icon { width: 36px; height: 36px; }
-            .sign-line { font-size: 1.15rem; }
-            .sign-line-small { font-size: 0.66rem; }
-
-            .has-sign .hero-section .hero-content { padding-top: 12.25rem; }
         }
 
         /* ---------- Shared: theme message (under the hero lede, above the fold) ---------- */
@@ -546,8 +562,8 @@
         @media (prefers-reduced-motion: reduce) {
             .theme-layer,
             .theme-toggle { display: none; }
-            .theme-sign,
-            .sign-plate { animation: none; }
+            .theme-scene::before, .theme-scene::after, .theme-scene svg, .theme-greeting { animation: none; opacity: 1; transform: none; }
+            .theme-scene .sc-tw, .theme-scene .sc-pulse, .theme-scene .sc-flicker, .theme-scene .sc-smoke circle { animation: none; }
             /* the fairy-light curtain stays, as a still accent */
             .theme-fairy i { animation: none; }
             .theme-fairy .fl { opacity: calc(var(--o) * 0.8); }
