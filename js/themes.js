@@ -404,6 +404,9 @@
         }
     };
 
+    // scene types that have a three.js version (opt-in with ?scene=3d)
+    const SCENES_3D = ['pines'];
+
     function buildScene(spec, id) {
         const draw = SCENES[spec.type];
         if (!draw) return null;
@@ -1023,18 +1026,24 @@
         // ---------- Hero scene: a silhouette horizon behind the hero content ----------
         // Absolutely positioned and non-interactive, so it never moves the headline. Decorative only.
         if (hero && theme.scene) {
-            const art = buildScene(theme.scene, theme.id);
-            if (art) {
-                const scene = document.createElement('div');
-                scene.className = 'theme-scene theme-scene-' + theme.scene.type;
-                scene.setAttribute('aria-hidden', 'true');
-                [['glow', '--sc-glow'], ['far', '--sc-far'], ['far2', '--sc-far2'], ['near', '--sc-near'], ['light', '--sc-light'], ['moon', '--sc-moon'], ['snow', '--sc-snow']]
-                    .forEach(([key, prop]) => { if (theme.scene[key]) scene.style.setProperty(prop, theme.scene[key]); });
-                if (!theme.scene.far2) scene.style.setProperty('--sc-far2', theme.scene.far);
+            const scene = document.createElement('div');
+            scene.className = 'theme-scene theme-scene-' + theme.scene.type;
+            scene.setAttribute('aria-hidden', 'true');
+            [['glow', '--sc-glow'], ['far', '--sc-far'], ['far2', '--sc-far2'], ['near', '--sc-near'], ['light', '--sc-light'], ['moon', '--sc-moon'], ['snow', '--sc-snow']]
+                .forEach(([key, prop]) => { if (theme.scene[key]) scene.style.setProperty(prop, theme.scene[key]); });
+            if (!theme.scene.far2) scene.style.setProperty('--sc-far2', theme.scene.far);
+
+            // The classic scene: layered SVG with a little scroll parallax
+            const mountSvg = () => {
+                const art = buildScene(theme.scene, theme.id);
+                if (!art) return false;
+                scene.classList.remove('theme-scene-3d');
                 scene.innerHTML = art;
-                // before the "how it works" panel: on phones the scene becomes a band between the buttons and that panel
-                hero.insertBefore(scene, hero.querySelector('.mv-steps') || hero.querySelector('.hero-content'));
-                root.classList.add('has-scene');
+                if (!scene.isConnected) {
+                    // before the "how it works" panel: on phones the scene becomes a band between the buttons and that panel
+                    hero.insertBefore(scene, hero.querySelector('.mv-steps') || hero.querySelector('.hero-content'));
+                    root.classList.add('has-scene');
+                }
                 // Gentle depth: far layers drift down a little more than near ones as the page scrolls
                 const layers = [...scene.querySelectorAll('[data-px]')];
                 if (layers.length && !reducedMotion) {
@@ -1046,6 +1055,27 @@
                     };
                     window.addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(move); } }, { passive: true });
                 }
+                return true;
+            };
+
+            // Experiment: ?scene=3d swaps the winter scene for a real three.js one (loaded on demand).
+            // Any failure (no WebGL, offline CDN) quietly falls back to the SVG scene above.
+            if (params.get('scene') === '3d' && SCENES_3D.includes(theme.scene.type)) {
+                scene.classList.add('theme-scene-3d');
+                hero.insertBefore(scene, hero.querySelector('.mv-steps') || hero.querySelector('.hero-content'));
+                root.classList.add('has-scene');
+                let seed = 7;
+                for (const ch of theme.id) seed = (seed * 31 + ch.charCodeAt(0)) >>> 0;
+                import('./scene3d.js')
+                    .then(m => m.mount(scene, theme.scene, { seed, reducedMotion, phone: window.innerWidth < 768, root }))
+                    .then(() => { scene.classList.add('is-3d-ready'); })
+                    .catch(err => {
+                        console.warn('3D scene unavailable, using the SVG scene', err);
+                        scene.querySelectorAll('canvas').forEach(c => c.remove());
+                        mountSvg();
+                    });
+            } else {
+                mountSvg();
             }
         }
 
