@@ -6183,7 +6183,7 @@
             overflow: hidden;
         }
         .ticket-main > * { position: relative; z-index: 1; }
-        .ticket-main h3 { font-size: 2.1rem; }
+        .ticket-main h3 { font-size: 2.1rem; max-width: 9em; line-height: 1.1; }
         .ticket-main .ticket-rows { margin: auto 0; row-gap: 1.1rem; padding: 1.3rem 0; }
         .ticket-main .ticket-rows dd { font-size: 1.08rem; }
         .ticket-main .mats-note { font-size: 0.9rem; }
