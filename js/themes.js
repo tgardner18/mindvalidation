@@ -831,7 +831,7 @@
         },
         {
             id: 'july4',
-            scene: { type: 'skyline', glow: '#E8854A', bldg: '#A7AEBB', far: '#262830', far2: '#1a1c22', near: '#0b0c10', light: '#FFE9A8' },
+            scene: { type: 'skyline', glow: '#4A78E0', bldg: '#A9B3C6', far: '#1b2132', far2: '#131826', near: '#080b12', light: '#FFE9A8' },
             name: '4th of July',
             priority: 10,
             skin: 'full',
