@@ -121,20 +121,6 @@
             transform: translateY(14px);
             animation: scene-rise 1.8s cubic-bezier(0.16, 1, 0.3, 1) 0.2s forwards;
         }
-        /* three.js version (?scene=3d): a transparent canvas; its bottom edge melts into the page instead of the SVG ground fade */
-        .theme-scene canvas.sc3d {
-            position: absolute;
-            left: 0;
-            top: 0;
-            width: 100%;
-            height: calc(var(--sc-h) + 24px);
-            opacity: 0;
-            transition: opacity 1.6s ease-out 0.1s;
-            -webkit-mask-image: linear-gradient(#000 62%, transparent);
-            mask-image: linear-gradient(#000 62%, transparent);
-        }
-        .theme-scene.is-3d-ready canvas.sc3d { opacity: 1; }
-        .theme-scene-3d::after { display: none; }
         @keyframes scene-dawn { to { opacity: 1; } }
         @keyframes scene-rise { to { opacity: 1; transform: none; } }
 
