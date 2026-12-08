@@ -5279,6 +5279,7 @@
             .breath-stage { transform: scale(0.88); margin: -10px auto -14px; }
             .ticket { grid-template-columns: minmax(0, 1fr); }
             .ticket-main { padding: 1.5rem 1.35rem; }
+
             .ticket-stub { flex-direction: row; justify-content: flex-start; text-align: left; gap: 1rem; padding: 1.1rem 1.5rem; border-left: 0; border-top: 0; }
             .ticket-stub::before,
             .ticket-stub::after { left: auto; bottom: auto; top: -13px; }
@@ -6184,10 +6185,33 @@
         }
         .ticket-main > * { position: relative; z-index: 1; }
         .ticket-main h3 { font-size: 2.1rem; max-width: 9em; line-height: 1.1; }
-        .ticket-main .ticket-rows { margin: auto 0; row-gap: 1.1rem; padding: 1.3rem 0; }
-        .ticket-main .ticket-rows dd { font-size: 1.08rem; }
+        .ticket-main .ticket-rows { grid-template-columns: 0.8fr 1.25fr 1.15fr; margin: auto 0 0; padding: 1.1rem 0 0; }
+        .ticket-main .ticket-rows dd { white-space: nowrap; }
+        .ticket-styles {
+            list-style: none;
+            margin: 1.3rem 0 1.5rem;
+            padding: 0;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.25rem;
+        }
+        .ticket-styles li { display: grid; gap: 0.3rem; align-content: start; }
+        .ticket-styles svg { width: 44px; height: 14px; margin-bottom: 0.2rem; }
+        .ticket-styles .ts-flow svg { color: rgb(var(--c-primary-light)); filter: drop-shadow(0 0 6px rgb(var(--c-primary) / 0.6)); }
+        .ticket-styles .ts-rest svg { color: rgb(var(--c-secondary)); filter: drop-shadow(0 0 6px rgb(var(--c-secondary) / 0.5)); }
+        .ticket-styles b { font-size: 1.05rem; font-weight: 700; }
+        .ticket-styles span { font-size: 0.88rem; line-height: 1.5; color: rgba(255, 255, 255, 0.78); text-wrap: pretty; }
+        .ticket-main .ticket-rows dd { font-size: 1rem; }
+        @media (max-width: 991px) {
+            .ticket-main .ticket-rows { grid-template-columns: 1fr 1fr; }
+            .ticket-main .ticket-rows div:nth-child(2) { grid-column: 1 / -1; order: 3; }
+            .ticket-main .ticket-rows dd { white-space: normal; }
+        }
+        @media (max-width: 560px) {
+            .ticket-styles { grid-template-columns: 1fr; gap: 1.1rem; }
+        }
         .ticket-main .mats-note { font-size: 0.9rem; }
-        .ticket-main .mat { height: 52px; }
+        .ticket-main .mat { height: 44px; }
         .ticket-main .btn-primary-modern { align-self: flex-start; }
 
 
