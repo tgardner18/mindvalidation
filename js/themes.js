@@ -190,7 +190,7 @@
         for (let x = -step; x <= SCENE_W + 2 * step; x += step) xs.push(x);
         let d = 'M' + f1(xs[0]) + ' ' + f1(y(xs[0]));
         for (let i = 1; i < xs.length - 1; i++) d += ' Q' + f1(xs[i]) + ' ' + f1(y(xs[i])) + ' ' + f1((xs[i] + xs[i + 1]) / 2) + ' ' + f1((y(xs[i]) + y(xs[i + 1])) / 2);
-        return { d: d + ' L' + (SCENE_W + 2 * step) + ' ' + SCENE_H + ' L' + (-step) + ' ' + SCENE_H + ' Z', y };
+        return { top: d, d: d + ' L' + (SCENE_W + 2 * step) + ' ' + SCENE_H + ' L' + (-step) + ' ' + SCENE_H + ' Z', y };
     }
     // gradient helpers: stops are [offset, colour, opacity?]; mx() blends two colours with color-mix
     const stopsOf = st => st.map(s => '<stop offset="' + s[0] + '" style="stop-color:' + s[1] + (s[2] != null ? ';stop-opacity:' + s[2] : '') + '"/>').join('');
@@ -546,15 +546,6 @@
                 }
                 return '<g style="fill:url(#' + grad + ')">' + t + '</g>';
             };
-            let grass = '';
-            for (let x = 14; x < SCENE_W; x += 20 + r() * 26) {
-                if (edge(x) < 0.12 && r() > 0.4) continue;
-                const y = near.y(x) + 1, n = 3 + Math.floor(r() * 3);
-                for (let i = 0; i < n; i++) {
-                    const h = 9 + r() * 14, lean = (i - (n - 1) / 2) * (3 + r() * 3) + (r() - 0.5) * 3;
-                    grass += 'M' + f1(x + i * 1.6) + ' ' + f1(y) + ' q' + f1(lean * 0.3) + ' -' + f1(h * 0.6) + ' ' + f1(lean) + ' -' + f1(h);
-                }
-            }
             let motes = '';
             for (let i = 0; i < 26; i++) motes += '<circle class="sc-tw" style="--d:' + f1(r() * 6) + 's" cx="' + f1(300 + r() * 1100) + '" cy="' + f1(150 + r() * 110) + '" r="' + f1(1 + r() * 1.3) + '"/>';
 
@@ -587,9 +578,8 @@
                 '<g data-px=".1"><path style="fill:url(#hlFar)" d="' + far.d + '"/></g>' +
                 '<rect class="sc-mist" x="-120" y="204" width="1840" height="50" style="fill:url(#hlMist)"/>' +
                 '<g data-px=".07"><path style="fill:url(#hlMid)" d="' + mid.d + '"/>' + blobTrees(mid, 40, 1600, 62, 9, 16, 'hlTreeFar') + cottage + '</g>' +
-                '<g data-px=".04"><path style="fill:url(#hlNear)" d="' + near.d + '"/>' + blobTrees(near, 20, 1600, 130, 14, 24, 'hlTree') + '</g>' +
-                '<g class="sc-lit sc-sparkle">' + motes + '</g>' +
-                '<path class="sc-grass" d="' + grass + '"/>' + pot;
+                '<g data-px=".04"><path style="fill:url(#hlNear)" d="' + near.d + '"/><path class="sc-rimline" style="opacity:.28" d="' + near.top + '"/>' + blobTrees(near, 20, 1600, 130, 14, 24, 'hlTree') + '</g>' +
+                '<g class="sc-lit sc-sparkle">' + motes + '</g>' + pot;
         },
 
         sunrise(r, o) {
