@@ -1244,8 +1244,8 @@
                     <div class="cm-input"><i class="fas fa-envelope" aria-hidden="true"></i><input type="email" id="modal-email" name="email" placeholder="you@example.com" autocomplete="email" inputmode="email" required></div>
                 </div>
                 <div class="contact-modal-field">
-                    <label for="modal-message">Message <span>(optional)</span></label>
-                    <textarea id="modal-message" name="message" rows="3"
+                    <label for="modal-message">Message</label>
+                    <textarea id="modal-message" name="message" rows="3" required
                         placeholder="Whatever you're comfortable sharing…"></textarea>
                 </div>
                 <!-- Honeypot: invisible to people, bots fill it in. Do not remove. -->
@@ -1525,7 +1525,7 @@
                 submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
 
                 const data = new URLSearchParams(new FormData(form));
-                data.set('message', message || '(No message provided)');
+                data.set('message', message);
 
                 fetch('/', {
                     method: 'POST',
