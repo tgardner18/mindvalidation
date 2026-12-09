@@ -31,7 +31,6 @@ The entire site is a single file: `index.html`. Site JavaScript is inline at the
 - Font Awesome 6.4.0 (icons)
 - Google Fonts — Poppins (body) + Tilt Neon (yoga section branding)
 - AOS 2.3.1 (scroll-triggered animations via `data-aos` attributes)
-- EmailJS browser SDK (contact form submission)
 
 ## Key Patterns
 
@@ -43,7 +42,7 @@ The entire site is a single file: `index.html`. Site JavaScript is inline at the
 
 **Contact modal** — any element with class `contact-modal-trigger` opens the modal on click. The modal auto-fires after the user scrolls past 35% of the page, suppressed by `localStorage` key `mv_modal_dismissed`.
 
-**EmailJS integration** — the contact form posts to EmailJS service `service_2ajvq1g` using template `template_ccl0hvh`. The public key is initialized in the inline script near the EmailJS SDK `<script>` tag.
+**Contact form (Netlify Forms)** — the modal form is a Netlify Form named `contact` (`data-netlify`, honeypot field `website`), posted via `fetch('/')`. Submissions and spam land in the Netlify dashboard → Forms; email notifications are set there (Forms → Form notifications). Client-side checks (honeypot, 3s minimum, 60s cooldown) sit in front of Netlify's own spam filtering. EmailJS was removed because its free plan has no domain restriction or CAPTCHA.
 
 **Scroll animations** — use `data-aos="fade-up"` (or other AOS values) and `data-aos-delay="NNN"` on elements. AOS is initialized once with `duration: 800, once: true, offset: 100`.
 
