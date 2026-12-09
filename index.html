@@ -1247,6 +1247,11 @@
                     <textarea id="modal-message" rows="3"
                         placeholder="Whatever you're comfortable sharing…"></textarea>
                 </div>
+                <!-- Honeypot: invisible to people, bots fill it in. Do not remove. -->
+                <div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;">
+                    <label for="modal-website">Leave this field empty</label>
+                    <input type="text" id="modal-website" name="website" tabindex="-1" autocomplete="off">
+                </div>
                 <button type="submit" class="contact-modal-submit">
                     <i class="fas fa-paper-plane"></i> Send message
                 </button>
@@ -1438,6 +1443,7 @@
             const dismissBtn = document.getElementById('contactModalDismiss');
             const form = document.getElementById('contactModalForm');
             const STORAGE_KEY = 'mv_modal_dismissed';
+            const pageLoadedAt = Date.now();
             let modalShown = false;
 
             function showModal() {
@@ -1512,6 +1518,18 @@
                 const email = document.getElementById('modal-email').value.trim();
                 const message = document.getElementById('modal-message').value.trim();
 
+                // Anti-bot: a filled honeypot, a send within 3s of opening the page, or a
+                // repeat send within 60s means automation. Pretend success so bots don't adapt.
+                const honeypot = document.getElementById('modal-website').value;
+                const tooFast = Date.now() - pageLoadedAt < 3000;
+                const lastSent = Number(sessionStorage.getItem('mv_last_sent') || 0);
+                const tooSoon = Date.now() - lastSent < 60000;
+                if (honeypot || tooFast || tooSoon) {
+                    submitBtn.innerHTML = '<i class="fas fa-check"></i> Sent!';
+                    setTimeout(() => { hideModal(false); form.reset(); submitBtn.innerHTML = submitBtnText; }, 1500);
+                    return;
+                }
+
                 // Show sending state
                 submitBtn.disabled = true;
                 submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
@@ -1521,6 +1539,7 @@
                     from_email: email,
                     message: (message || '(No message provided)')
                 }).then(() => {
+                    sessionStorage.setItem('mv_last_sent', String(Date.now()));
                     submitBtn.innerHTML = '<i class="fas fa-check"></i> Sent!';
                     submitBtn.classList.add('contact-modal-submit-success');
                     setTimeout(() => {
