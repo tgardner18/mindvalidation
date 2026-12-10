@@ -3115,75 +3115,6 @@
             .hero-gradient-orb { display: none; }
         }
 
-        /* Sticky CTA Bar */
-        .sticky-cta-bar {
-            position: fixed;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            z-index: 9000;
-            background: linear-gradient(135deg, #1a1a2e 0%, #0d0d1a 100%);
-            border-top: 1px solid rgb(var(--c-button) / 0.4);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 1.25rem;
-            padding: 0.85rem 1.5rem;
-            transform: translateY(100%);
-            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-            box-shadow: 0 -4px 24px rgba(0, 0, 0, 0.35);
-        }
-
-        .sticky-cta-bar.visible {
-            transform: translateY(0);
-        }
-
-        .sticky-cta-bar-text {
-            color: rgba(255, 255, 255, 0.85);
-            font-size: 0.9rem;
-            font-family: 'Poppins', sans-serif;
-        }
-
-        .sticky-cta-bar-dismiss {
-            background: none;
-            border: none;
-            color: rgba(255, 255, 255, 0.4);
-            cursor: pointer;
-            padding: 0.25rem 0.5rem;
-            font-size: 0.85rem;
-            line-height: 1;
-            transition: color 0.2s ease;
-            flex-shrink: 0;
-        }
-
-        .sticky-cta-bar-dismiss:hover {
-            color: rgba(255, 255, 255, 0.8);
-        }
-
-        .sticky-bar-active .scroll-to-top {
-            bottom: 5rem;
-        }
-
-        @media (max-width: 576px) {
-            .sticky-cta-bar {
-                flex-wrap: wrap;
-                gap: 0.75rem;
-                padding: 0.75rem 1rem;
-            }
-
-            .sticky-cta-bar-text {
-                font-size: 0.8rem;
-                text-align: center;
-                width: 100%;
-            }
-
-            .sticky-cta-bar .btn-primary-modern {
-                font-size: 0.85rem;
-                padding: 0.55rem 1.25rem;
-            }
-        }
-
-
         /* =====================================================================
            V3 refresh (Dec 2026)
            New components use the --c-* colour tokens so the holiday themes re-skin them.
@@ -4370,35 +4301,56 @@
         .mv-quote-key .k-mind { background: rgb(var(--c-primary) / 0.3); }
         .mv-quote-key .k-body { background: rgb(var(--c-secondary) / 0.8); }
 
+        /* Fact strip: four plain facts, set as typography on hairlines (no cards, no gradient text) */
         .mv-stats {
             display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 0.6rem;
-            margin: 0 0 1.9rem;
-            padding: 1.1rem 0.4rem;
-            border-top: 1px solid #ececf2;
-            border-bottom: 1px solid #ececf2;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            margin: 0 0 2rem;
+            padding: 1.35rem 0;
+            border-top: 1px solid #e4e4ee;
+            border-bottom: 1px solid #e4e4ee;
         }
 
-        .mv-stat { text-align: center; }
+        .mv-stat {
+            position: relative;
+            padding: 0.1rem 0.5rem 0.1rem 1.15rem;
+            text-align: left;
+        }
+
+        .mv-stat:first-child { padding-left: 0; }
+
+        .mv-stat + .mv-stat::before {
+            content: '';
+            position: absolute;
+            left: 0; top: 0.35rem; bottom: 0.35rem;
+            width: 1px;
+            background: linear-gradient(180deg, transparent, #d9d9e6 20%, #d9d9e6 80%, transparent);
+        }
 
         .mv-stat b {
             display: block;
-            font-size: 2rem;
+            margin-bottom: 0.35rem;
+            font-size: clamp(2.1rem, 3.2vw, 2.75rem);
             font-weight: 800;
-            line-height: 1.1;
-            letter-spacing: -0.02em;
-            background: linear-gradient(135deg, rgb(var(--c-primary)), rgb(var(--c-primary-deep)));
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
+            line-height: 1;
+            letter-spacing: -0.03em;
+            font-variant-numeric: tabular-nums;
+            color: rgb(var(--c-primary-deep));
         }
 
         .mv-stat span {
             display: block;
-            font-size: 0.76rem;
+            font-size: 0.9rem;
             line-height: 1.3;
-            font-weight: 500;
+            font-weight: 600;
+            color: #1a1a2e;
+        }
+
+        .mv-stat small {
+            display: block;
+            margin-top: 0.15rem;
+            font-size: 0.78rem;
+            font-weight: 400;
             color: #5a5a6c;
         }
 
@@ -4409,7 +4361,56 @@
             gap: 0.9rem 1.25rem;
         }
 
-        .mv-about-cta .credential-badges { margin: 0; }
+        .mv-about-cta { display: block; container-type: inline-size; }
+        .about-cta-row { display: flex; align-items: center; flex-wrap: nowrap; gap: 1.1rem 1.6rem; }
+        .about-cta-row .btn-primary-modern { flex: none; }
+
+        /* Credentials as a plain stacked list beside the button: a hairline divides it from the CTA, no pills */
+        .about-creds {
+            position: relative;
+            list-style: none;
+            margin: 0;
+            padding: 0.15rem 0 0.15rem 1.6rem;
+            display: grid;
+            gap: 0.4rem;
+        }
+
+        .about-creds::before {
+            content: '';
+            position: absolute;
+            left: 0; top: 0; bottom: 0;
+            width: 1px;
+            background: linear-gradient(180deg, transparent, #d9d9e6 18%, #d9d9e6 82%, transparent);
+        }
+
+        .about-creds li {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+            line-height: 1.25;
+            color: #1a1a2e;
+        }
+
+        .about-creds i {
+            flex: none;
+            width: 1.15rem;
+            height: 1.15rem;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            font-size: 0.55rem;
+            color: #ffffff;
+            background: rgb(var(--c-primary));
+        }
+
+        /* Narrow column: the list drops under the button and loses its divider */
+        @container (max-width: 520px) {
+            .about-cta-row { flex-wrap: wrap; }
+            .about-creds { padding-left: 0; }
+            .about-creds::before { display: none; }
+        }
 
         /* What sets Kirby apart */
         .mv-apart { margin-top: 6rem; }
@@ -4534,7 +4535,11 @@
             .mv-quote { padding: 1.4rem 1.1rem 1rem; }
             .mv-quote p { font-size: 1.06rem; }
             .mv-quote-key { display: none; }
-            .mv-stats { grid-template-columns: repeat(2, 1fr); row-gap: 1.1rem; }
+            .mv-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 1.35rem; }
+            .mv-stat:nth-child(odd) { padding-left: 0; }
+            .mv-stat:nth-child(odd)::before { display: none; }
+            .mv-stat:nth-child(even) { padding-left: 1.15rem; }
+            .mv-stat:nth-child(even)::before { display: block; }
             .mv-apart { margin-top: 4rem; }
         }
 
@@ -5526,6 +5531,74 @@
             color: #5a5a6c;
         }
 
+        /* ---------- Credential cards: ink fill ----------
+           On hover the card floods with its own colour (violet for clinical, magenta for movement), spreading from the
+           exact point the pointer entered and draining back toward the point it leaves. The icon flips to a white tile,
+           the text turns light, and the matching dot on the timeline above lights up in the same colour.
+           JS only feeds --ox/--oy (entry and exit point); everything else is CSS. */
+        .c-track { padding-bottom: 2rem; margin-bottom: -1.5rem; }
+
+        .c-item { --fill: var(--c-tertiary); --fill-deep: var(--c-tertiary-deep); }
+        .c-item.is-movement { --fill: var(--c-button); --fill-deep: var(--c-button-deep); }
+
+        .c-dot { transition: background-color 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease; }
+
+        @media (hover: hover) and (pointer: fine) {
+            .c-card { position: relative; isolation: isolate; --ox: 50%; --oy: 0%; }
+            .c-card > * { position: relative; }
+
+            .c-card::before {
+                content: '';
+                position: absolute;
+                inset: -1px;
+                z-index: -1;
+                border-radius: inherit;
+                pointer-events: none;
+                background: linear-gradient(150deg, rgb(var(--fill)), rgb(var(--fill-deep)));
+                clip-path: circle(0 at var(--ox) var(--oy));
+                transition: clip-path 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+            }
+
+            .c-card:hover::before { clip-path: circle(160% at var(--ox) var(--oy)); }
+
+            .c-card h3, .c-card p, .c-card .c-tag, .c-card .c-ico {
+                transition: color 0.35s ease 0.06s, background-color 0.35s ease 0.06s, box-shadow 0.5s ease, transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+            }
+
+            /* Same specificity as the staggered entrance delays, later in the file, so hover answers at once */
+            .c-track.in .c-item .c-card:hover {
+                transition-delay: 0s;
+                transform: translateY(-6px);
+                border-color: transparent;
+                box-shadow: 0 26px 44px -16px rgb(var(--fill) / 0.55);
+            }
+
+            .c-card:hover h3 { color: #ffffff; }
+            .c-card:hover p { color: rgba(255, 255, 255, 0.9); }
+            .c-card:hover .c-tag { background: rgba(255, 255, 255, 0.18); color: #ffffff; }
+            .c-card:hover .c-ico {
+                background: #ffffff;
+                color: rgb(var(--fill));
+                transform: translateY(-2px) rotate(-6deg) scale(1.08);
+                box-shadow: 0 12px 22px -8px rgba(0, 0, 0, 0.35);
+            }
+
+            .c-track.in .c-item:has(.c-card:hover) .c-dot {
+                background: rgb(var(--fill));
+                border-color: rgb(var(--fill));
+                box-shadow: 0 0 0 7px rgb(var(--fill) / 0.18);
+            }
+
+            /* Once the entrance has played, hover and release respond instantly (no leftover stagger delay) */
+            .c-track.in.ready .c-item .c-card,
+            .c-track.in.ready .c-item .c-year { transition-delay: 0s; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .c-card::before { transition: none; }
+            .c-card:hover .c-ico { transform: none; }
+        }
+
         .c-swipe .fas { animation: mv-nudge 1.6s ease-in-out 3; }
 
         @keyframes mv-nudge { 50% { transform: translateX(8px); } }
@@ -6474,12 +6547,6 @@
 
         /* ---------- Phone polish ---------- */
         @media (max-width: 576px) {
-            /* Sticky bar: one slim row instead of a three-line block */
-            .sticky-cta-bar { flex-wrap: nowrap; gap: 0.6rem; padding: 0.55rem 0.9rem; justify-content: space-between; }
-            .sticky-cta-bar-text { width: auto; flex: 1; min-width: 0; text-align: left; font-size: 0.82rem; line-height: 1.3; }
-            .sticky-cta-more { display: none; }
-            .sticky-cta-bar .btn-primary-modern { flex: none; padding: 0.5rem 1.05rem; }
-            .sticky-bar-active .scroll-to-top { bottom: 4.4rem; }
         }
 
         @media (max-width: 768px) {
@@ -6565,22 +6632,6 @@
             box-shadow: 0 -26px 50px -22px var(--mv-shadow-seam), 0 -10px 22px -12px rgba(0, 0, 0, 0.3);
         }
 
-        /* Sticky booking bar: a floating rounded pill instead of an edge-to-edge strip */
-        .sticky-cta-bar {
-            left: 12px; right: 12px; bottom: 12px;
-            max-width: 760px; margin: 0 auto;
-            border: 1px solid rgb(var(--c-button) / 0.35);
-            border-radius: 999px;
-            padding: 0.6rem 0.7rem 0.6rem 1.5rem;
-            transform: translateY(calc(100% + 24px));
-            box-shadow: 0 18px 40px -10px rgba(0, 0, 0, 0.6), 0 6px 18px -6px rgb(var(--c-primary-dark) / 0.4);
-        }
-        .sticky-cta-bar.visible { transform: translateY(0); }
-        @media (max-width: 576px) {
-            .sticky-cta-bar { left: 10px; right: 10px; bottom: 10px; padding: 0.45rem 0.5rem 0.45rem 1.1rem; }
-            .sticky-bar-active .scroll-to-top { bottom: 5rem; }
-        }
-
         /* ---------- Inquiry modal ---------- */
         .contact-modal-overlay {
             background: radial-gradient(ellipse at 50% 30%, rgb(var(--c-primary-dark) / 0.35), rgba(6, 5, 10, 0.82) 70%);
@@ -6608,18 +6659,12 @@
         .contact-modal-close { top: 1.1rem; right: 1.1rem; width: 40px; height: 40px; color: rgba(255, 255, 255, 0.6); background: rgba(255, 255, 255, 0.06); }
         .contact-modal-close:hover { background: rgba(255, 255, 255, 0.14); }
         .contact-modal-header { margin-bottom: 1.5rem; }
-        /* Kirby's photo in a glowing ring: the reply really is personal */
-        .contact-modal-icon {
-            width: 84px; height: 84px;
-            padding: 3px;
-            overflow: visible;
-            background: conic-gradient(from 200deg, rgb(var(--c-primary-light)), rgb(var(--c-secondary)), rgb(var(--c-primary-light)));
-            border: 0;
-            box-shadow: 0 0 0 6px rgb(var(--c-primary) / 0.1), 0 14px 34px -8px rgb(var(--c-primary) / 0.55);
-        }
-        .contact-modal-icon img {
-            width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block;
-            border: 3px solid #1a1620;
+        /* The written logo sits above the title, with a short glow rule beneath it */
+        .contact-modal-brand { position: relative; display: flex; justify-content: center; margin: 0 0 1.05rem; padding-bottom: 0.95rem; }
+        .contact-modal-brand .mv-wordmark { font-size: clamp(1.05rem, 3.4vw, 1.35rem); justify-content: center; }
+        .contact-modal-brand::after {
+            content: ''; position: absolute; left: 50%; bottom: 0; width: 44px; height: 2px; margin-left: -22px; border-radius: 2px;
+            background: linear-gradient(90deg, rgb(var(--c-primary)), rgb(var(--c-secondary)));
         }
         .contact-modal-title { font-size: 1.7rem; letter-spacing: -0.01em; }
         .contact-modal-subtitle { font-size: 0.92rem; color: rgba(255, 255, 255, 0.68); max-width: 34ch; margin: 0 auto; }
@@ -6658,6 +6703,16 @@
         .contact-modal-submit-success { background: rgb(var(--c-secondary-dark)) !important; box-shadow: 0 14px 28px -10px rgb(var(--c-secondary-dark) / 0.6) !important; }
         .contact-modal-submit-error { background: #b3261e !important; box-shadow: none !important; }
 
+        /* Desktop: a wider sheet. Name and email share a row, the message gets the room */
+        @media (min-width: 720px) {
+            .contact-modal { max-width: 680px; padding: 2.8rem 3rem 1.7rem; }
+            .contact-modal-subtitle { max-width: 46ch; }
+            .contact-modal-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.1rem 1.25rem; }
+            .contact-modal-form .cm-wide,
+            .contact-modal-form .contact-modal-submit { grid-column: 1 / -1; }
+            .contact-modal-field textarea { min-height: 180px; resize: vertical; }
+        }
+
         /* Phones: a bottom sheet with generous rounded top corners */
         @media (max-width: 560px) {
             .contact-modal-overlay { align-items: flex-end; padding: 0; }
@@ -6670,11 +6725,10 @@
                 content: ''; position: absolute; top: 0.6rem; left: 50%; width: 42px; height: 4px; margin-left: -21px;
                 border-radius: 4px; background: rgba(255, 255, 255, 0.22);
             }
-            .contact-modal-icon { width: 68px; height: 68px; }
             .contact-modal-title { font-size: 1.5rem; }
         }
         @media (prefers-reduced-motion: reduce) {
-            .modern-nav, .contact-modal, .sticky-cta-bar { transition: none; }
+            .modern-nav, .contact-modal { transition: none; }
         }
 
         .scroll-to-top { z-index: 998; }
@@ -6688,12 +6742,86 @@
                 0 12px 24px -12px rgba(0, 0, 0, 0.35);
         }
 
-        /* Booking pill: roomier on desktop, one line per label, and out of the way while the menu is open */
-        .sticky-cta-bar { max-width: 880px; }
-        .sticky-cta-bar .btn-primary-modern { white-space: nowrap; }
-        .sticky-cta-bar-text { white-space: nowrap; }
-        @media (max-width: 576px) { .sticky-cta-bar-text { white-space: normal; } }
+        /* ---------- Scheduling nudge ----------
+           After the hero (and until the footer), a small pill sits bottom-left. No sentence, no full-width bar:
+           just the action, on a dark ink chip that reads on both the light and dark sections. Dismissing it is remembered. */
+        .sticky-cta-bar {
+            position: fixed;
+            left: max(16px, env(safe-area-inset-left));
+            bottom: max(16px, env(safe-area-inset-bottom));
+            z-index: 997;
+            display: flex;
+            align-items: center;
+            gap: 0.15rem;
+            padding: 0.28rem 0.35rem 0.28rem 0.32rem;
+            border-radius: 999px;
+            background: rgba(26, 26, 46, 0.94);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            box-shadow: 0 12px 28px -10px rgba(10, 8, 24, 0.55);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(14px);
+            transition: opacity 0.45s ease, transform 0.55s cubic-bezier(0.16, 1, 0.3, 1), visibility 0s linear 0.55s;
+        }
+
+        .sticky-cta-bar.visible {
+            opacity: 1;
+            visibility: visible;
+            transform: none;
+            transition-delay: 0s;
+        }
+
+        .sticky-cta-link {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            padding: 0.2rem 0.55rem 0.2rem 0;
+            border-radius: 999px;
+            font-size: 0.86rem;
+            font-weight: 600;
+            letter-spacing: 0.01em;
+            color: #ffffff;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+        .sticky-cta-link i {
+            width: 2.1rem;
+            height: 2.1rem;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            font-size: 0.85rem;
+            color: #ffffff;
+            background: linear-gradient(135deg, rgb(var(--c-button)), rgb(var(--c-button-deep)));
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .sticky-cta-link:hover i { transform: scale(1.08); }
+        .sticky-cta-link:focus-visible,
+        .sticky-cta-bar-dismiss:focus-visible { outline: 2px solid #ffffff; outline-offset: 2px; }
+
+        .sticky-cta-bar-dismiss {
+            width: 1.7rem;
+            height: 1.7rem;
+            display: grid;
+            place-items: center;
+            border: 0;
+            border-radius: 50%;
+            background: transparent;
+            color: rgba(255, 255, 255, 0.55);
+            font-size: 0.7rem;
+            cursor: pointer;
+            transition: background-color 0.25s ease, color 0.25s ease;
+        }
+
+        .sticky-cta-bar-dismiss:hover { background: rgba(255, 255, 255, 0.12); color: #ffffff; }
+
         body:has(.nav-sheet.open) .sticky-cta-bar { opacity: 0; pointer-events: none; }
+
+        @media (prefers-reduced-motion: reduce) {
+            .sticky-cta-bar { transform: none; transition: opacity 0.2s ease, visibility 0s linear 0.2s; }
+        }
 
 
         /* ================= Wave dividers + pattern work (generated) ================= */

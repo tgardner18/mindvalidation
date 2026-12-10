@@ -553,17 +553,19 @@
                     </figcaption>
                 </figure>
                 <div class="mv-stats mv-reveal">
-                    <div class="mv-stat"><b data-count="10" data-suf="+" data-years-count>10+</b><span>years licensed</span></div>
-                    <div class="mv-stat"><b data-count="3">3</b><span>states served<br>MA &middot; NH &middot; VT</span></div>
-                    <div class="mv-stat"><b data-count="8">8</b><span>max yoga<br>class size</span></div>
-                    <div class="mv-stat"><b data-count="24" data-suf="h">24h</b><span>typical reply<br>time</span></div>
+                    <div class="mv-stat"><b data-count="10" data-suf="+" data-years-count>10+</b><span>years licensed<small>since 2013</small></span></div>
+                    <div class="mv-stat"><b data-count="3">3</b><span>states served<small>MA &middot; NH &middot; VT</small></span></div>
+                    <div class="mv-stat"><b data-count="8">8</b><span>max yoga class<small>small groups</small></span></div>
+                    <div class="mv-stat"><b data-count="24" data-suf="h">24h</b><span>typical reply<small>from Kirby herself</small></span></div>
                 </div>
                 <div class="mv-about-cta">
-                    <a href="#" class="btn-primary-modern contact-modal-trigger">Contact Kirby</a>
-                    <div class="credential-badges">
-                        <span class="credential-badge"><i class="fas fa-check-circle" aria-hidden="true"></i> LCMHC Licensed</span>
-                        <span class="credential-badge"><i class="fas fa-check-circle" aria-hidden="true"></i> Beck Institute Certified</span>
-                        <span class="credential-badge"><i class="fas fa-check-circle" aria-hidden="true"></i> Yoga Alliance Certified</span>
+                    <div class="about-cta-row">
+                        <a href="#" class="btn-primary-modern contact-modal-trigger">Contact Kirby</a>
+                        <ul class="about-creds" aria-label="Credentials">
+                            <li><i class="fas fa-check" aria-hidden="true"></i>LCMHC Licensed</li>
+                            <li><i class="fas fa-check" aria-hidden="true"></i>Beck Institute Certified</li>
+                            <li><i class="fas fa-check" aria-hidden="true"></i>Yoga Alliance Certified</li>
+                        </ul>
                     </div>
                 </div>
             </div>
@@ -1227,8 +1229,8 @@
                 <i class="fas fa-times"></i>
             </button>
             <div class="contact-modal-header">
-                <div class="contact-modal-icon" aria-hidden="true">
-                    <img src="img/Kirby-avatar.jpg" alt="" width="192" height="192" decoding="async">
+                <div class="contact-modal-brand" aria-hidden="true">
+                    <span class="mv-wordmark"><b>Mind</b><span>Validation</span></span>
                 </div>
                 <h3 class="contact-modal-title" id="contactModalTitle">Let's connect</h3>
                 <p class="contact-modal-subtitle" id="contactModalSub">Tell Kirby a little about what brings you here. She replies personally, usually within 24 hours.</p>
@@ -1243,7 +1245,7 @@
                     <label for="modal-email">Your email</label>
                     <div class="cm-input"><i class="fas fa-envelope" aria-hidden="true"></i><input type="email" id="modal-email" name="email" placeholder="you@example.com" autocomplete="email" inputmode="email" required></div>
                 </div>
-                <div class="contact-modal-field">
+                <div class="contact-modal-field cm-wide">
                     <label for="modal-message">Message</label>
                     <textarea id="modal-message" name="message" rows="3" required
                         placeholder="Whatever you're comfortable sharing…"></textarea>
@@ -1257,16 +1259,15 @@
                     <i class="fas fa-paper-plane"></i> Send message
                 </button>
             </form>
-            <p class="contact-modal-privacy"><i class="fas fa-lock" aria-hidden="true"></i> Private and confidential. Prefer to talk? <a href="tel:+19515472909">Call Kirby</a></p>
+            <p class="contact-modal-privacy"><i class="fas fa-lock" aria-hidden="true"></i> Private and confidential. Your message goes straight to Kirby.</p>
             <button class="contact-modal-dismiss" id="contactModalDismiss">Maybe later</button>
         </div>
     </div>
 
     <!-- Sticky CTA Bar -->
-    <div class="sticky-cta-bar" id="stickyCTABar">
-        <span class="sticky-cta-bar-text"><strong>Ready to take the first step?</strong><span class="sticky-cta-more"> &middot; Responds within 24 hours</span></span>
-        <a href="#" class="btn-primary-modern contact-modal-trigger">Schedule Intake</a>
-        <button class="sticky-cta-bar-dismiss" id="stickyCTADismiss" aria-label="Close"><i class="fas fa-times"></i></button>
+    <div class="sticky-cta-bar" id="stickyCTABar" role="complementary" aria-label="Schedule an intake">
+        <a href="#" class="sticky-cta-link contact-modal-trigger" title="Kirby replies within 24 hours"><i class="fas fa-calendar-check" aria-hidden="true"></i>Schedule intake</a>
+        <button type="button" class="sticky-cta-bar-dismiss" id="stickyCTADismiss" aria-label="Dismiss scheduling prompt"><i class="fas fa-times" aria-hidden="true"></i></button>
     </div>
 
     <!-- Scroll to Top Button -->
@@ -1574,10 +1575,8 @@
 
                 if (heroBottom < 0 && contactTop > windowH) {
                     bar.classList.add('visible');
-                    document.body.classList.add('sticky-bar-active');
                 } else {
                     bar.classList.remove('visible');
-                    document.body.classList.remove('sticky-bar-active');
                 }
             }
 
@@ -1585,7 +1584,6 @@
 
             dismissBtn.addEventListener('click', () => {
                 bar.classList.remove('visible');
-                document.body.classList.remove('sticky-bar-active');
                 localStorage.setItem(STORAGE_KEY, 'true');
             });
         })();
@@ -1667,6 +1665,21 @@
                     });
                 });
                 select(items[0], false);
+            })();
+
+            // ----- Credentials: the ink fill spreads from where the pointer enters and drains toward where it leaves -----
+            (() => {
+                const track = document.getElementById('credTrack');
+                if (!track || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+                track.querySelectorAll('.c-card').forEach(card => {
+                    const origin = e => {
+                        const r = card.getBoundingClientRect();
+                        card.style.setProperty('--ox', (e.clientX - r.left) + 'px');
+                        card.style.setProperty('--oy', (e.clientY - r.top) + 'px');
+                    };
+                    card.addEventListener('pointerenter', e => { origin(e); track.classList.add('ready'); });
+                    card.addEventListener('pointerleave', origin);
+                });
             })();
 
             // ----- Contact CTAs inside copied panels (and any CTA that names a topic) -----
