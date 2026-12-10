@@ -6,7 +6,6 @@
 User-agent: *
 Allow: /
 Disallow: /dev/
-Disallow: /dev-test.html
 
 # AI search & assistant crawlers (explicitly allowed so the practice can be cited in AI answers)
 User-agent: GPTBot
@@ -22,6 +21,5 @@ User-agent: Applebot-Extended
 User-agent: Bingbot
 Allow: /
 Disallow: /dev/
-Disallow: /dev-test.html
 
 Sitemap: https://mindvalidation.com/sitemap.xml
