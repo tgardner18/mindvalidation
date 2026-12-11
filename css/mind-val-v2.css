@@ -4448,26 +4448,25 @@
             background: #ffffff;
             border: 1px solid #ececf2;
             box-shadow: 0 10px 40px rgba(0, 0, 0, 0.05);
-            transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.45s ease;
+            transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.45s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease;
         }
 
-        .mv-apart-card::before {
-            content: '';
-            position: absolute;
-            inset: 0 0 auto 0;
-            height: 4px;
-            background: linear-gradient(90deg, rgb(var(--c-primary)), rgb(var(--c-tertiary)), rgb(var(--c-secondary)));
-            transform: scaleX(0);
-            transform-origin: left;
-            transition: transform 0.5s ease;
-        }
+        /* Hover: same "stamped" language as the credential cards (solid offset shadow in the card's own colour) */
+        .mv-apart-card { --fill: var(--c-button); }
+        .mv-apart-card:nth-child(2) { --fill: var(--c-tertiary); }
+        .mv-apart-card:nth-child(3) { --fill: var(--c-secondary-dark); }
+        .mv-apart-num { transition: color 0.35s ease; }
+        .mv-apart-icon { transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1); }
 
-        .mv-apart-card:hover {
-            transform: translateY(-6px);
-            box-shadow: 0 22px 50px rgba(26, 26, 46, 0.12);
+        @media (hover: hover) and (pointer: fine) {
+            .mv-apart-card:hover {
+                transform: translate(-3px, -5px);
+                border-color: rgb(var(--fill));
+                box-shadow: 6px 8px 0 rgb(var(--fill) / 0.92);
+            }
+            .mv-apart-card:hover .mv-apart-num { color: rgb(var(--fill) / 0.55); }
+            .mv-apart-card:hover .mv-apart-icon { transform: translateY(-2px) scale(1.06); }
         }
-
-        .mv-apart-card:hover::before { transform: scaleX(1); }
 
         .mv-apart-top {
             display: flex;
@@ -4802,7 +4801,17 @@
             transition: border-color 0.3s ease, transform 0.3s ease;
         }
 
-        .mv-term:hover { border-color: rgb(var(--c-secondary) / 0.5); transform: translateY(-3px); }
+        .mv-term { transition: border-color 0.3s ease, transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.45s cubic-bezier(0.16, 1, 0.3, 1); }
+        .mv-term .fas { transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1); }
+
+        @media (hover: hover) and (pointer: fine) {
+            .mv-term:hover {
+                transform: translate(-3px, -4px);
+                border-color: rgb(var(--c-secondary));
+                box-shadow: 5px 7px 0 rgb(var(--c-secondary) / 0.9);
+            }
+            .mv-term:hover .fas { transform: translateY(-2px) scale(1.1); }
+        }
 
         .mv-term .fas { display: block; margin-bottom: 0.75rem; font-size: 1.15rem; color: rgb(var(--c-secondary)); }
         .mv-term b { display: block; margin-bottom: 0.1rem; font-size: 0.98rem; }
@@ -5531,11 +5540,11 @@
             color: #5a5a6c;
         }
 
-        /* ---------- Credential cards: ink fill ----------
-           On hover the card floods with its own colour (violet for clinical, magenta for movement), spreading from the
-           exact point the pointer entered and draining back toward the point it leaves. The icon flips to a white tile,
-           the text turns light, and the matching dot on the timeline above lights up in the same colour.
-           JS only feeds --ox/--oy (entry and exit point); everything else is CSS. */
+        /* ---------- Credential cards: stamped to the timeline ----------
+           Hover ties the card to its date. A line drops from the timeline dot to the card, the card lifts off a solid
+           offset shadow in its own colour (like a printed sticker), the year turns
+           colour, and the category tag fills in. The card surface itself stays white, so the copy is never disturbed.
+           Pure CSS, no pointer tracking. */
         .c-track { padding-bottom: 2rem; margin-bottom: -1.5rem; }
 
         .c-item { --fill: var(--c-tertiary); --fill-deep: var(--c-tertiary-deep); }
@@ -5544,50 +5553,40 @@
         .c-dot { transition: background-color 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease; }
 
         @media (hover: hover) and (pointer: fine) {
-            .c-card { position: relative; isolation: isolate; --ox: 50%; --oy: 0%; }
-            .c-card > * { position: relative; }
+            .c-year, .c-tag, .c-ico { transition: color 0.35s ease, background-color 0.35s ease, transform 0.6s cubic-bezier(0.16, 1, 0.3, 1); }
 
-            .c-card::before {
+            /* Connector: drops from the timeline dot to the card */
+            .c-dot::after {
                 content: '';
                 position: absolute;
-                inset: -1px;
-                z-index: -1;
-                border-radius: inherit;
-                pointer-events: none;
-                background: linear-gradient(150deg, rgb(var(--fill)), rgb(var(--fill-deep)));
-                clip-path: circle(0 at var(--ox) var(--oy));
-                transition: clip-path 0.7s cubic-bezier(0.16, 1, 0.3, 1);
-            }
-
-            .c-card:hover::before { clip-path: circle(160% at var(--ox) var(--oy)); }
-
-            .c-card h3, .c-card p, .c-card .c-tag, .c-card .c-ico {
-                transition: color 0.35s ease 0.06s, background-color 0.35s ease 0.06s, box-shadow 0.5s ease, transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+                left: 50%; top: 100%;
+                width: 3px; height: calc(1.4rem + 4px);
+                margin-left: -1.5px;
+                border-radius: 2px;
+                background: rgb(var(--fill));
+                transform: scaleY(0);
+                transform-origin: top center;
+                transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
             }
 
             /* Same specificity as the staggered entrance delays, later in the file, so hover answers at once */
             .c-track.in .c-item .c-card:hover {
                 transition-delay: 0s;
-                transform: translateY(-6px);
-                border-color: transparent;
-                box-shadow: 0 26px 44px -16px rgb(var(--fill) / 0.55);
+                transform: translate(-3px, -5px);
+                border-color: rgb(var(--fill));
+                box-shadow: 6px 8px 0 rgb(var(--fill) / 0.92);
             }
 
-            .c-card:hover h3 { color: #ffffff; }
-            .c-card:hover p { color: rgba(255, 255, 255, 0.9); }
-            .c-card:hover .c-tag { background: rgba(255, 255, 255, 0.18); color: #ffffff; }
-            .c-card:hover .c-ico {
-                background: #ffffff;
-                color: rgb(var(--fill));
-                transform: translateY(-2px) rotate(-6deg) scale(1.08);
-                box-shadow: 0 12px 22px -8px rgba(0, 0, 0, 0.35);
-            }
+            .c-card:hover .c-tag { background: rgb(var(--fill)); color: #ffffff; }
+            .c-card:hover .c-ico { transform: translateY(-2px) scale(1.06); }
 
+            .c-item:has(.c-card:hover) .c-year { color: rgb(var(--fill)); }
             .c-track.in .c-item:has(.c-card:hover) .c-dot {
                 background: rgb(var(--fill));
                 border-color: rgb(var(--fill));
                 box-shadow: 0 0 0 7px rgb(var(--fill) / 0.18);
             }
+            .c-item:has(.c-card:hover) .c-dot::after { transform: scaleY(1); }
 
             /* Once the entrance has played, hover and release respond instantly (no leftover stagger delay) */
             .c-track.in.ready .c-item .c-card,
@@ -5595,8 +5594,7 @@
         }
 
         @media (prefers-reduced-motion: reduce) {
-            .c-card::before { transition: none; }
-            .c-card:hover .c-ico { transform: none; }
+            .c-dot::after, .c-card .c-ico { transition: none; }
         }
 
         .c-swipe .fas { animation: mv-nudge 1.6s ease-in-out 3; }

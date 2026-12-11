@@ -1668,7 +1668,7 @@
                 select(items[0], false);
             })();
 
-            // ----- Credentials: the ink fill spreads from where the pointer enters and drains toward where it leaves -----
+            // ----- Credentials: a soft lantern of colour follows the pointer across each card -----
             (() => {
                 const track = document.getElementById('credTrack');
                 if (!track || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
@@ -1679,7 +1679,7 @@
                         card.style.setProperty('--oy', (e.clientY - r.top) + 'px');
                     };
                     card.addEventListener('pointerenter', e => { origin(e); track.classList.add('ready'); });
-                    card.addEventListener('pointerleave', origin);
+                    card.addEventListener('pointermove', origin);
                 });
             })();
 
